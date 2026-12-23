@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {testWorker} from './test-worker';
-import {nativeWeatherPoints,visibleCityWeather,weatherPoint,WeatherLimit} from '../src/server/weather-access';import {weatherLocation} from '../src/weather-point';
+import {cityPointPolicy,nativeWeatherPoints,visibleCityWeather,weatherPoint,WeatherLimit} from '../src/server/weather-access';import {weatherLocation} from '../src/weather-point';
 const setup=async()=>{const mf=await testWorker({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});const db=await mf.getD1Database('DB');for(const sql of readFileSync('migrations/0001_weather_cache.sql','utf8').split(';').filter(s=>s.trim()))await db.prepare(sql).run();return {mf,db};};
 const cities=[{lat:25.214912,lon:55.286946},{lat:25.34,lon:55.41}];
 test('Dubai-area city labels and point details reuse identical native coordinates, time and full weather cache',async()=>{
@@ -29,7 +29,7 @@ test('denied city requests do not drain shared quotas or hide cached cities',asy
  try{
   globalThis.fetch=async()=>Response.json({latitude:25.21,longitude:55.28,current:{time:'2026-11-03T15:30',temperature_2m:27},current_units:{}});
   await nativeWeatherPoints(db,[cities[0]],'limited');
-  await db.prepare("UPDATE globe_weather_usage SET used=1600 WHERE bucket LIKE 'user-day:native-point:limited:%'").run();
+  await db.prepare("UPDATE globe_weather_usage SET used=2400 WHERE bucket LIKE 'user-day:native-point:limited:%'").run();
   const partial=await nativeWeatherPoints(db,cities,'limited');
   assert.equal(partial.points.length,1);
   assert.equal(partial.points[0].weather.current.temperature_2m,27);
@@ -46,7 +46,7 @@ test('a full label budget still permits a user-requested detail, which populates
  try{
   globalThis.fetch=async()=>Response.json({latitude:25,longitude:55,current:{time:'2026-11-03T15:30',temperature_2m:27},current_units:{}});
   await nativeWeatherPoints(db,[cities[0]],'limited');
-  await db.prepare("UPDATE globe_weather_usage SET used=1600 WHERE bucket LIKE 'user-day:native-point:limited:%'").run();
+  await db.prepare("UPDATE globe_weather_usage SET used=2400 WHERE bucket LIKE 'user-day:native-point:limited:%'").run();
   const batch=new Request('https://ionize.club/api/globe/city-points?points=25.34,55.41');
   const denied=await (await visibleCityWeather(batch,db,'limited')).json();
   assert.ok(denied.retryAfter>=60);assert.equal(denied.points.length,0);
@@ -116,4 +116,70 @@ test('do not publish incorrect time slots or partial weather responses',()=>{
  assert.throws(()=>storageRecord(incomplete,now),/Missing/);
  assert.throws(()=>storageRecord(weatherWindow(base+POINT_WEATHER_TTL),now),/period/);
  assert.throws(()=>storageRecord(weatherWindow(base),base+POINT_WEATHER_TTL*13),/period/);
+});
+
+test('a quiet day can serve the three most important uncached locations and protects global reserves',async()=>{
+  assert.equal(cityPointPolicy(1599,2000).remaining,1);
+  assert.equal(cityPointPolicy(2400,2000).remaining,0);
+  assert.equal(cityPointPolicy(1600,3200).remaining,0);
+  assert.equal(cityPointPolicy(100,7200).remaining,0);
+  const {mf,db}=await setup(),original=globalThis.fetch;
+  const seen:number[][]=[];
+  const day=Math.floor(Date.now()/86400000);
+  const ask=async (ids:number[],user='heavy')=>{
+    const resp=await visibleCityWeather(new Request('https://ionize.club/api/globe/city-points?points='+ids.map(lat=>lat+',11').join(';')),db,user);
+    return resp.json();
+  };
+  const usage=async(key:string)=>(await db.prepare('SELECT used FROM globe_weather_usage WHERE bucket=?').bind(key+day).first<{used:number}>())?.used;
+  const seed=async(key:string,value:number)=>db.prepare('INSERT OR REPLACE INTO globe_weather_usage(bucket,used,expires_at) VALUES(?,?,?)').bind(key+day,value,(day+2)*86400).run();
+  try{
+    globalThis.fetch=async input=>{
+      const lat=new URL(String(input)).searchParams.get('latitude')!.split(',').map(Number);
+      seen.push(lat);
+      return Response.json(lat.map(latitude=>({latitude,longitude:11,current:{time:'2026-11-03T15:30',temperature_2m:latitude},current_units:{}})));
+    };
+    await seed('user-day:native-point:heavy:',1600);
+    await seed('global-day:',1800);
+    const first=await ask([4,1,2,3,5,6]);
+    assert.deepEqual(seen,[[4,1,2]]);
+    assert.equal(first.priorityLimit,3);
+    assert.equal(first.points.length,3);
+    assert.equal(await usage('user-day:native-point:heavy:'),1603);
+    assert.equal(await usage('global-day:'),1803);
+    await seed('global-day:',3199);
+    const last=await ask([7,6,1,4]);
+    assert.deepEqual(last.points.map((p:{lat:number})=>p.lat),[7,1,4]);
+    assert.deepEqual(seen,[[4,1,2],[7]]);
+    assert.equal(await usage('global-day:'),3200);
+    const limited=await ask([6,1,4]);
+    assert.ok(limited.retryAfter>0);
+    assert.equal(limited.points.length,2);
+    assert.equal((await ask([6,1,4],'new')).points.length,3);
+    assert.equal(await usage('global-day:'),3201);
+    await seed('global-day:',7200);
+    assert.ok((await ask([11],'new')).retryAfter>0);
+    assert.equal(seen.length,3);
+    await weatherPoint(new Request('https://ionize.club/api/globe/point?lat=11&lon=11'),db,'heavy');
+    assert.equal(await usage('global-day:'),7201);
+    assert.equal((await ask([11])).points.length,1);
+  }finally{globalThis.fetch=original;await mf.dispose();}
+});
+
+test('racing spare reservations cannot overspend the shared ceiling',async()=>{
+  const {mf,db}=await setup(),original=globalThis.fetch;
+  const day=Math.floor(Date.now()/86400000);
+  let count=0;
+  try{
+    for(const [key,value] of [['global-day:',3199],['user-day:native-point:heavy:',1600]] as const)
+      await db.prepare('INSERT INTO globe_weather_usage(bucket,used,expires_at) VALUES(?,?,?)').bind(key+day,value,(day+2)*86400).run();
+    globalThis.fetch=async()=>{
+      count++;
+      return Response.json({latitude:10,longitude:11,current:{time:'2026-11-03T15:30',temperature_2m:21},current_units:{}});
+    };
+    await Promise.all([10,11,12,13].map(lat=>visibleCityWeather(new Request('https://ionize.club/api/globe/city-points?points='+lat+',11'),db,'heavy')));
+    assert.equal(count,1);
+    assert.equal((await db.prepare("SELECT used FROM globe_weather_usage WHERE bucket LIKE 'global-day:%'").first())?.used,3200);
+    assert.equal((await db.prepare("SELECT used FROM globe_weather_usage WHERE bucket LIKE 'user-day:native-point:heavy:%'").first())?.used,1601);
+    assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM globe_weather_cache WHERE lease_until>0').first())?.n,0);
+  }finally{globalThis.fetch=original;await mf.dispose();}
 });

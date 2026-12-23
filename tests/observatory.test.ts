@@ -227,3 +227,34 @@ test('government seats, separate municipalities and nested populations are resol
   assert.equal(profile(9192643)[17][2],profile(1855696)[17][2]);
   assert.ok(profile(6697380)[17][2].startsWith('https://open.dosm.gov.my/'));
 });
+
+test('reduced city mode keeps the first three primary and promotes a newly centered town',async()=>{
+ const previous=globalThis.fetch;
+ Object.defineProperty(globalThis,'document',{configurable:true,value:new EventTarget()});
+ const cache=new CityCache(),requests:string[][]=[];
+ const first=Promise.withResolvers<void>(),next=Promise.withResolvers<void>();
+ globalThis.fetch=async input=>{
+   const params=new URL(String(input),'https://example.org').searchParams;
+   const points=params.get('points')!.split(';');
+   if(!params.has('cache'))requests.push(points);
+   const rows=params.has('cache')?[]:points.slice(0,3).map(p=>{
+     const [lat,lon]=p.split(',').map(Number);
+     return {lat,lon,weather:{fetchedAt:new Date().toISOString(),current:{temperature_2m:lat}}};
+   });
+   return Response.json({points:rows,priorityLimit:3});
+ };
+ const queue=createCityQueue(cache,()=>{
+   if(cache.get({lat:2,lon:0}))first.resolve();
+   if(cache.get({lat:5,lon:0}))next.resolve();
+ },()=>assert.fail('unexpected logout'),10);
+ const timer=setTimeout(()=>{first.resolve();next.resolve();},4000);
+ try{
+   queue.show(Array.from({length:10},(_,lat)=>({lat,lon:0})));
+   await first.promise;
+   queue.show([5,6,7,8,9].map(lat=>({lat,lon:0})));
+   await next.promise;
+   assert.equal(requests[0].length,10);
+   assert.deepEqual(requests[1],['5,0','6,0','7,0']);
+   assert.ok(!cache.get({lat:9,lon:0}));
+ }finally{queue.stop();clearTimeout(timer);globalThis.fetch=previous;Reflect.deleteProperty(globalThis,'document');}
+});

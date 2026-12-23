@@ -38,6 +38,8 @@ export function createCityQueue(cache:CityCache, changed:(note:string)=>void, ex
   const abort=new AbortController();
   let timer:ReturnType<typeof setTimeout>, settledAt=0, offlineUntil=0;
   let lastPrimary=new Set<string>();
+  let reducedUntil=0;
+  const primaryLocations=()=>new Set(visible.slice(0,Date.now()<reducedUntil?Math.min(nativeLimit,3):nativeLimit).map(p=>p.key));
   const schedule=(ms:number)=>{
     clearTimeout(timer);
     if(!stopped) timer=setTimeout(pump,ms);
@@ -51,7 +53,7 @@ export function createCityQueue(cache:CityCache, changed:(note:string)=>void, ex
     const limited=blockedUntil>now;
     // The queue is already sorted by importance. Outside the priority group,
     // reuse D1 hits and the local GFS sampler instead of consuming a point per town.
-    const primary=new Set(visible.slice(0,nativeLimit).map(p=>p.key));
+    const primary=primaryLocations();
     const ready=needed.filter(p=>(retryAt.get(p.key)||0)<=now);
     const priority=ready.filter(p=>primary.has(p.key));
     const cacheOnly=limited||!priority.length;
@@ -82,16 +84,20 @@ export function createCityQueue(cache:CityCache, changed:(note:string)=>void, ex
         changed(limited?'城市气温查询已限流，稍后重试':'部分城市气温暂不可用，稍后重试');
         return;
       }
-      const data=await r.json() as {points:NativeWeatherPoint[];retryAfter?:number};
+      const data=await r.json() as {points:NativeWeatherPoint[];retryAfter?:number;priorityLimit?:number};
       if(stopped) return;
       for(const p of data.points) cache.put(p);
       const now=Date.now();
+      if(data.priorityLimit===3){
+        reducedUntil=now+86400000-now%86400000;
+        lastPrimary=primaryLocations();
+      }
       if(data.retryAfter)blockedUntil=Math.max(blockedUntil,now+data.retryAfter*1000);
       // A limited response still contains every matching D1 hit. Check the
       // remaining pages as well, without rechecking failed cities on each zoom.
       const retry=blockedUntil>now?Math.min(blockedUntil,now+300000):now+(cacheOnly?300000:1800);
       for(const p of group) {
-        if(!cache.get(p)) retryAt.set(p.key,retry);
+        if(!cache.get(p)) retryAt.set(p.key,!cacheOnly&&now<reducedUntil&&!lastPrimary.has(p.key)?now+300000:retry);
         else retryAt.delete(p.key);
       }
       changed(blockedUntil>Date.now()&&visible.some(p=>!cache.get(p))?'部分气温待更新 · 已保留可用数据':'');
@@ -110,7 +116,7 @@ export function createCityQueue(cache:CityCache, changed:(note:string)=>void, ex
     show(places:Coordinates[]){
       visible=orderedLocations(places);
       if(!visible.length){clearTimeout(timer);return;}
-      const primary=new Set(visible.slice(0,nativeLimit).map(p=>p.key));
+      const primary=primaryLocations();
       if(blockedUntil<=Date.now())for(const key of primary)if(!lastPrimary.has(key))retryAt.delete(key);
       lastPrimary=primary;
       for(const [key,time] of retryAt) if(time<=Date.now()) retryAt.delete(key);
