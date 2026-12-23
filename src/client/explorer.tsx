@@ -127,7 +127,7 @@ export default function Explorer({onExpired,onExit,onLogout}:{onExpired:()=>void
   useEffect(()=>{
     const previous=document.activeElement;
     exitButton.current?.focus({preventScroll:true});
-    const exit=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();exitCallback.current();}};
+    const exit=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!event.defaultPrevented&&!event.isComposing){event.preventDefault();exitCallback.current();}};
     window.addEventListener('keydown',exit);
     return()=>{window.removeEventListener('keydown',exit);if(previous instanceof HTMLElement && previous.isConnected)previous.focus({preventScroll:true});};
   },[]);
@@ -143,6 +143,31 @@ export default function Explorer({onExpired,onExit,onLogout}:{onExpired:()=>void
       }));
       const v=new C.Viewer(container.current,{baseLayer:fallback,msaaSamples:1,contextOptions:{webgl:{powerPreference:'high-performance'}},baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,animation:false,timeline:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,requestRenderMode:true,maximumRenderTimeChange:Infinity});viewer.current=v;
       v.useBrowserRecommendedResolution=false;
+      // Keep Cesium's built-in attribution dialog and all provider links.
+      const creditLink=v.container.querySelector<HTMLElement>('.cesium-credit-expand-link');
+      if(creditLink){
+        creditLink.textContent='数据署名';
+        creditLink.title='地图来源与署名 · Data attribution';
+      }
+      const credits=v.container.querySelector<HTMLElement>('.cesium-credit-lightbox');
+      if(credits){
+        credits.setAttribute('aria-label','地图数据来源');
+        const title=credits.querySelector('.cesium-credit-lightbox-title');
+        if(title)title.textContent='地图数据来源';
+        credits.querySelector('.cesium-credit-lightbox-close')?.setAttribute('aria-label','关闭数据署名');
+        // Cesium handles Escape and restores focus. Keep Tab in its modal,
+        // including when the visible provider list changes during tile loads.
+        credits.addEventListener('keydown',event=>{
+          if(event.key!=='Tab')return;
+          const links=credits.querySelectorAll<HTMLElement>('a[href], [tabindex="0"]');
+          if(!links.length)return;
+          const first=links[0],last=links[links.length-1];
+          if(document.activeElement===(event.shiftKey?first:last)){
+            event.preventDefault();
+            (event.shiftKey?last:first).focus();
+          }
+        });
+      }
       // Record consecutive camera frames only. A stationary tile upload after
       // the last movement is not part of the animation.
       const frameTimes:number[]=[];

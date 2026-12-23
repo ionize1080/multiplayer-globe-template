@@ -31,7 +31,8 @@ export default function MapAssistant({viewer,state,open,onClose,onExpired}:{view
   useEffect(()=>{
     if(!open){setReading(false);setPicker(undefined);showOptions(false);controller.current?.abort();return;}
     function escape(e:KeyboardEvent){
-      if(e.key!=='Escape'||e.isComposing)return;
+      if(e.key!=='Escape'||e.isComposing||e.defaultPrevented)return;
+      if(e.target instanceof Element&&e.target.closest('.cesium-credit-lightbox'))return;
       e.preventDefault();e.stopImmediatePropagation();
       if(models.panel)models.show(false);
       else if(picker){controller.current?.abort();setPicker(undefined);}

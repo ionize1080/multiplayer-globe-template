@@ -230,3 +230,49 @@
 .map-entry-recovery button{display:inline-flex;align-items:center;gap:7px;margin:0 8px 8px 0;border-radius:12px;padding:11px 14px;border:1px solid #96c3dd40;background:#162c39;color:inherit;font-size:13px;cursor:pointer}
 .map-entry-recovery button:first-of-type{background:#a5efd8;color:#0c2128;font-weight:600}
 .map-entry-recovery button:focus-visible{outline:2px solid #c2f8ee;outline-offset:3px}
+
+/* A single credit rail with the original Cesium logo and visible providers. */
+.explorer .cesium-viewer .cesium-viewer-bottom{
+  bottom:1px;padding:0;max-width:100%;line-height:1;display:flex;
+}
+.explorer .cesium-viewer .cesium-widget-credits{
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;box-sizing:border-box;
+  background:#061523df;border-radius:0 6px 6px 0;padding:0 5px 0 1px;
+  color:#d5e5ef;font:10px/1.23 var(--font)!important;text-shadow:none;
+}
+.explorer .cesium-credit-logoContainer{flex:none;line-height:0}
+.explorer .cesium-credit-logoContainer img{vertical-align:middle}
+.explorer .cesium-credit-textContainer{min-width:0;overflow-wrap:anywhere}
+.explorer .cesium-credit-textContainer .cesium-credit-wrapper:first-of-type,
+.explorer .cesium-widget-credits .cesium-credit-expand-link{padding-left:0}
+.explorer .cesium-widget-credits .cesium-credit-expand-link{color:#a5f1de;flex:none;white-space:nowrap;padding-block:6px}
+.explorer .cesium-widget-credits a:is(:hover,:focus-visible){color:white;text-decoration:underline}
+@media(max-width:370px){
+  .explorer .cesium-viewer .cesium-widget-credits{gap:3px;padding-right:3px}
+  .explorer .cesium-credit-delimiter{padding-inline:2px}
+}
+
+/* The attribution dialog sits above map controls, including the mobile dock. */
+.explorer .cesium-credit-lightbox-overlay{
+  z-index:40;background:#020913a8;pointer-events:auto;overscroll-behavior:contain;
+}
+.explorer .cesium-credit-lightbox-overlay .cesium-credit-lightbox{
+  width:calc(100% - 24px);height:auto;max-width:470px;max-height:calc(100% - 24px);min-height:0;
+  box-sizing:border-box;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;
+  color:#dce8f0;background:linear-gradient(145deg,#142937,#0a1623);
+  border:1px solid #8eb7ce4f;border-radius:18px;box-shadow:0 18px 64px #0007;
+  font:14px/1.6 var(--font);text-align:left;
+}
+.explorer .cesium-credit-lightbox.cesium-credit-lightbox-mobile{top:50%;transform:translateY(-50%)}
+.explorer .cesium-credit-lightbox .cesium-credit-lightbox-title{
+  padding:18px 60px 12px 20px;font-weight:650;font-size:16px;border-bottom:1px solid #bad7ee23;
+}
+.explorer .cesium-credit-lightbox .cesium-credit-lightbox-close{
+  display:grid;place-items:center;top:6px;right:6px;width:44px;height:44px;border-radius:12px;
+  font-size:25px;color:#d9edf3;text-decoration:none;
+}
+.explorer .cesium-credit-lightbox-close:is(:focus-visible,:hover){background:#aadace22}
+.explorer .cesium-credit-lightbox a:focus-visible{outline:2px solid #a5f1de;outline-offset:1px}
+.explorer .cesium-credit-lightbox>ul{padding:16px 20px 12px 36px;line-height:1.65}
+.explorer .cesium-credit-lightbox>ul>li::marker{color:#91dfcb}
+.explorer .cesium-credit-lightbox>ul>li a:any-link{color:#abefdd;text-underline-offset:3px}

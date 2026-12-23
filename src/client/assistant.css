@@ -203,3 +203,19 @@
 .ai-station-source>div{margin-left:auto;display:flex;gap:4px}
 .ai-station-source .ai-cite{margin:0;background:#27507c;color:#dbedff;min-width:21px;min-height:21px;vertical-align:middle}
 .ai-station-source .ai-cite:hover,.ai-station-source .ai-cite:focus-visible{background:#b1deff;color:#0e1b2c}
+
+/* Keep the first lines of the answer in the split reader. */
+.ai-measurements{margin-top:12px;border:1px solid var(--ai-rule);border-radius:10px;background:#79edcb05}
+.ai-measurements>summary{list-style:none;display:flex;align-items:center;gap:8px;color:#b4e8dc;cursor:pointer;min-height:40px;padding:6px 11px;font-size:12px}
+.ai-measurements>summary::-webkit-details-marker{display:none}
+.ai-measurements>summary svg{font-size:15px;flex:none}
+.ai-measurements>summary svg:last-child{margin-left:auto}
+.ai-measurements[open]>summary svg:last-child{transform:rotate(180deg)}
+.ai-measurements>summary:is(:focus-visible,:hover){background:#76fcd90d;border-radius:9px;outline-offset:-2px}
+.ai-measurements .ai-stats{margin:0 9px 9px;padding:7px 10px;font-size:12px;line-height:1.65}
+.ai-measurements+.ai-sources{margin-top:7px}
+@media(max-width:640px){
+ .ai-turn .ai-attribution{gap:4px;margin-bottom:6px;letter-spacing:0}
+ .ai-turn .ai-text{line-height:1.72}
+ .ai-measurements>summary{min-height:42px}
+}

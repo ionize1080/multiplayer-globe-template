@@ -236,3 +236,15 @@
  .station-meta button,.station-more button{width:36px;height:36px}
 }
 @media(max-width:365px){.pin-weather strong{font-size:18px}.station-card .weather-temp{font-size:33px}}
+
+/* Dialog scrolling must not move the globe and city list underneath. */
+html:has(dialog.home-place[open],dialog.globe-dialog[open]),
+body:has(dialog.home-place[open],dialog.globe-dialog[open]){overflow:hidden;overscroll-behavior:none}
+.home-place[open]{scrollbar-color:#598092 #081622;overscroll-behavior:contain}
+.home-place>section>header{border-bottom:1px solid #bbe7ee20}
+@media(max-width:600px){
+ .home-place[open],.home-place.finding[open]{box-sizing:border-box;width:calc(100% - 24px);max-width:none;max-height:calc(100dvh - 24px);inset:12px 0 auto}
+ .home-place[open]:not(.finding){height:calc(100dvh - 24px)}
+ .home-place[open]>section>header button{width:40px;height:40px}
+ .home-place[open]>section>header>div small{letter-spacing:0;overflow-wrap:anywhere}
+}

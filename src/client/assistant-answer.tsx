@@ -1,7 +1,7 @@
 import React from 'react';
 import {stationCards} from './station-cards';
 import {labelModel} from './assistant-models';
-import {FiArrowUpRight,FiGlobe,FiCheck,FiCopy,FiRadio} from 'react-icons/fi';
+import {FiArrowUpRight,FiGlobe,FiCheck,FiCopy,FiRadio,FiActivity,FiChevronDown} from 'react-icons/fi';
 import type {Evidence,SearchStatus} from '@veaix/app-kit/client';
 import type {MapTool} from '../map-mcp';
 export const toolTitles:Record<MapTool,string>={map_view:'视图',nearby_places:'地名',weather_grid:'天气网格',map_image:'地图裁剪图',point_detail:'点位天气'};
@@ -70,7 +70,6 @@ export function AssistantAnswer({turn,retry}:{turn:Exchange;retry?:()=>void}){
       {turn.search==='ok'&&!!turn.sources.length&&<span><FiGlobe/> 已联网 · {turn.sources.length} 条</span>}
       {turn.text&&turn.done&&<button type="button" className="ai-icon" aria-label={copied?'已复制':'复制回答'} title="复制回答和来源" onClick={()=>void copy()}>{copied?<FiCheck/>:<FiCopy/>}</button>}
     </div>
-    {turn.statistics&&<div className="ai-stats">{turn.statistics}</div>}
     {reason&&<small className="ai-warning">{reason}，请留意回答的时效性。</small>}
     {turn.status&&!turn.text&&<div className="ai-status" role="status"><i/>{turn.status}</div>}
     <div className="ai-text" aria-busy={!turn.done}>{paragraphs(turn.text,turn.sources)}</div>
@@ -88,6 +87,10 @@ export function AssistantAnswer({turn,retry}:{turn:Exchange;retry?:()=>void}){
       <div>{forecasts}</div><p>网格预报 · Open-Meteo · 点开查看当地逐时趋势</p>
     </section>}
     {turn.error&&<div className="ai-warning" role="status">{turn.error} {retry&&<button type="button" onClick={retry}>重试</button>}</div>}
+    {turn.statistics&&<details className="ai-measurements">
+      <summary><FiActivity aria-hidden/>地图采样数据<FiChevronDown aria-hidden/></summary>
+      <div className="ai-stats">{turn.statistics}</div>
+    </details>}
     {references.length===1?<div className="ai-sources" aria-label="检索来源">{references}</div>:references.length>1&&
       <details className="ai-sources"><summary><FiGlobe/> 查看 {references.length} 条检索来源</summary>{references}</details>}
   </article>;
