@@ -1,4 +1,5 @@
 import {flatView} from './geographic-view';
+import {settledView,type ViewAttempt} from './settled-view';
 import {cityVersion} from './city-version';
 import {loadCityPages,referencePage} from './reference-page';
 import {cameraMotion} from './camera-motion';
@@ -8,7 +9,7 @@ import type {NativeWeatherPoint} from '../weather-point';
 import {visibleRectangle} from './visible-rectangle';
 import React,{useEffect,useState,useRef,useMemo,type RefObject} from 'react';
 import type {Viewer} from 'cesium';
-import {allowReading,compareVisibleCities,cityDetail,visibleCityTiles,type CityTiles,mergeCityPlaces,cityLevel,cityDisplayPolicy,readingLimit,type PlaceDensity,type CityPlace} from '../city-visibility';
+import {allowReading,orderCityLabels,cityDetail,visibleCityTiles,type CityTiles,mergeCityPlaces,cityLevel,cityDisplayPolicy,readingLimit,type PlaceDensity,type CityPlace} from '../city-visibility';
 import {cityOverview} from './city-overview';
 import {describeWind,fieldName,readoutColor,type ReadingField,type MapReadings} from './city-readings';
 import {forecastDate,zoneLabel} from '../weather-time';
@@ -16,13 +17,13 @@ type City=CityPlace;
 type Placed=City&{reading:boolean;x:number;y:number;half:number;radius:number;offset:number;level:ReturnType<typeof cityLevel>};
 const panels='.ai-launch,.map-compass,.explorer-search,.city-search-results,.division-panel,.explorer-tools,.explorer-info,.weather-dock,.weather-timeline,.radar-timeline,.explorer-exit,.explorer-layer-menu[open] .explorer-layer-options,.satellite-studio,.atlas-mode-switch,.atlas-panel,.atlas-statistics,.explorer-logout';
 
-export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onExpired,selectedWeather,focus,field,layer,forecast=false,showValues=true,density='standard'}:{field:ReadingField;layer?:MapReadings;focus?:{lat:number;lon:number}|null;estimate?:(lat:number,lon:number)=>number|null;onProgress:(progress:string)=>void;density?:PlaceDensity;forecast?:boolean;showValues?:boolean;selectedWeather?:NativeWeatherPoint|null;viewer:RefObject<Viewer>;ready:boolean;enabled:boolean;onPick:(p:City,reading?:NativeWeatherPoint["weather"])=>void;onExpired:()=>void}){
+export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onExpired,selectedWeather,focus,field,layer,forecast=false,showValues=true,density='standard'}:{field:ReadingField;layer?:MapReadings;focus?:{lat:number;lon:number;placeId?:number}|null;estimate?:(lat:number,lon:number)=>number|null;onProgress:(progress:string)=>void;density?:PlaceDensity;forecast?:boolean;showValues?:boolean;selectedWeather?:NativeWeatherPoint|null;viewer:RefObject<Viewer>;ready:boolean;enabled:boolean;onPick:(p:City,reading?:NativeWeatherPoint["weather"])=>void;onExpired:()=>void}){
  const [regional,setRegional]=useState<CityPlace[]>([]);const cache=useRef(new Map<string,CityPlace[]>());const pending=useRef(new Map<string,Promise<CityPlace[]>>());const manifest=useRef<CityTiles|null>(null);
  const geometry=useRef(new WeakMap<City,{city:City;world:import('cesium').Cartesian3;width:number}>());
  const committed=useRef<Placed[]>([]),labelLayer=useRef<HTMLDivElement>(null);
  const [placed,setPlaced]=useState<Placed[]>([]),[note,setNote]=useState('');
  React.useLayoutEffect(()=>{committed.current=placed;},[placed]);
- useEffect(()=>{const v=viewer.current;if(!ready||!enabled||!v)return;let stopped=false,sequence=0,timer:ReturnType<typeof setTimeout>;
+ useEffect(()=>{const v=viewer.current;if(!ready||!enabled||!v)return;
  const load=async(key:string)=>{
    const hit=cache.current.get(key);
    if(hit){cache.current.delete(key);cache.current.set(key,hit);return hit;}
@@ -40,10 +41,10 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
    pending.current.set(key,task);
    return task;
  };
- const update=async(id:number)=>{
+ const update=async({active,last}:ViewAttempt)=>{
    try{
      const C=await import('cesium');
-     if(stopped||id!==sequence)return;
+     if(!active())return;
      const rect=visibleRectangle(v,C);
      const {maxRank}=cityDisplayPolicy(density,v.camera.positionCartographic.height);
      if(!rect||maxRank<=4){setRegional(old=>old.length?[]:old);setNote('');return;}
@@ -51,12 +52,12 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
      if(!manifest.current){
        manifest.current=await referencePage<CityTiles>('/data/reference/index.json'+cityVersion,'high');
      }
-     if(stopped||id!==sequence)return;
+     if(!active())return;
      const needed=visibleCityTiles(bounds,maxRank,manifest.current);
-     if(!needed.length){setRegional(old=>old.length?[]:old);return;}
+     if(!needed.length){setRegional(old=>old.length?[]:old);setNote('');return;}
      // Keep a small margin for panning. Skip off-screen rows before projection.
      const apply=()=>{
-       if(stopped||id!==sequence)return;
+       if(!active())return;
        const east=bounds.east<bounds.west?bounds.east+360:bounds.east;
        const dx=Math.max(.2,(east-bounds.west)*.3),dy=Math.max(.2,(bounds.north-bounds.south)*.3);
        const next=needed.flatMap(k=>(cache.current.get(k)||[]).filter(p=>{
@@ -70,14 +71,25 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
      const missing=needed.filter(k=>!cache.current.has(k));
      if(missing.length&&missing.length<needed.length&&missing.some(k=>!k.startsWith('towns/')))apply();
      const partial=await loadCityPages(needed,load,apply);
-     if(!stopped&&id===sequence){
-       setNote(partial?'部分城市名称暂不可用':'');
+     if(active()){
+       setNote(partial?(last?'部分地名暂不可用，已保留现有地名':'正在补载其余地名…'):'');
        apply();
      }
-   }catch{if(!stopped&&id===sequence)setNote('部分城市名称暂不可用，已保留现有地名');}
+     return !partial;
+   }catch{
+     if(active())setNote(last?'部分地名暂不可用，已保留现有地名':'正在重新连接地名库…');
+     return false;
+   }
  };
 
- const schedule=()=>{const id=++sequence;clearTimeout(timer);timer=setTimeout(()=>void update(id),10);};const takeoff=cameraMotion(v).start.addEventListener(()=>{sequence++;clearTimeout(timer);});const remove=cameraMotion(v).end.addEventListener(schedule);const resize=new ResizeObserver(schedule);resize.observe(v.container);schedule();return()=>{stopped=true;sequence++;clearTimeout(timer);takeoff();remove();resize.disconnect();};},[ready,enabled,density]);
+ const updates=settledView(10,update);
+ const takeoff=cameraMotion(v).start.addEventListener(updates.start);
+ const remove=cameraMotion(v).end.addEventListener(updates.end);
+ const resize=new ResizeObserver(()=>updates.schedule());
+ resize.observe(v.container);
+ updates.schedule();
+ return()=>{updates.dispose();takeoff();remove();resize.disconnect();};
+ },[ready,enabled,density]);
  const allCities=useMemo(()=>mergeCityPlaces(cityOverview,regional),[regional]);
  const [moving,setMoving]=useState(false),movingRef=useRef(false);
  useEffect(()=>{
@@ -190,7 +202,7 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
          const band=Math.floor(8*(((x-cx)/cx)**2+((anchor-cy)/cy)**2));
          visible.push({city:p,x,anchor,width,band});
        }
-       for(const {city:p,x,anchor,width} of visible.sort(compareVisibleCities)){
+       for(const {city:p,x,anchor,width} of orderCityLabels(visible,focus?.placeId)){
          const level=cityLevel(p);
          const primary=level==="metro";
          const reading=showValues&&readings<budget&&allowReading(p,x,anchor,result,height,density);
@@ -238,7 +250,7 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
      cleanup=()=>{reset();takeoff();remove();end();panelsChanged.disconnect();resize.disconnect();};
    });
    return()=>{stopped=true;cleanup?.();};
- },[ready,enabled,allCities,density,showValues,field,biggerUnit]);
+ },[ready,enabled,allCities,density,showValues,field,biggerUnit,focus?.placeId]);
  if(!enabled)return null;
  return <>
    <div ref={labelLayer} className={showValues?"city-weather-labels city-readings":"city-weather-labels"} data-field={showValues?field:undefined} aria-label={showValues?"主要城市"+name:"地名"}>
@@ -254,7 +266,7 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
          field==='wind'?describeWind(sample):'',sample.stale?'旧缓存':'','网格插值'].filter(Boolean).join(' · '):
          temperatures?(approx!=null?'GFS 预报网格插值，非站点实测':data&&Number.isFinite(value)?new Date(data.time).toLocaleString()+' · 模型气温':'气温待更新'):
          name+'暂无网格读数';
-       return <button data-role={p.role} data-place-id={p.id} data-lat={p.lat} data-lon={p.lon} data-rank={p.rank} key={p.id??(p.name+'/'+p.lat+'/'+p.lon)} className={'city-'+p.level+(reading?'':' city-name-only')} aria-current={focus&&focus.lat===p.lat&&focus.lon===p.lon?'location':undefined} data-stem={p.offset<0?'bottom':p.offset>0?'top':undefined}
+       return <button data-role={p.role} data-place-id={p.id} data-lat={p.lat} data-lon={p.lon} data-rank={p.rank} key={p.id??(p.name+'/'+p.lat+'/'+p.lon)} className={'city-'+p.level+(reading?'':' city-name-only')} aria-current={(focus?.placeId!==undefined?focus.placeId===p.id:focus&&focus.lat===p.lat&&focus.lon===p.lon)?'location':undefined} data-stem={p.offset<0?'bottom':p.offset>0?'top':undefined}
          style={{transform:"translate3d("+p.x+"px,"+p.y+"px,0) translate(-50%,-50%)"}} onClick={()=>onPick(p,data)}
          title={[p.name,cityDetail(p)].filter(Boolean).join(' · ')+' · '+(reading?hint:'点击查看详情')}>
          <span>{p.name}</span>

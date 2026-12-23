@@ -1,3 +1,4 @@
+import {settledView,type ViewAttempt} from './settled-view';
 import {cityVersion} from './city-version';
 import {referencePage} from './reference-page';
 import {cameraMotion} from './camera-motion';
@@ -14,7 +15,7 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
   const payloads=useRef(new Map<string,unknown>()),pending=useRef(new Map<string,Promise<unknown>>());
   useEffect(()=>{
     const v=viewer.current;if(!ready||!v)return;
-    let stopped=false,sequence=0,timer:ReturnType<typeof setTimeout>,moving=false,lastLayout=0,refreshLabels:(()=>void)|undefined;
+    let moving=false,lastLayout=0,refreshLabels:(()=>void)|undefined;
     const sync=()=>{
       for(const [key,data] of chunks.current){if(data.lines)data.lines.show=boundaries&&visible.current.has(key);if(data.labels)data.labels.show=labels&&visible.current.has(key);}
       if(coarse.current)coarse.current.show=boundaries&&!visible.current.size;
@@ -28,9 +29,9 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
       const task=(async()=>{const value=await referencePage<T>(path);payloads.current.delete(path);payloads.current.set(path,value);while(payloads.current.size>24)payloads.current.delete(payloads.current.keys().next().value!);return value;})();
       pending.current.set(path,task);try{return await task;}finally{pending.current.delete(path);}
     };
-    async function update(id:number){
-      const C=await import('cesium');if(stopped||id!==sequence||v!.isDestroyed())return;
-      const active=()=>!stopped&&id===sequence&&!v!.isDestroyed();
+    async function update(view:ViewAttempt){
+      const active=()=>view.active()&&!v!.isDestroyed();
+      const C=await import('cesium');if(!active())return;
       const makeLabels=(places:Place[])=>{const data=new C.CustomDataSource('Reference names');for(const p of places.filter(p=>p.kind==='province'))data.entities.add({position:C.Cartesian3.fromDegrees(p.lon,p.lat),properties:{rank:p.kind==='province'?5:p.rank,kind:p.kind||'city'},label:{text:p.name,disableDepthTestDistance:Number.POSITIVE_INFINITY,font:p.kind==='province'?'12px sans-serif':'13px sans-serif',fillColor:C.Color.fromCssColorString(p.kind==='province'?'#bbd9eb':'#fff'),outlineColor:C.Color.fromCssColorString('#16202e'),outlineWidth:3,style:C.LabelStyle.FILL_AND_OUTLINE,pixelOffset:new C.Cartesian2(0,-8)}});return data;};
       const layout=()=>{
         if(!labels)return;const height=v!.camera.positionCartographic.height;
@@ -63,7 +64,7 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
         }else{
           // Three independent downloads; labels appear before boundary geometry.
           let index=0;
-          await Promise.all([0,1,2].map(async()=>{while(index<keys.length&&active()){
+          const loads=await Promise.allSettled([0,1,2].map(async()=>{while(index<keys.length&&active()){
             const key=keys[index++];let loaded=chunks.current.get(key);
             if(!loaded){loaded={};chunks.current.set(key,loaded);}else{chunks.current.delete(key);chunks.current.set(key,loaded);}
             if(labels&&!loaded.labels){const places=await json<Place[]>(`/data/reference/${key}.places.json`+cityVersion);if(!active())return;loaded.labels=makeLabels(places);await v!.dataSources.add(loaded.labels);layout();sync();}
@@ -73,18 +74,22 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
               loaded.lines=lines;await v!.dataSources.add(lines);sync();
             }
           }}));
+          if(loads.some(result=>result.status==='rejected'))throw Error('Map layer pending');
         }
         if(!active())return;
         for(const [key,data] of chunks.current){if(chunks.current.size<=Math.max(8,keys.length))break;if(visible.current.has(key))continue;if(data.lines)v!.dataSources.remove(data.lines,true);if(data.labels)v!.dataSources.remove(data.labels,true);chunks.current.delete(key);}
         sync();layout();setNote(keys.length?'Natural Earth / GeoNames · 1:1000万参考界线 / 省州 / 城市':'Natural Earth / GeoNames · 全球参考界线 / 主要城市');v!.scene.requestRender();
-      }catch{if(active())setNote('部分地理数据暂不可用，已加载图层保留');}
+      }catch{
+        if(active())setNote(view.last?'部分地理数据暂不可用，已保留已加载图层':'正在补载地理数据…');
+        return false;
+      }
     }
-    function schedule(delay=150){const id=++sequence;clearTimeout(timer);timer=setTimeout(()=>void update(id),delay);}
-    const removeStart=cameraMotion(v).start.addEventListener(()=>{moving=true;});
-    const remove=cameraMotion(v).end.addEventListener(()=>{moving=false;schedule();});
+    const updates=settledView(150,update);
+    const removeStart=cameraMotion(v).start.addEventListener(()=>{moving=true;updates.start();});
+    const remove=cameraMotion(v).end.addEventListener(()=>{moving=false;updates.end();});
     const removeFrame=v.scene.preRender.addEventListener(()=>{if(moving&&Date.now()-lastLayout>100){lastLayout=Date.now();refreshLabels?.();}});
-    const resize=new ResizeObserver(()=>schedule());resize.observe(v.container);schedule(0);
-    return()=>{stopped=true;sequence++;clearTimeout(timer);remove();removeStart();removeFrame();resize.disconnect();};
+    const resize=new ResizeObserver(()=>updates.schedule());resize.observe(v.container);updates.schedule(0);
+    return()=>{updates.dispose();remove();removeStart();removeFrame();resize.disconnect();};
   },[ready,boundaries,labels]);
   return note;
 }

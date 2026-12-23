@@ -82,6 +82,27 @@ test('reviewed townships, districts and former towns retain their own names and 
   assert.equal(profile(6997559)[3],'四川省 · 乐山市 · 夹江县 · 木城镇');
   assert.equal(profile(1807529)[3],'上海市 · 嘉定区 · 安亭镇');
 });
+test('Singapore and Johor estates stay distinct from Indonesian regency seats',()=>{
+  for(const [id,label] of [[13118125,'因士迪申山'],[13118126,'利安尼山'],[1880274,'信立村']] as const){
+    const p=profile(id);
+    assert.equal(p[0],label);
+    assert.equal(p[4],'district');
+    assert.ok(ids(label).includes(id));
+  }
+  assert.equal(profile(1880243)[0],'Somapah');
+  assert.ok(ids('苏马巴村').includes(1880243));
+  assert.equal(profile(13118084)[0],'Felda Gugusan Adela');
+  assert.ok(ids('古固山阿迪拉垦殖区').includes(13118084));
+  assert.equal(profile(13118391)[0],'达益安达垦殖区');
+  assert.equal(profile(13118391)[9],'古来县');
+  assert.equal(profile(7620592)[0],'乌鲁地不佬垦殖区');
+  assert.equal(profile(7620592)[9],'新山县');
+  assert.equal(profile(13118084)[3],'马来西亚 · 柔佛州 · 哥打丁宜');
+  const bintan=profile(11010247);
+  assert.equal(bintan[0],'Bandar Seri Bentan');
+  assert.equal(bintan[9],'民丹县');
+  assert.ok(bintan[5]<profile(1880274)[5]);
+});
 
 
 import {sharedCity,sharedCityRequest} from '../src/client/city-index';

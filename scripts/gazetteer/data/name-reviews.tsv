@@ -31,6 +31,7 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 11072148	CN	Puxi	31.24414	121.46592	浦西	上海市	district	10		浦西	https://www.shanghai.gov.cn/nw4411/20260603/d970df3524af4fef9dfef5aa487dc4c2.html
 1628094	ID	Sekupang	1.12723	103.92672	瑟古邦	印度尼西亚 · 廖内群岛省 · 巴淡市	county	9		瑟古邦	https://bpbatam.go.id/%E5%85%B3%E4%BA%8E%E5%B7%B4%E6%B7%A1/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/%E6%B8%AF%E5%8F%A3/
 1649351	ID	Belakangpadang	1.14964	103.89164	巴当后	印度尼西亚 · 廖内群岛省 · 巴淡市	county	9		巴当后	https://bpbatam.go.id/%E6%A6%82%E5%86%B5/%E8%83%8C%E6%99%AF/
+11010247	ID	Bandar Seri Bentan	1.05417	104.48			prefecture	6			https://dinsos.bintankab.go.id/profil/geografis
 1848243	JP	Yorii	36.11567	139.19429	寄居町		county	7	寄居	寄居町	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
 1849186	JP	Urayasu	35.65879	139.90055	浦安市		city	6	浦安	浦安市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
 1850693	JP	Tanashichō	35.72922	139.53813	田无町	东京都 · 西东京市	district	9		田无町	https://www.gotokyo.org/cn/spot/504/index.html
@@ -93,12 +94,19 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 1734883	MY	Rompin	2.7083	102.5047	弄边	马来西亚 · 森美兰州 · 仁保县	city	8		弄边	https://softskill.utar.edu.my/documents/nvreports/N9/281.%20Rompin%20%28%E5%BC%84%E8%BE%B9%29%20-%20N.S%20%28C%29.pdf#page=2
 6697380	MY	Putrajaya	2.93527	101.69112	布城	布城联邦直辖区	government	4	布特拉再也|布城联邦直辖区|布城聯邦直轄區|Putra Jaya	布城	https://my.china-embassy.gov.cn/sgxw/201904/t20190404_1717396.htm
 6930887	MY	Cyberjaya	2.92281	101.65718	赛城		city	7		赛城	https://www.mida.gov.my/zh-hans/success-stories/ic-microsystems/
+7620592	MY	Kemajuan Tanah Ulu Tebrau	1.6358	103.756	乌鲁地不佬垦殖区		town	10	乌鲁地不佬|Ulu Tebrau|Felda Ulu Tebrau	乌鲁地不佬垦殖区	https://www.orientaldaily.com.my/news/videos/2026/07/05/830601
+13118084	MY	Felda Gugusan Adela	1.47877	104.17744		马来西亚 · 柔佛州 · 哥打丁宜	town	9	Adela|Gugusan Adela|古固山阿迪拉垦殖区		https://www.orientaldaily.com.my/news/society/2023/05/10/565125
 13118225	MY	Bukit Rahman Putra	3.21727	101.5608		雪兰莪州 · 八打灵县 · 双溪毛糯	district	9			https://www.mbsa.gov.my/ms-my/hubungikami/Halaman/hubungi_kami.aspx
+13118391	MY	FELDA Taib Andak	1.7336	103.64521	达益安达垦殖区		town	10	达益安达|Taib Andak	达益安达垦殖区	https://www.kpkm.gov.my/images/06-informasi/keratan-akhbar/2019/jun/17-min.pdf#page=13
 2747373	NL	The Hague	52.07667	4.29861	海牙	南荷兰省	government	3	Den Haag|’s-Gravenhage	海牙	https://www.fmprc.gov.cn/web/gjhdq_676201/gj_676203/oz_678770/1206_679234/
 2022890	RU	Khabarovsk	48.46204	135.0971	哈巴罗夫斯克		regional	3		哈巴罗夫斯克	https://wb.weihai.gov.cn/art/2025/11/28/art_13549_5977748.html
 2122104	RU	Petropavlovsk-Kamchatsky	53.06393	158.62751	堪察加彼得罗巴甫洛夫斯克		regional	4		堪察加彼得罗巴甫洛夫斯克	https://jt.hlj.gov.cn/jt/c105090/202610/c00_31987877.shtml
+1880243	SG	Somapah	1.34167	103.96361			district	10	苏马巴村|Somapah Village		https://www.zaobao.com.sg/news/singapore/story20210407-1137663
+1880274	SG	Sennett Estate	1.33194	103.87167	信立村		district	9		信立村	https://sfcca.sg/2022/10/30/%E9%BA%A6%E6%B3%A2%E7%94%B3%EF%BC%9A%E5%B1%95%E9%9C%B2%E4%BA%BA%E6%96%87%E6%83%85%E6%80%80%E7%9A%84%E7%A4%BE%E5%8C%BA/
 1882118	SG	Tanglin Halt	1.30139	103.7975	东陵福	新加坡	district	9		东陵福	https://www.pmo.gov.sg/newsroom/national-day-rally-2012-chinese/
 1882712	SG	One Tree Hill	1.30167	103.82694	独木山		district	10		独木山	https://www.nationalgallery.sg/content/dam/whats-on/exhibitions/diplomacy-and-desire-basoeki-abdullah-in-singapore/Dalam%20SEA_Exhibition%20Content_%E4%B8%AD%E6%96%87.pdf#page=1
+13118125	SG	Institution Hill	1.30049	103.83257	因士迪申山		district	10		因士迪申山	https://www.zaobao.com.sg/realtime/singapore/story20241106-5303132
+13118126	SG	Leonie Hill	1.29819	103.83226	利安尼山		district	10		利安尼山	https://www.zaobao.com.sg/realtime/singapore/story20220908-1310884
 935048	SZ	Lobamba	-26.46667	31.2	洛班巴		government	5		洛班巴	https://www.moj.gov.tw/media/26753/111%E5%B9%B4%E5%BA%A6%E5%96%AE%E4%BD%8D%E6%B1%BA%E7%AE%97-pdf%E6%AA%94.pdf?mediaDL=true#page=169
 601734	TM	Daşoguz	41.83625	59.96661	达绍古兹		regional	4		达绍古兹	https://www.gdqy.gov.cn/attachment/0/23/23988/1330915.pdf#page=32
 5322553	US	Agoura Hills	34.13639	-118.77453	阿古拉山	美国 · 加利福尼亚州	city	8		阿古拉山	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11

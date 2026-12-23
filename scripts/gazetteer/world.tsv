@@ -114125,7 +114125,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 11009838	ID	Ngasem	Ngasem		local			112.04471	-7.79649	0	county	9	
 11009865	ID	Sungai Raya	Sungai Raya		local			109.40389	-0.12694	0	prefecture	8	
 11010168	ID	Sendawar	Sendawar		local			115.69472	-0.23639	0	prefecture	8	
-11010247	ID	Bandar Seri Bentan	Bandar Seri Bentan		local			104.48	1.05417	0	prefecture	8	
+11010247	ID	Bandar Seri Bentan	Bandar Seri Bentan		local			104.48	1.05417	0	prefecture	6	
 11010380	ID	Wiralaga Mulya	Wiralaga Mulya		local			105.49389	-3.84278	0	prefecture	8	
 11010427	ID	Tiakur	Tiakur		local			127.795	-8.15	5227	prefecture	8	
 11011787	ID	Kigamani	Kigamani		local			135.94361	-3.96139	0	prefecture	8	
@@ -163388,7 +163388,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 7620531	MY	Kemajuan Tanah Bukit Besar	Kemajuan Tanah Bukit Besar		local			103.7064	1.7698	2000	town	10	Bukit Besar
 7620532	MY	Kemajuan Tanah Pasir Raja	Kemajuan Tanah Pasir Raja		local			103.6742	1.7578	1467	town	10	Pasir Raja
 7620534	MY	Kemajuan Tanah Bukit Ramon	Kemajuan Tanah Bukit Ramon		local			103.7261	1.7532	1060	town	10	Bukit Ramon
-7620592	MY	Kemajuan Tanah Ulu Tebrau	Kemajuan Tanah Ulu Tebrau		local			103.756	1.6358	2741	town	10	Ulu Tebrau
+7620592	MY	Kemajuan Tanah Ulu Tebrau	Kemajuan Tanah Ulu Tebrau	乌鲁地不佬垦殖区	review			103.756	1.6358	2741	town	10	乌鲁地不佬|Ulu Tebrau|Felda Ulu Tebrau
 7622196	MY	Bandar Al-Muktafi Billah Shah	Bandar Al-Muktafi Billah Shah		local			103.2092	4.6111	5853	city	9	
 7632907	MY	Kampung Batu Sembilan Luar	Kampung Batu Sembilan Luar		local			103.394	4.3493	1028	town	10	Batu Sembilan Luar
 7638949	MY	Kampung Sri Jaya	Kampung Sri Jaya		local			101.9277	3.8299	1801	town	10	Sri Jaya
@@ -163504,7 +163504,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 13118053	MY	Gelung Pepuyu	Gelung Pepuyu		local			100.8201	4.36792	2285	city	10	
 13118054	MY	Kota Samarahan	Kota Samarahan		local			110.48821	1.46031	12724	city	9	
 13118055	MY	Bukit Beruntung	Bukit Beruntung		local			101.55709	3.41558	20023	city	8	
-13118084	MY	Felda Gugusan Adela	Felda Gugusan Adela		local			104.17744	1.47877	6736	town	9	Adela
+13118084	MY	Felda Gugusan Adela	Felda Gugusan Adela		local		马来西亚 · 柔佛州 · 哥打丁宜	104.17744	1.47877	6736	town	9	Adela|Gugusan Adela|古固山阿迪拉垦殖区
 13118085	MY	Sibu Jaya	Sibu Jaya		local			111.97135	2.24026	35000	city	8	
 13118086	MY	Petagas	Petagas		local			116.04991	5.91161	35844	city	8	
 13118087	MY	Kinabatangan	Kinabatangan		local			117.85083	5.58602	10256	city	9	
@@ -163554,7 +163554,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 13118362	MY	Bukit Jalil	Bukit Jalil	武吉加里尔	review			101.68036	3.04913	200000	city	5	
 13118370	MY	Mutiara Damansara	Mutiara Damansara	珍珠白沙罗	review			101.60822	3.15724	10000	city	9	
 13118381	MY	Taman Desa	Taman Desa	郊外岭	review			101.68683	3.10591	25000	town	9	Desa
-13118391	MY	FELDA Taib Andak	FELDA Taib Andak		local			103.64521	1.7336	3058	town	10	
+13118391	MY	FELDA Taib Andak	FELDA Taib Andak	达益安达垦殖区	review			103.64521	1.7336	3058	town	10	达益安达|Taib Andak
 13733575	MY	Taman Desa Kemandol	Taman Desa Kemandol		local			101.56613	2.93992	923	town	11	Desa Kemandol
 1024552	MZ	Xai-Xai	Xai-Xai		local			33.64417	-25.05194	154356	regional	4	
 1024680	MZ	Gorongosa	Gorongosa		local			34.07278	-18.67556	21792	city	8	
@@ -197538,11 +197538,11 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 1880216	SG	Tampines Estate	Tampines Estate	淡滨尼住宅区	review			103.94028	1.35806	0	district	10	Tampines
 1880219	SG	Tai Seng	Tai Seng	大成	review			103.90361	1.33611	13830	district	9	
 1880226	SG	Sungai Simpang	Sungai Simpang		local			103.82667	1.43806	20000	district	8	
-1880243	SG	Somapah	Somapah		local			103.96361	1.34167	1850	district	10	
+1880243	SG	Somapah	Somapah		local			103.96361	1.34167	1850	district	10	苏马巴村|Somapah Village
 1880252	SG	Singapore	Singapore	新加坡	review			103.85007	1.28967	5638700	capital	0	新加坡市
 1880268	SG	Serangoon Garden	Serangoon Garden	实龙岗花园	review			103.8575	1.36389	36080	district	8	
 1880271	SG	Serangoon	Serangoon	实龙岗	review			103.8975	1.36278	116900	district	8	
-1880274	SG	Sennett Estate	Sennett Estate		local			103.87167	1.33194	7190	district	9	
+1880274	SG	Sennett Estate	Sennett Estate	信立村	review			103.87167	1.33194	7190	district	9	
 1880281	SG	Sembawang Hills Estate	Sembawang Hills Estate	三巴旺山	review			103.83028	1.37278	6850	district	9	Sembawang Hills
 1880283	SG	Sembawang Estate	Sembawang Estate	三巴旺	review			103.82861	1.45083	110090	district	8	Sembawang
 1880348	SG	Punggol	Punggol	榜鹅	review			103.90694	1.41444	204150	district	8	
@@ -197629,8 +197629,8 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 13118121	SG	Holland Drive	Holland Drive	荷兰通道	review			103.79289	1.31001	12010	district	9	
 13118122	SG	Margaret Drive	Margaret Drive	玛格烈通道	review			103.80839	1.29682	24160	district	8	
 13118124	SG	One North	One North	纬壹	review			103.78711	1.30016	1010	district	10	
-13118125	SG	Institution Hill	Institution Hill		local			103.83257	1.30049	3760	district	10	
-13118126	SG	Leonie Hill	Leonie Hill		local			103.83226	1.29819	3850	district	10	
+13118125	SG	Institution Hill	Institution Hill	因士迪申山	review			103.83257	1.30049	3760	district	10	
+13118126	SG	Leonie Hill	Leonie Hill	利安尼山	review			103.83226	1.29819	3850	district	10	
 13118127	SG	Oxley	Oxley	欧思礼	review			103.84102	1.29786	1630	district	10	
 13118129	SG	Bencoolen	Bencoolen	明古连	review			103.85018	1.29867	1340	district	10	
 13118130	SG	Rochor	Rochor	梧槽	review			103.85239	1.30415	12920	district	9	

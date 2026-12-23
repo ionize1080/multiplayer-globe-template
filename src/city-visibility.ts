@@ -65,6 +65,17 @@ export function cityLevel(city:CityPlace){
   return city.rank<=6?'regional':'local';
 }
 
+// A deliberate selection gets one slot before normal collision detection.
+// All other pins keep their administrative/population ordering.
+export function orderCityLabels<T extends {city:CityPlace;band:number}>(visible:T[],selected?:number){
+  visible.sort(compareVisibleCities);
+  if(selected!==undefined){
+    const index=visible.findIndex(p=>p.city.id===selected);
+    if(index>0)visible.unshift(visible.splice(index,1)[0]);
+  }
+  return visible;
+}
+
 export function cityDisplayPolicy(density:PlaceDensity,height:number){
   if(density==='major')return {maxRank:3,gapX:25,gapY:22,limit:36};
   if(density==='detailed')return {maxRank:height>5000000?4:height>1400000?7:height>600000?8:height>190000?9:height>100000?10:11,gapX:6,gapY:6,limit:height<400000?44:62};

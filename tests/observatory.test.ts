@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {compareVisibleCities,readingLimit,cityDisplayPolicy,cityLevel,mergeCityPlaces,cityReferenceKeys,type CityPlace} from '../src/city-visibility';
+import {orderCityLabels,compareVisibleCities,readingLimit,cityDisplayPolicy,cityLevel,mergeCityPlaces,cityReferenceKeys,type CityPlace} from '../src/city-visibility';
 import {cityBucket,cityKey} from '../src/client/city-index';
 import {cityOverview} from '../src/client/city-overview';
 import {orderedLocations,CityCache,createCityQueue} from '../src/client/use-city-temperatures';
@@ -157,6 +157,14 @@ test('screen centre breaks ties only after city tier and population',()=>{
  const at=(rank:number,population:number,band:number)=>({city:{name:'test',lat:0,lon:0,rank,population},band});
  const centre=at(7,0,0),edge=at(7,0,10),larger=at(7,5000,10),regional=at(5,0,12);
  assert.deepEqual([edge,centre,larger,regional].sort(compareVisibleCities),[regional,larger,centre,edge]);
+});
+
+test('an explicitly selected district stays visible without changing rank order for other cities',()=>{
+  const rows=[{id:5,rank:10},{id:2,rank:3},{id:1,rank:1}].map(p=>({city:{...p,lat:1,lon:103,name:'Same'},band:1}));
+  const ordered=(selected?:number)=>orderCityLabels([...rows],selected).map(r=>r.city.id);
+  assert.deepEqual(ordered(),[1,2,5]);
+  assert.deepEqual(ordered(5),[5,1,2]);
+  assert.deepEqual(ordered(99),[1,2,5]);
 });
 
 test('after a saturated point budget all remaining cities can still reuse shared D1 hits',async()=>{
