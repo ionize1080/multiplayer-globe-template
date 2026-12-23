@@ -1,3 +1,4 @@
+import {workerUrl} from './worker-url';
 import {mapReadings,type MapReadings} from './city-readings';
 import type {ForecastClock} from './weather-timeline';
 import {readGrid,gridSchema} from '../forecast-transport';
@@ -74,7 +75,7 @@ export function useWeatherLayers(viewer:RefObject<Viewer>,ready:boolean,temperat
     let worker:Worker|undefined,settle:((value:WeatherImages|null)=>void)|undefined;
     if(paint&&typeof Worker!=='undefined'&&typeof OffscreenCanvas!=='undefined'){
       try{
-        worker=new Worker('/dist/weather-worker.js?v=grid4',{type:'module'});
+        worker=new Worker(workerUrl('weather'),{type:'module'});
         worker.onmessage=e=>{settle?.(e.data);settle=undefined;};
         worker.onerror=()=>{worker?.terminate();worker=undefined;settle?.(null);settle=undefined;};
       }catch{}

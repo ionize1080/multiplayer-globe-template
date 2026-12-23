@@ -18,9 +18,18 @@
     <meta name="theme-color" content="#030712" />
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="/normalize.css" />
-    <link rel="stylesheet" href="/dist/index.css?v=cd2df3cdb1ad107d" />
+    <!-- shared modules -->
+    <link rel="modulepreload" href="/dist/v/bootstrap-C575BFIK.js" />
+    <link rel="modulepreload" href="/dist/v/chunk-7NK3VGCF.js" />
+    <link rel="modulepreload" href="/dist/v/chunk-NHGFS5TZ.js" />
+    <link rel="modulepreload" href="/dist/v/chunk-D54F6JTM.js" />
+    <link rel="modulepreload" href="/dist/v/chunk-H777P4SD.js" />
+    <!-- end shared modules -->
+    <link rel="stylesheet" href="/dist/v/index-QN23PISN.css" />
     <style>
+      .boot::before{content:"";width:38px;height:38px;border-radius:50%;background:radial-gradient(ellipse at 62% 44%,#0e2835 52%,transparent 55%),linear-gradient(150deg,#9ef4da,#38789b);box-shadow:-5px 3px 35px #4bd7cc29}
+      .boot #boot-status{font-size:13px;color:#acd0d7}
+      @media(prefers-reduced-motion:no-preference){.boot::before{animation:planet-light 2.4s ease-in-out infinite alternate}@keyframes planet-light{to{transform:rotate(40deg);filter:brightness(1.25)}}}
       .boot {display:grid;place-content:center;justify-items:center;gap:16px;min-height:100svh;background:radial-gradient(ellipse,#0c283d,#030a13 72%);color:#bfceda;font:14px system-ui,sans-serif}
       .boot strong {font-size:26px;color:#9bf2df;letter-spacing:-.04em}
       #boot-reload {color:#a6eada;padding:10px 18px;border:1px solid #8ef1dc50;border-radius:24px}
@@ -34,6 +43,42 @@
       <span id="boot-status" role="status">正在加载地球…</span>
       <a href="" id="boot-reload">重新加载</a>
     </div></div>
-    <script type="module" src="/dist/bootstrap.js?v=a876911951524d3b"></script>
+    <script id="boot-import">
+      (() => {
+        const state = document.getElementById('boot-status');
+        const link = document.getElementById('boot-reload');
+        const key = 'ionize-entry-retry';
+        let failed = false, redirect = 0;
+        const showFailure = () => {
+          if (failed || !state.isConnected) return;
+          failed = true;
+          try {
+            if (navigator.onLine && Date.now() - Number(sessionStorage.getItem(key)) > 60000) {
+              sessionStorage.setItem(key, String(Date.now()));
+              state.textContent = '连接中断，正在重试…';
+              redirect = setTimeout(() => { if (state.isConnected) location.reload(); }, 900);
+              return;
+            }
+          } catch {}
+          state.textContent = navigator.onLine ? '加载失败，请重新加载' : '网络未连接，请检查网络';
+          link.classList.add('available');
+        };
+        let watchdog = setTimeout(showFailure, 12000);
+        import('/dist/v/bootstrap-C575BFIK.js').then(entry => {
+          clearTimeout(watchdog);
+          clearTimeout(redirect);
+          failed = false;
+          watchdog = setTimeout(showFailure, 18000);
+          return entry.start();
+        }).then(() => {
+          clearTimeout(watchdog);
+          clearTimeout(redirect);
+          try { sessionStorage.removeItem(key); } catch {}
+        }).catch(() => {
+          clearTimeout(watchdog);
+          showFailure();
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -204,7 +204,11 @@ export default function Explorer({onExpired,onExit,onLogout}:{onExpired:()=>void
         if(satellite.show)baseLayer.current=satellite;
         v.scene.requestRender();
       }catch{if(!cancelled)setError('卫星底图暂不可用，可切换简洁地图');}
-    })().catch(()=>{if(!cancelled)setError('当前设备无法启动地图，请尝试支持 WebGL 的浏览器。');});
+    })().catch(reason=>{
+      if(cancelled)return;
+      const network=!navigator.onLine||/module|import|fetch|network/i.test(String(reason?.message||''));
+      setError(network?'地图组件下载失败，请检查网络后重试。':'地图未能启动，请检查浏览器的 WebGL 支持。');
+    });
     return()=>{cancelled=true;cleanup?.();css.remove();};
   },[]);
   useEffect(()=>{
@@ -340,7 +344,7 @@ export default function Explorer({onExpired,onExit,onLogout}:{onExpired:()=>void
       <button className="map-info-toggle" aria-expanded={infoOpen} onClick={()=>setInfoOpen(!infoOpen)}>{ready?height:'正在加载地图…'}{progress&&showValues&&<small className="reading-progress">{progress}</small>}{wind&&weatherMode&&windStatus&&<small className="pocket-grid">{windStatus}</small>}<span>图层信息 <FiChevronUp/></span></button>
       {infoOpen&&<div className="map-info-more">{!ready?'加载卫星底图…':'滚轮或双指缩放 · 点击地名查看详情'}
       </div>}
-      {error&&<div>{error}</div>}{baseNote&&<div>{baseNote}</div>}
+      {error&&<div role="alert">{error}{!ready&&<button type="button" onClick={()=>location.reload()}>重新加载</button>}</div>}{baseNote&&<div>{baseNote}</div>}
       {weatherMode&&clouds&&<div>{cloudNote||'加载云图…'}</div>}
       {weatherMode&&(temperature||wind)&&<>{(infoOpen||/不可用|失败|旧缓存|加载|绘制|备用数据/.test(note))&&<div role="status">{infoOpen?note:compactNote}</div>}{temperature&&<div className="weather-legend"><strong>{weatherFields[field].label} <small>{weatherFields[field].unit}</small></strong><div className="weather-scale" style={{background:fieldGradient(field)}}/><div className="weather-ticks scalar-ticks" data-unit={weatherFields[field].unit}>{weatherFields[field].ticks.map((t,i)=>
         <span key={t} style={{left:tickPercent(field,i)+'%'}}>{t}{i===0&&<i> {weatherFields[field].unit}</i>}</span>)}</div></div>}{wind&&<div className="weather-legend legend-wind"><div className="wind-control"><strong>风速 <small>m/s · {dynamicWind?'流线随风向移动':'箭头指向下风向'}</small></strong>{dynamicWind&&<button type="button" disabled={!vectors} aria-label={windStyle.paused?'播放风场动画':'暂停风场动画'} title={windStyle.paused?'继续流线移动':'暂停流线移动'} onClick={()=>windStyle.setPaused(!windStyle.paused)}>{windStyle.paused?<FiPlay/>:<FiPause/>}{windStyle.paused?'播放流线':'暂停流线'}</button>}</div>

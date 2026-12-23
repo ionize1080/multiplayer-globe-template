@@ -1,3 +1,4 @@
+import {workerUrl} from './worker-url';
 import {cameraMotion} from './camera-motion';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import type {Viewer,ImageryLayer} from 'cesium';
@@ -13,7 +14,7 @@ export function useAtlas(viewer:RefObject<Viewer>,ready:boolean,enabled:boolean,
  useEffect(()=>{const v=viewer.current;if(!enabled||!ready||!v)return;let stopped=false,worker:Worker|undefined;const pending=new Map<number,{resolve:(v:RasterReply)=>void;reject:(e:Error)=>void}>();let id=0;setNote('正在加载图谱…');
   void import('cesium').then(C=>{if(stopped||v.isDestroyed())return;const scheme=new C.GeographicTilingScheme();let provider:import('cesium').UrlTemplateImageryProvider;
    if(layer==='climate'||layer==='landform'){
-    worker=new Worker('/dist/atlas-worker.js',{type:'module'});const call=(t:Omit<RasterTask,'id'>)=>new Promise<RasterReply>((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});worker!.postMessage({...t,id:n});});task.current=call;
+    worker=new Worker(workerUrl('atlas'),{type:'module'});const call=(t:Omit<RasterTask,'id'>)=>new Promise<RasterReply>((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});worker!.postMessage({...t,id:n});});task.current=call;
     worker.onmessage=(e:MessageEvent<{id:number;error?:string}&RasterReply>)=>{const entry=pending.get(e.data.id);if(!entry){e.data.bitmap?.close();return;}pending.delete(e.data.id);if(e.data.error){if(e.data.error==='SESSION_EXPIRED')expired.current();entry.reject(Error(e.data.error));}else entry.resolve(e.data);};
     worker.onerror=()=>{setNote('图谱解码失败，请切换图层重试');for(const p of pending.values())p.reject(Error('图谱解码失败'));pending.clear();};
     provider=new C.UrlTemplateImageryProvider({url:'/api/globe/atlas/'+layer+'/{z}/{x}/{y}',tilingScheme:scheme,maximumLevel:layer==='climate'?9:12,enablePickFeatures:false,credit:new C.Credit(atlasMeta[layer].source,true)});

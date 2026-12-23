@@ -1,3 +1,4 @@
+import {workerUrl} from './worker-url';
 import {buildWindPaths,type WindGrid} from './wind-paths';
 type Paths=ReturnType<typeof buildWindPaths>;
 type Next={id:number;grid:WindGrid;dense:boolean;done:(paths:Paths)=>void};
@@ -10,7 +11,7 @@ export class PathBuilder{
   private timer?:ReturnType<typeof setTimeout>;
   private worker?:Worker;
   private closed=false;
-  constructor(create=()=>new Worker('/dist/wind-worker.js?v=paths1',{type:'module'})){
+  constructor(create=()=>new Worker(workerUrl('wind'),{type:'module'})){
     try{
       const worker=this.worker=create();
       worker.onmessage=({data}:{data:{id:number;paths:Paths}})=>{

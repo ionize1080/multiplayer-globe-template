@@ -1,3 +1,4 @@
+import {workerUrl} from './worker-url';
 import type {Track} from '../starlink';
 import {OrbitInterpolator} from './orbit-interpolation';
 import {sampler,interval,paintOrbits,type OrbitBatch,type OrbitInput} from './orbit-batch';
@@ -25,7 +26,7 @@ export class OrbitPipeline {
   if(this.failed){this.useFallback();return;}
   if(!this.worker){
    try{
-    this.worker=new Worker('/dist/orbit-worker.js',{type:'module'});
+    this.worker=new Worker(workerUrl('orbit'),{type:'module'});
     this.worker.onmessage=({data}:MessageEvent<OrbitBatch>)=>{
      if(data.generation!==this.generation)return;
      this.pending.delete(data.start);

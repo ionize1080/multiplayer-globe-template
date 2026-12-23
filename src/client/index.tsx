@@ -1,3 +1,5 @@
+import '../../public/normalize.css';
+import type {LaunchSession} from './launch';
 import "./styles.css";
 import "./observatory.css";
 import "./map-controls.css";
@@ -32,7 +34,7 @@ import {
 } from "./globe-three";
 
 const HomePlace=lazy(()=>import('./home-place'));
-const Explorer = lazy(() => import('./explorer'));
+import {Exploration} from './exploration';
 type MarketQuote = {
   symbol: string;
   yahoo: string;
@@ -333,7 +335,7 @@ const clocksWithFormat=CLOCKS.map(z=>({...z,
   clock:new Intl.DateTimeFormat("en-GB",{timeZone:z.timeZone,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}),
   calendar:new Intl.DateTimeFormat("zh-CN",{timeZone:z.timeZone,month:"short",day:"numeric",weekday:"short"})
 }));
-function App() {
+function App({initial}:{initial:Promise<LaunchSession>}) {
   const settings=useRef<HTMLDialogElement>(null);
   const [quality,setQuality]=useState<GlobeMode>('auto');
   const [paused,setPaused]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -430,7 +432,7 @@ function App() {
     openArticle(selected||station);
   }
   function raiseExplore(){
-    if(globeUser)setInteractionMode('drag');
+    if(globeUser){void import('cesium').catch(()=>{});setInteractionMode('drag');}
     else location.assign('/auth/login');
   }
   const { data, status, error } = useDashboard(exploring?0:45_000);
@@ -459,8 +461,26 @@ function App() {
     if(new URLSearchParams(location.search).get('guest')==='1'){
       setGlobeUser(null);setAuthChecked(true);setInteractionMode('rotate');return;
     }
-    const check=async()=>{try{const res=await fetch('/api/globe/me',{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();if(active){setGlobeUser(data.user);setAuthChecked(true);if(!data.user)setInteractionMode('rotate');else if(new URLSearchParams(location.search).get('explore')==='1'){setInteractionMode('drag');history.replaceState(null,'',location.pathname);}}}catch{if(active){setGlobeUser(null);setAuthChecked(true);setInteractionMode('rotate');}}};
-    void check();const timer=setInterval(check,60000);const focus=()=>void check();window.addEventListener('focus',focus);
+    const check=async(first?:Promise<LaunchSession>)=>{
+      try{
+        const data=first?await first:await fetch('/api/globe/me',{cache:'no-store'}).then(async res=>{
+          if(!res.ok)throw Error();
+          return await res.json() as LaunchSession;
+        });
+        if(!active)return;
+        setGlobeUser(data.user);setAuthChecked(true);
+        if(!data.user)setInteractionMode('rotate');
+        else if(new URLSearchParams(location.search).get('explore')==='1'){
+          setInteractionMode('drag');
+          const url=new URL(location.href);url.searchParams.delete('explore');
+          history.replaceState(history.state,'',url);
+        }
+      }catch{if(active){setGlobeUser(null);setAuthChecked(true);setInteractionMode('rotate');}}
+    };
+    void check(initial);
+    const timer=setInterval(()=>void check(),60000);
+    const focus=()=>void check();
+    window.addEventListener('focus',focus);
     return()=>{active=false;clearInterval(timer);window.removeEventListener('focus',focus);};
   },[]);
   const interactionModeRef = useRef(interactionMode);
@@ -801,7 +821,7 @@ function App() {
                 }}
               />
             </div>
-            {interactionMode === 'drag' && globeUser && <Suspense fallback={<div className="explorer-loading">加载探索模式…</div>}><Explorer key={globeUser.email} onExit={()=>setInteractionMode('rotate')} onExpired={()=>{setGlobeUser(null);setInteractionMode('rotate');}}/></Suspense>}
+            {interactionMode === 'drag' && globeUser && <Exploration key={globeUser.email} onExit={()=>setInteractionMode('rotate')} onExpired={()=>{setGlobeUser(null);setInteractionMode('rotate');}}/>}
           </div>
           <div className="globe-actions">
             <button className="minor-action" onClick={()=>{if(!rotationSpeed)setRotationSpeed(.001);if(paused||!rotationSpeed)selectPlace(undefined);setPaused(!paused&&rotationSpeed>0);}}>{paused||!rotationSpeed?<><FiPlay/>自转</>:<><FiPause/>暂停</>}</button>
@@ -1091,4 +1111,6 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+export function mountHome(initial:Promise<LaunchSession>){
+  createRoot(document.getElementById("root")!).render(<App initial={initial}/>);
+}

@@ -1,28 +1,42 @@
-// Keep the standalone map independent of the dashboard and its polling.
-// A failed ES module import remains failed in the current document's module map.
-const retryKey='ionize-entry-retry';
-// Start the globe texture while the dashboard module downloads. Standalone
-// exploration uses Cesium and should never pay for the observatory texture.
-if(location.hostname!=='map.ionize.club'&&!location.search.includes('explore=1')){
+import {launchMode,launchSession,type LaunchSession} from './launch';
+
+function savedMode(){
+  try{return sessionStorage.getItem('ionize-interaction');}catch{return null;}
+}
+const mode=launchMode(location.hostname,location.search,savedMode());
+const status=document.getElementById('boot-status');
+
+function loadHome(){
   const link=document.createElement('link');
   link.rel='preload';link.as='image';link.crossOrigin='anonymous';link.fetchPriority='high';
   link.href='/data/earth/day-228deba2.jpg';document.head.append(link);
+  return import('./index');
 }
-const entry=location.hostname==='map.ionize.club'?import('./map'):import('./index');
-void entry.then(()=>{
-  try{sessionStorage.removeItem(retryKey);}catch{/* storage is optional */}
-},error=>{
-  console.error('IONIZE entry unavailable',error);
-  const status=document.getElementById('boot-status');
-  try{
-    const last=Number(sessionStorage.getItem(retryKey));
-    if(navigator.onLine&&Date.now()-last>60000){
-      sessionStorage.setItem(retryKey,String(Date.now()));
-      if(status)status.textContent='连接中断，正在重试…';
-      window.setTimeout(()=>location.reload(),1200);
-      return;
-    }
-  }catch{/* Keep the manual link available with storage disabled. */}
-  if(status)status.textContent='地图加载失败，请检查网络后重试';
-  document.getElementById('boot-reload')?.classList.add('available');
-});
+function warmExplorer(session:LaunchSession){
+  if(!session.user)return session;
+  // Fetch both module graphs together. Never start a viewer or allocate
+  // another WebGL canvas before the authenticated map has mounted.
+  void import('./explorer').catch(()=>{});
+  void import('cesium').catch(()=>{});
+  return session;
+}
+export async function start(){
+  const login=launchSession(mode);
+  if(mode==='home'||mode==='guest'){
+    const home=await loadHome();
+    return home.mountHome(login);
+  }
+  if(status)status.textContent='正在打开探索地图…';
+  const [entry,session]=await Promise.all([import('./map'),login.then(warmExplorer)]);
+  if(mode==='direct'&&!session.user){
+    const home=await loadHome();
+    return home.mountHome(login);
+  }
+  if(mode==='direct'){
+    try{sessionStorage.setItem('ionize-interaction','drag');}catch{/* optional */}
+    const url=new URL(location.href);
+    url.searchParams.delete('explore');
+    history.replaceState(history.state,'',url);
+  }
+  entry.mountMap(session,mode==='direct'?loadHome:undefined);
+}

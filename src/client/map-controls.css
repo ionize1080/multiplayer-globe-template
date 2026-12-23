@@ -223,3 +223,10 @@
 .map-reading-strip strong small{font-size:13px;color:inherit}
 .map-reading-strip p{font-size:13px;color:#ecf9ff;margin:5px 0}
 .map-reading-strip>small{display:block;font-size:10px;line-height:1.55;color:#a6c4d3;margin-top:4px}
+
+.map-entry-recovery{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at top,#12303b,#07111c);padding:20px;color:#e2eef4}
+.map-entry-recovery h2{font-weight:600;font-size:22px}
+.map-entry-recovery p{max-width:28em;font-size:14px;color:#bcd2dc;line-height:1.7;margin:12px 0 20px}
+.map-entry-recovery button{display:inline-flex;align-items:center;gap:7px;margin:0 8px 8px 0;border-radius:12px;padding:11px 14px;border:1px solid #96c3dd40;background:#162c39;color:inherit;font-size:13px;cursor:pointer}
+.map-entry-recovery button:first-of-type{background:#a5efd8;color:#0c2128;font-weight:600}
+.map-entry-recovery button:focus-visible{outline:2px solid #c2f8ee;outline-offset:3px}
