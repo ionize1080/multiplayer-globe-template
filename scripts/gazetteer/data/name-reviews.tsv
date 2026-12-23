@@ -92,10 +92,13 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 1732814	MY	Yong Peng	2.0136	103.0659	永平	马来西亚 · 柔佛州	city	8		永平	https://www.fmprc.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_676716/1206x2_676736/201502/t20150224_7985891.shtml
 1732869	MY	Muar	2.0442	102.5689	麻坡	马来西亚 · 柔佛州	city	5		麻坡	https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676716/1206x2_676736/201703/t20170308_7986259.shtml
 1734883	MY	Rompin	2.7083	102.5047	弄边	马来西亚 · 森美兰州 · 仁保县	city	8		弄边	https://softskill.utar.edu.my/documents/nvreports/N9/281.%20Rompin%20%28%E5%BC%84%E8%BE%B9%29%20-%20N.S%20%28C%29.pdf#page=2
+1734914	MY	Kuala Rompin	2.81667	103.48333		马来西亚 · 彭亨州 · 云冰县	city	9	瓜拉云冰		https://www.orientaldaily.com.my/news/society/2026/03/25/806477
 6697380	MY	Putrajaya	2.93527	101.69112	布城	布城联邦直辖区	government	4	布特拉再也|布城联邦直辖区|布城聯邦直轄區|Putra Jaya	布城	https://my.china-embassy.gov.cn/sgxw/201904/t20190404_1717396.htm
 6930887	MY	Cyberjaya	2.92281	101.65718	赛城		city	7		赛城	https://www.mida.gov.my/zh-hans/success-stories/ic-microsystems/
 7620592	MY	Kemajuan Tanah Ulu Tebrau	1.6358	103.756	乌鲁地不佬垦殖区		town	10	乌鲁地不佬|Ulu Tebrau|Felda Ulu Tebrau	乌鲁地不佬垦殖区	https://www.orientaldaily.com.my/news/videos/2026/07/05/830601
-13118084	MY	Felda Gugusan Adela	1.47877	104.17744		马来西亚 · 柔佛州 · 哥打丁宜	town	9	Adela|Gugusan Adela|古固山阿迪拉垦殖区		https://www.orientaldaily.com.my/news/society/2023/05/10/565125
+12750655	MY	Penyabong	1.63109	104.1469		马来西亚 · 柔佛州 · 哥打丁宜县	local	10			https://mapcarta.com/37846988
+13100287	MY	Mukim Tioman	2.7825	104.17		马来西亚 · 彭亨州 · 云冰县	town	10	刁曼岛|Tioman|Pulau Tioman		https://pdt.pahang.gov.my/index.php/info-daerah-rompin/penghulu-rompin
+13118084	MY	Felda Gugusan Adela	1.47877	104.17744		马来西亚 · 柔佛州 · 哥打丁宜县	town	9	Adela|Gugusan Adela|古固山阿迪拉垦殖区		https://www.orientaldaily.com.my/news/society/2023/05/10/565125
 13118225	MY	Bukit Rahman Putra	3.21727	101.5608		雪兰莪州 · 八打灵县 · 双溪毛糯	district	9			https://www.mbsa.gov.my/ms-my/hubungikami/Halaman/hubungi_kami.aspx
 13118391	MY	FELDA Taib Andak	1.7336	103.64521	达益安达垦殖区		town	10	达益安达|Taib Andak	达益安达垦殖区	https://www.kpkm.gov.my/images/06-informasi/keratan-akhbar/2019/jun/17-min.pdf#page=13
 2747373	NL	The Hague	52.07667	4.29861	海牙	南荷兰省	government	3	Den Haag|’s-Gravenhage	海牙	https://www.fmprc.gov.cn/web/gjhdq_676201/gj_676203/oz_678770/1206_679234/
@@ -124,6 +127,7 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 5330443	US	Bradbury	34.14695	-117.9709	布拉德伯里	美国 · 加利福尼亚州	city	10		布拉德伯里	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
 5331835	US	Burbank	34.18084	-118.30897	伯班克	美国 · 加利福尼亚州	city	6		伯班克	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
 5332593	US	Calabasas	34.15778	-118.63842	卡拉巴萨斯	美国 · 加利福尼亚州	city	8		卡拉巴萨斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5333180	US	Camarillo	34.21639	-119.0376		美国 · 加利福尼亚州 · 文图拉县	city	7			https://data.census.gov/table/ACSDP1Y2024.DP05?q=Camarillo+city,+California
 5334519	US	Carson	33.83141	-118.28202	卡森	美国 · 加利福尼亚州	city	7		卡森	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
 5335663	US	Cerritos	33.85835	-118.06479	塞里托斯	美国 · 加利福尼亚州	city	8		塞里托斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
 5337696	US	Claremont	34.09668	-117.71978	克莱蒙特	美国 · 加利福尼亚州	city	8		克莱蒙特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
@@ -134,6 +138,7 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 5340175	US	Covina	34.09001	-117.89034	科维纳	美国 · 加利福尼亚州	city	8		科维纳	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
 5341051	US	Cudahy	33.96057	-118.18535	卡德海	美国 · 加利福尼亚州	city	8	库达希	库达希	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
 5341114	US	Culver City	34.02112	-118.39647	卡尔弗城	美国 · 加利福尼亚州	city	8		卡尔弗城	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5341256	US	Cypress	33.81696	-118.03729		美国 · 加利福尼亚州 · 橙县	city	8			https://ocvote.gov/zh-hans/press-releases/candidate-filing-period-for-the-36th-state-senate-district-special-primary-election-begins-on
 5342992	US	Diamond Bar	34.02862	-117.81034	钻石吧市	美国 · 加利福尼亚州	city	7	钻石吧	钻石吧市	https://www.diamondbarca.gov/DocumentCenter/View/13232/Preserve-Diamond-Bar---Fact-Sheet---Mandarin#page=2
 5343858	US	Downey	33.94001	-118.13257	唐尼	美国 · 加利福尼亚州	city	6		唐尼	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
 5344147	US	Duarte	34.13945	-117.97729	杜阿尔特	美国 · 加利福尼亚州	city	8		杜阿尔特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
@@ -205,6 +210,7 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 5401469	US	Temple City	34.10723	-118.05785	天普市	美国 · 加利福尼亚州	city	8	天普	天普市	https://www.templecityca.gov/934/CHINESE-TCs-SANTA-CLAUS
 5402405	US	Thousand Oaks	34.17056	-118.83759	千橡市	美国 · 加利福尼亚州	city	6	千橡	千橡市	https://www.chinanews.com.cn/m/hr/2017/08-23/8311944.shtml
 5403022	US	Torrance	33.83585	-118.34063	托兰斯	美国 · 加利福尼亚州	city	6		托兰斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5403767	US	Tujunga	34.25223	-118.28841		美国 · 加利福尼亚州 · 洛杉矶县 · 洛杉矶	district	8			https://cd7.lacity.gov/neighborhoods/sunland-tujunga
 5404119	US	Tustin	33.74585	-117.82617	塔斯廷市	美国 · 加利福尼亚州	city	7	塔斯廷	塔斯廷市	https://ceo.ocgov.com/sites/ceo/files/2023-08/Pocket%20Guide%20Resource%20Directory%20Central%204.19.2023_Chinese.pdf#page=2
 5404794	US	Universal City	34.1389	-118.35341	环球城	美国 · 加利福尼亚州	district	8		环球城	https://www.discoverlosangeles.com/sites/default/files/2021-04/IPG20_Chinese_LoRes.pdf#page=6
 5405841	US	Venice	33.99084	-118.46008	威尼斯海滩	美国 · 加利福尼亚州	district	8	Venice Beach	威尼斯海滩	https://media.visitcalifornia.com/zh-cn/%E8%B0%83%E7%A0%94%E6%8A%A5%E5%91%8A%E5%8F%8A%E5%AE%9E%E7%94%A8%E4%BF%A1%E6%81%AF/%E5%8A%A0%E5%B7%9E%E5%90%84%E5%8C%BA%E5%9F%9F%E6%A6%82%E5%86%B5/%E6%B4%9B%E6%9D%89%E7%9F%B6%E5%8E%BF

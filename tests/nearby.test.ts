@@ -97,7 +97,7 @@ test('Singapore and Johor estates stay distinct from Indonesian regency seats',(
   assert.equal(profile(13118391)[9],'古来县');
   assert.equal(profile(7620592)[0],'乌鲁地不佬垦殖区');
   assert.equal(profile(7620592)[9],'新山县');
-  assert.equal(profile(13118084)[3],'马来西亚 · 柔佛州 · 哥打丁宜');
+  assert.equal(profile(13118084)[3],'马来西亚 · 柔佛州 · 哥打丁宜县');
   const bintan=profile(11010247);
   assert.equal(bintan[0],'Bandar Seri Bentan');
   assert.equal(bintan[9],'民丹县');
@@ -118,4 +118,32 @@ test('a public forecast link resolves the gazetteer id, never a caller-supplied 
     assert.equal(hourCell(p!.lat,p!.lon),cell);
   }
   assert.equal(await sharedCity(999999998,async page=>data(page)),undefined);
+});
+
+test('Tioman has a reviewed Pahang parent and Johor namesakes retain their own districts',()=>{
+  const tioman=profile(13100287);
+  assert.equal(tioman[0],'Mukim Tioman');
+  assert.equal(tioman[3],'马来西亚 · 彭亨州 · 云冰县');
+  assert.ok(!tioman[8]&&!tioman[9]);
+  assert.equal(tioman[7],'Asia/Kuala_Lumpur');
+  assert.ok(tioman[15][2].startsWith('https://ebrochures.malaysia.travel/'));
+  for(const name of ['刁曼岛','Pulau Tioman','Tioman'])assert.ok(ids(name).includes(13100287));
+  assert.equal(profile(1732826)[9],'丰盛港县');
+  assert.equal(profile(1732785)[9],'哥打丁宜县');
+  assert.equal(profile(12750655)[0],'Penyabong');
+  assert.equal(profile(12750655)[4],'local');
+  assert.equal(profile(12750655)[3],'马来西亚 · 柔佛州 · 哥打丁宜县');
+  assert.equal(profile(1734914)[0],'Kuala Rompin');
+  assert.deepEqual(ids('瓜拉云冰'),[1734914]);
+  assert.equal(profile(1734883)[0],'弄边');
+});
+
+test('California city and neighborhood search keeps English names and separates other states',()=>{
+  for(const [id,name,parent] of [[5341256,'Cypress','橙县'],[5333180,'Camarillo','文图拉县'],[5403767,'Tujunga','洛杉矶县 · 洛杉矶']] as const){
+    assert.equal(profile(id)[0],name);
+    assert.equal(profile(id)[3],'美国 · 加利福尼亚州 · '+parent);
+    assert.ok(ids(name).includes(id));
+  }
+  assert.ok(ids('Cypress').includes(4684724));
+  assert.notEqual(profile(4684724)[3],profile(5341256)[3]);
 });

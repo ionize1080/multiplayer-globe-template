@@ -90,6 +90,10 @@ def context(gid,country,existing,original,label,role):
     reviewed_admin=(country,region,county) in reviews.admin
     region,county=reviews.administrative(country,region,county,original,label,role)
     if existing:
+        # A verified parent may correct a misplaced GeoNames point. Never
+        # append a translated county from a conflicting first-level region.
+        if country in ('MY','ID') and region and region not in existing.split(' · '):
+            county=''
         region=''
         # A reviewed street or former city in Japan has a full current
         # parent. GeoNames can retain the old district after a merger.

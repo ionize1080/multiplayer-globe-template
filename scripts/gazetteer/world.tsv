@@ -163006,7 +163006,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 1734883	MY	Rompin	Rompin	弄边	review		马来西亚 · 森美兰州 · 仁保县	102.5047	2.7083	41931	city	8	
 1734885	MY	Gemas	Gemas	金马士	naer:36728			102.6117	2.5832	29777	city	8	
 1734897	MY	Padang Endau	Padang Endau	兴楼	review			103.61504	2.65568	14517	city	9	
-1734914	MY	Kuala Rompin	Kuala Rompin		local			103.48333	2.81667	10417	city	9	
+1734914	MY	Kuala Rompin	Kuala Rompin		local		马来西亚 · 彭亨州 · 云冰县	103.48333	2.81667	10417	city	9	瓜拉云冰
 1734949	MY	Kampung Tekek	Kampung Tekek		local			104.1592	2.8147	2000	town	10	Tekek
 1734971	MY	Pekan	Pekan	北根	naer:52767			103.3996	3.4836	31826	city	8	
 1734978	MY	Nenasi	Nenasi		local			103.4444	3.1373	627	city	11	
@@ -163485,11 +163485,11 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 12750652	MY	Perling	Perling	柏伶	review		马来西亚 · 柔佛州	103.68381	1.48061	101263	district	9	
 12750653	MY	Chaah Bahru	Chaah Bahru	新三合港	review			103.02219	2.09934	5509	city	9	
 12750654	MY	Mukim Pulai	Mukim Pulai	蒲来	review			103.66667	1.53333	505661	district	8	
-12750655	MY	Penyabong	Penyabong		local			104.1469	1.63109	1218	city	10	
+12750655	MY	Penyabong	Penyabong		local		马来西亚 · 柔佛州 · 哥打丁宜县	104.1469	1.63109	1218	local	10	
 12808700	MY	Seremban 3	Seremban 3		local			101.93111	2.67361	8403	city	9	
 12808701	MY	Hendrop	Hendrop		local			101.5521	4.719	1295	city	10	
 13061022	MY	Bandar Mahkota Cheras	Bandar Mahkota Cheras	蕉赖皇冠城	review			101.79844	3.0542	100000	city	6	
-13100287	MY	Mukim Tioman	Mukim Tioman		local			104.17	2.7825	1874	town	10	
+13100287	MY	Mukim Tioman	Mukim Tioman		local		马来西亚 · 彭亨州 · 云冰县	104.17	2.7825	1874	town	10	刁曼岛|Tioman|Pulau Tioman
 13100478	MY	Paya Terubong	Paya Terubong		local			100.27972	5.37278	226712	city	5	
 13100479	MY	Bukit Jambul	Bukit Jambul		local			100.28996	5.3337	1875	city	10	
 13100480	MY	Kampung Wakaf Sku	Kampung Wakaf Sku		local			102.24229	6.11625	1125	town	10	Wakaf Sku
@@ -163504,7 +163504,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 13118053	MY	Gelung Pepuyu	Gelung Pepuyu		local			100.8201	4.36792	2285	city	10	
 13118054	MY	Kota Samarahan	Kota Samarahan		local			110.48821	1.46031	12724	city	9	
 13118055	MY	Bukit Beruntung	Bukit Beruntung		local			101.55709	3.41558	20023	city	8	
-13118084	MY	Felda Gugusan Adela	Felda Gugusan Adela		local		马来西亚 · 柔佛州 · 哥打丁宜	104.17744	1.47877	6736	town	9	Adela|Gugusan Adela|古固山阿迪拉垦殖区
+13118084	MY	Felda Gugusan Adela	Felda Gugusan Adela		local		马来西亚 · 柔佛州 · 哥打丁宜县	104.17744	1.47877	6736	town	9	Adela|Gugusan Adela|古固山阿迪拉垦殖区
 13118085	MY	Sibu Jaya	Sibu Jaya		local			111.97135	2.24026	35000	city	8	
 13118086	MY	Petagas	Petagas		local			116.04991	5.91161	35844	city	8	
 13118087	MY	Kinabatangan	Kinabatangan		local			117.85083	5.58602	10256	city	9	
@@ -229835,7 +229835,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 5332975	US	Calpella	Calpella		local			-123.20389	39.2335	679	city	11	
 5333174	US	Calwa	Calwa		local			-119.75848	36.71051	818	city	11	
 5333177	US	Camanche Village	Camanche Village		local			-120.97327	38.26992	847	city	11	
-5333180	US	Camarillo	Camarillo		local			-119.0376	34.21639	67608	city	7	
+5333180	US	Camarillo	Camarillo		local		美国 · 加利福尼亚州 · 文图拉县	-119.0376	34.21639	67608	city	7	
 5333207	US	Cambria	Cambria		local			-121.08075	35.56414	6032	city	9	
 5333219	US	Cambrian Park	Cambrian Park		local			-121.93079	37.25689	3282	district	10	
 5333282	US	Cameron Park	Cameron Park		local			-120.98716	38.66879	18228	city	8	
@@ -229930,7 +229930,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 5341114	US	Culver City	Culver City	卡尔弗城	review		美国 · 加利福尼亚州	-118.39647	34.02112	39717	city	8	
 5341145	US	Cupertino	Cupertino		local			-122.03218	37.323	60572	city	7	
 5341210	US	Cutler	Cutler		local			-119.28678	36.52328	5000	city	9	
-5341256	US	Cypress	Cypress		local			-118.03729	33.81696	49290	city	8	
+5341256	US	Cypress	Cypress		local		美国 · 加利福尼亚州 · 橙县	-118.03729	33.81696	49290	city	8	
 5341430	US	Daly City	Daly City		local			-122.46192	37.70577	106562	city	6	
 5341483	US	Dana Point	Dana Point		local			-117.69811	33.46697	34181	city	8	
 5341531	US	Danville	Danville		local			-121.99996	37.82159	44400	city	8	
@@ -230665,7 +230665,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 5403269	US	Tranquillity	Tranquillity		local			-120.25266	36.64884	799	city	11	
 5403297	US	Traver	Traver		local			-119.48485	36.45523	713	city	11	
 5403676	US	Truckee	Truckee	特拉基	naer:61061			-120.18325	39.32796	16299	city	8	
-5403767	US	Tujunga	Tujunga		local			-118.28841	34.25223	26527	district	8	
+5403767	US	Tujunga	Tujunga		local		美国 · 加利福尼亚州 · 洛杉矶县 · 洛杉矶	-118.28841	34.25223	26527	district	8	
 5403783	US	Tulare	Tulare		local			-119.34734	36.20773	62315	city	7	
 5403971	US	Tuolumne City	Tuolumne City		local			-120.2413	37.9627	1779	city	10	
 5404024	US	Turlock	Turlock	特洛克	naer:61319			-120.84659	37.49466	72292	city	7	
