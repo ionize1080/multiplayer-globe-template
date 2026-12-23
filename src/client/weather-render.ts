@@ -1,8 +1,12 @@
+import {windSampler,type WindFrame} from '../wind-grid';
+import {forecastSampler,type ForecastBlock} from '../forecast-block';
 import {fieldColor,type WeatherField} from './weather-palettes';
 import {interpolate,wrapLongitude,type Bounds,type WeatherGrid,type WeatherTile} from '../weather-tiles';
-const stops=[[-40,53,39,132],[-20,51,104,202],[0,58,177,207],[10,104,202,169],[20,235,220,127],[30,243,156,78],[40,213,75,63],[50,141,34,83]];
+const windStops=[[0,31,70,112],[3,28,121,167],[6,23,163,163],[10,87,193,137],[15,242,203,85],[20,248,128,64],[25,218,71,109],[30,137,64,159]];
+export const windGradient='linear-gradient(90deg,'+windStops.map(([v,r,g,b])=>'rgb('+[r,g,b].join(',')+') '+(v/30*100)+'%').join(',')+')';
+const temperatureStops=[[-40,53,39,132],[-20,51,104,202],[0,58,177,207],[10,104,202,169],[20,235,220,127],[30,243,156,78],[40,213,75,63],[50,141,34,83]];
 export function weatherColor(value:number,temperature:boolean):number[]{
-  const t=temperature?value:value*3-40;
+  const stops=temperature?temperatureStops:windStops,t=value;
   let i=0;while(i<stops.length-2&&t>stops[i+1][0])i++;
   const a=stops[i],b=stops[i+1],f=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));
   return [1,2,3].map(k=>Math.round(a[k]*(1-f)+b[k]*f));
@@ -23,22 +27,30 @@ export function weatherSampler(global:WeatherGrid|null,tiles:WeatherTile[]){
     return interpolate(global.points,[bottom*24+left,bottom*24+right,(bottom+1)*24+left,(bottom+1)*24+right],x-left,y-bottom);
   };
 }
-export async function drawWeather(bounds:Bounds,global:WeatherGrid|null,tiles:WeatherTile[],temperature:boolean,wind:boolean,width:number,height:number,cancelled:()=>boolean,field:WeatherField='temperature'){
-  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-  const ctx=canvas.getContext('2d')!,pixels=ctx.createImageData(width,height),sample=weatherSampler(global,tiles);
+export async function drawWeather(bounds:Bounds,global:WeatherGrid|null,tiles:WeatherTile[],temperature:boolean,wind:boolean,width:number,height:number,cancelled:()=>boolean,field:WeatherField='temperature',blocks:ForecastBlock[]=[],detail?:WindFrame){
+  const makeCanvas=()=>typeof document==='undefined'?new OffscreenCanvas(1,1):document.createElement('canvas');
+  const canvas=makeCanvas();canvas.width=width;canvas.height=height;
+  // Interpolate the smooth field on a
+  // smaller surface, then composite contours and wind vectors at full resolution.
+  const raster=makeCanvas();
+  const stride=detail&&!temperature?2:3;
+  const w=raster.width=Math.ceil(width/stride),h=raster.height=Math.ceil(height/stride);
+  const ctx=canvas.getContext('2d') as CanvasRenderingContext2D|OffscreenCanvasRenderingContext2D,brush=raster.getContext('2d') as CanvasRenderingContext2D|OffscreenCanvasRenderingContext2D,pixels=brush.createImageData(w,h),sample=windSampler(blocks.length?forecastSampler(blocks,field):weatherSampler(global,tiles),detail,temperature);
   const east=bounds.east<=bounds.west?bounds.east+360:bounds.east;
   const at=(x:number,y:number)=>sample(bounds.north-(y+.5)/height*(bounds.north-bounds.south),bounds.west+(x+.5)/width*(east-bounds.west));
-  for(let y=0;y<height;y++){
-    if(y%64===0){await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));if(cancelled())return null;}
-    for(let x=0;x<width;x++){
-      const data=at(x,y),value=temperature?data.temperature:data.wind;
-      if(value===null)continue;const i=(y*width+x)*4,color=temperature?fieldColor(value,field):weatherColor(value,false);
+  let slice=performance.now();
+  for(let y=0;y<h;y++){
+    if(typeof document!=='undefined'&&y%8===0&&performance.now()-slice>6){await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));if(cancelled())return null;slice=performance.now();}
+    for(let x=0;x<w;x++){
+      const data=at((x+.5)*width/w-.5,(y+.5)*height/h-.5),value=temperature?data.temperature:data.wind;
+      if(value===null)continue;const i=(y*w+x)*4,color=temperature?fieldColor(value,field):weatherColor(value,false);
       pixels.data[i]=color[0];pixels.data[i+1]=color[1];pixels.data[i+2]=color[2];pixels.data[i+3]=255;
     }
   }
-  ctx.putImageData(pixels,0,0);
+  brush.putImageData(pixels,0,0);
+  ctx.drawImage(raster,0,0,width,height);
   // Thin 5°C contours expose actual field structure without adding fake texture.
-  if(temperature&&field==='temperature'&&tiles.length){
+  if(temperature&&field==='temperature'&&(tiles.length||blocks.some(t=>t.step===.25))){
     ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=.65;
     for(let y=0;y<height-12;y+=12)for(let x=0;x<width-12;x+=12){
       const corners=[[x,y],[x+12,y],[x+12,y+12],[x,y+12]];
@@ -51,8 +63,8 @@ export async function drawWeather(bounds:Bounds,global:WeatherGrid|null,tiles:We
       }
     }
   }
-  const arrows=document.createElement('canvas');arrows.width=width;arrows.height=height;
-  if(wind){const pen=arrows.getContext('2d')!;
+  const arrows=makeCanvas();arrows.width=wind?width:1;arrows.height=wind?height:1;
+  if(wind){const pen=arrows.getContext('2d') as CanvasRenderingContext2D|OffscreenCanvasRenderingContext2D;
     for(let y=32;y<height;y+=64)for(let x=32;x<width;x+=64){
       const data=at(x,y);if(data.u===null||data.v===null||data.wind===null||data.wind<.2)continue;
       pen.save();pen.translate(x,y);pen.rotate(Math.atan2(-data.u,-data.v));
@@ -61,4 +73,17 @@ export async function drawWeather(bounds:Bounds,global:WeatherGrid|null,tiles:We
     }
   }
   return {canvas,arrows};
+}
+
+export type WeatherJob={detail?:WindFrame;bounds:Bounds;blocks:ForecastBlock[];fallback:WeatherGrid|null;temperature:boolean;wind:boolean;width:number;height:number;field:WeatherField};
+export type WeatherImages={color:ImageBitmap|HTMLCanvasElement;arrows:ImageBitmap|HTMLCanvasElement|null};
+function surface(canvas:HTMLCanvasElement|OffscreenCanvas){
+  return 'transferToImageBitmap' in canvas?canvas.transferToImageBitmap():canvas;
+}
+export async function encodeWeather(job:WeatherJob,cancelled:()=>boolean):Promise<WeatherImages|null>{
+  const {bounds,blocks,temperature,wind,width,height,field}=job;
+  const fallback=job.fallback&&field!=='temperature'?{...job.fallback,points:job.fallback.points.map(p=>({...p,temperature:p[field]??null}))}:job.fallback;
+  const result=await drawWeather(bounds,fallback,[],temperature,wind,width,height,cancelled,field,blocks,job.detail);
+  if(!result||cancelled())return null;
+  return {color:surface(result.canvas),arrows:wind?surface(result.arrows):null};
 }

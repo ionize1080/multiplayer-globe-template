@@ -7,9 +7,9 @@ export async function searchPlaces(request:Request,db:D1Database,userKey:string)
  const natural=naturalPlace(query);if(natural)return Response.json({results:[natural],source:'IONIZE reference gazetteer'},{headers:{'Cache-Control':'private, max-age=86400'}});
  const coordinates=parseCoordinates(query);if(coordinates)return Response.json({results:[{...coordinates,id:'coordinates',name:'经纬度位置',detail:'WGS84',kind:'coordinate'}]});
  const queries=searchQueries(query);
- const data=await weatherData(db,'place-search-v2:'+await digest(query),queries.length,86400,async()=>{
-  const groups=await Promise.allSettled(queries.map(async q=>{const url=new URL('https://photon.komoot.io/api/');url.search=new URLSearchParams({q,limit:'8'}).toString();
-   const r=await fetch(url,{headers:{'User-Agent':'ionize.club location explorer (https://ionize.club)','Accept-Language':'zh,en;q=0.8'},signal:AbortSignal.timeout(12000)});
+ const data=await weatherData(db,'place-search-v3:'+await digest(query),queries.length,86400,async()=>{
+  const groups=await Promise.allSettled(queries.map(async q=>{const url=new URL('https://photon.komoot.io/api/');url.search=new URLSearchParams({q,limit:'8',lang:'en'}).toString();
+   const r=await fetch(url,{headers:{'User-Agent':'ionize.club location explorer (https://ionize.club)','Accept-Language':'en'},signal:AbortSignal.timeout(12000)});
    if(!r.ok)throw Error('Search unavailable');return photonResults(await r.json());}));
   if(groups.every(g=>g.status==='rejected'))throw Error('Search unavailable');
   return {results:clarifyWashington(mergeSearchResults(groups.flatMap(g=>g.status==='fulfilled'?[g.value]:[])),query),source:'Photon / OpenStreetMap'};

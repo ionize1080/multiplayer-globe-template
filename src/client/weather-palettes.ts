@@ -6,4 +6,11 @@ export const weatherFields={
  cloud:{label:'总云量',unit:'%',ticks:['0','25','50','75','100'],stops:[[0,32,70,107],[25,80,115,147],[50,136,158,178],[75,199,211,222],[100,249,250,252]]}
 };
 export function fieldColor(value:number,field:WeatherField){const stops=weatherFields[field].stops;let i=0;while(i<stops.length-2&&value>stops[i+1][0])i++;const a=stops[i],b=stops[i+1],f=Math.max(0,Math.min(1,(value-a[0])/(b[0]-a[0])));return [1,2,3].map(k=>Math.round(a[k]*(1-f)+b[k]*f));}
-export function fieldGradient(field:WeatherField){const s=weatherFields[field].stops;return `linear-gradient(90deg,${s.map(p=>`rgb(${p.slice(1).join(',')}) ${(p[0]-s[0][0])/(s.at(-1)![0]-s[0][0])*100}%`).join(',')})`;}
+export function tickPercent(field:WeatherField,index:number){
+  const s=weatherFields[field].stops;
+  return (s[index][0]-s[0][0])/(s.at(-1)![0]-s[0][0])*100;
+}
+export function fieldGradient(field:WeatherField){
+  return 'linear-gradient(90deg,'+weatherFields[field].stops.map((p,i)=>
+    'rgb('+p.slice(1).join(',')+') '+tickPercent(field,i)+'%').join(',')+')';
+}

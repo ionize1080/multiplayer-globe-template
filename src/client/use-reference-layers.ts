@@ -1,3 +1,5 @@
+import {cityVersion} from './city-version';
+import {cameraMotion} from './camera-motion';
 import {visibleRectangle} from './visible-rectangle';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import type {Viewer,DataSource} from 'cesium';
@@ -49,7 +51,7 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
       try{
         const rect=visibleRectangle(v!,C),height=v!.camera.positionCartographic.height,keys:string[]=[];
         if((boundaries||labels)&&rect&&height<3000000){
-          if(!manifest.current)manifest.current=new Set((await json<{tiles:string[]}>('/data/reference/index.json')).tiles);
+          if(!manifest.current)manifest.current=new Set((await json<{tiles:string[]}>('/data/reference/index.json'+cityVersion)).tiles);
           const west=C.Math.toDegrees(rect.west),east=C.Math.toDegrees(rect.east)+(rect.east<rect.west?360:0),south=C.Math.toDegrees(rect.south),north=C.Math.toDegrees(rect.north);
           if(east-west<65&&north-south<45)for(let y=Math.max(0,Math.floor((south+90)/20));y<=Math.min(8,Math.floor((north+90)/20));y++)for(let x=Math.floor((west+180)/20);x<=Math.floor((east+180)/20);x++){const key=`${((x%18)+18)%18}-${y}`;if(manifest.current.has(key))keys.push(key);}
         }
@@ -63,7 +65,7 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
           await Promise.all([0,1,2].map(async()=>{while(index<keys.length&&active()){
             const key=keys[index++];let loaded=chunks.current.get(key);
             if(!loaded){loaded={};chunks.current.set(key,loaded);}else{chunks.current.delete(key);chunks.current.set(key,loaded);}
-            if(labels&&!loaded.labels){const places=await json<Place[]>(`/data/reference/${key}.places.json`);if(!active())return;loaded.labels=makeLabels(places);await v!.dataSources.add(loaded.labels);layout();sync();}
+            if(labels&&!loaded.labels){const places=await json<Place[]>(`/data/reference/${key}.places.json`+cityVersion);if(!active())return;loaded.labels=makeLabels(places);await v!.dataSources.add(loaded.labels);layout();sync();}
             if(boundaries&&!loaded.lines){const payload=await json<object>(`/data/reference/${key}.json`);if(!active())return;
               const lines=await C.GeoJsonDataSource.load(payload,{stroke:C.Color.fromCssColorString('#dce9f3'),strokeWidth:1.1,clampToGround:false});if(!active())return;
               for(const entity of lines.entities.values)if(entity.polyline&&entity.properties?.kind?.getValue()==='province')entity.polyline.material=new C.ColorMaterialProperty(C.Color.fromCssColorString('#a6c2d8').withAlpha(.65));
@@ -77,8 +79,8 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
       }catch{if(active())setNote('部分地理数据暂不可用，已加载图层保留');}
     }
     function schedule(delay=150){const id=++sequence;clearTimeout(timer);timer=setTimeout(()=>void update(id),delay);}
-    const removeStart=v.camera.moveStart.addEventListener(()=>{moving=true;});
-    const remove=v.camera.moveEnd.addEventListener(()=>{moving=false;schedule();});
+    const removeStart=cameraMotion(v).start.addEventListener(()=>{moving=true;});
+    const remove=cameraMotion(v).end.addEventListener(()=>{moving=false;schedule();});
     const removeFrame=v.scene.preRender.addEventListener(()=>{if(moving&&Date.now()-lastLayout>100){lastLayout=Date.now();refreshLabels?.();}});
     const resize=new ResizeObserver(()=>schedule());resize.observe(v.container);schedule(0);
     return()=>{stopped=true;sequence++;clearTimeout(timer);remove();removeStart();removeFrame();resize.disconnect();};

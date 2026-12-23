@@ -1,11 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {Miniflare} from 'miniflare';
+import {testWorker} from './test-worker';
 import {weatherTile,weatherGrid} from '../src/server/weather-grid';
 import {weatherData,weatherPoint,WeatherLimit} from '../src/server/weather-access';
 test('global grid sends one disabled-downscaling value for each of 264 locations',async()=>{
-  const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
+  const mf=await testWorker({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
   const original=globalThis.fetch;
   try{
     const db=await mf.getD1Database('DB');for(const sql of readFileSync('migrations/0001_weather_cache.sql','utf8').split(';').filter(s=>s.trim()))await db.prepare(sql).run();
@@ -14,14 +14,14 @@ test('global grid sends one disabled-downscaling value for each of 264 locations
   }finally{globalThis.fetch=original;await mf.dispose();}
 });
 test('point air temperature bypasses cached lapse-rate artifacts and reports sea-level pressure',async()=>{
-  const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
+  const mf=await testWorker({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
   const original=globalThis.fetch;let calls=0;
   try{
     const db=await mf.getD1Database('DB');for(const sql of readFileSync('migrations/0001_weather_cache.sql','utf8').split(';').filter(s=>s.trim()))await db.prepare(sql).run();
     await weatherData(db,'point:31.79:89.12',1,1800,async()=>({current:{temperature_2m:-27.8}}));
     globalThis.fetch=async(input)=>{
       calls++;const url=new URL(String(input));assert.equal(url.searchParams.get('elevation'),'nan');assert.equal(url.searchParams.get('cell_selection'),'nearest');
-      assert.ok(url.searchParams.get('current')!.includes('pressure_msl'));assert.ok(!url.searchParams.get('current')!.includes('surface_pressure'));
+      assert.ok(url.searchParams.get('minutely_15')!.includes('pressure_msl'));assert.ok(!url.searchParams.get('minutely_15')!.includes('surface_pressure'));
       return Response.json({latitude:31.8102,longitude:89.1346,current:{time:'2026-11-03T09:00',temperature_2m:1.8,pressure_msl:1018.7},current_units:{temperature_2m:'°C',pressure_msl:'hPa'}});
     };
     const request=new Request('https://ionize.club/api/globe/point?v=2&lat=31.7873&lon=89.1181');
@@ -30,7 +30,7 @@ test('point air temperature bypasses cached lapse-rate artifacts and reports sea
   }finally{globalThis.fetch=original;await mf.dispose();}
 });
 test('weather cache shares results, coalesces misses, and enforces a global hourly budget',async()=>{
-  const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
+  const mf=await testWorker({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
   try {
     const db=await mf.getD1Database('DB');
     for(const sql of readFileSync('migrations/0001_weather_cache.sql','utf8').split(';').filter(s=>s.trim()))await db.prepare(sql).run();
@@ -50,7 +50,7 @@ test('weather cache shares results, coalesces misses, and enforces a global hour
 });
 
 test('regional endpoint batches 25 WGS84 locations, shares cache and labels a bounded stale fallback',async()=>{
-  const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
+  const mf=await testWorker({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
   const original=globalThis.fetch;let calls=0;
   try{
     const db=await mf.getD1Database('DB');for(const sql of readFileSync('migrations/0001_weather_cache.sql','utf8').split(';').filter(s=>s.trim()))await db.prepare(sql).run();

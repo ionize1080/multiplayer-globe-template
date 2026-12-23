@@ -1,3 +1,29 @@
+# IONIZE · 地球观测台
+
+[访客首页](https://ionize.club/?guest=1) · [自由探索](https://ionize.club/?explore=1) · [地名数据](https://ionize.club/data/places.html) · [天气数据](https://ionize.club/data/weather-attribution.html)
+
+地球观测台使用 Three.js 绘制访客地球，在 Cesium 地图提供城市天气、风场时间轴、自然图谱、卫星影像和物种名录。地图助手可以直接答题，也可在获得许可后按需读取视图、点位或矩形选区。
+
+## 本地验证
+
+建议使用 Node.js 24 LTS、npm 与 Python 3.10 以上版本。地名编译只用 Python 标准库。首次构建或订正源数据后，会按内容版本自动重建缺少的目录分片。
+
+```sh
+npm ci
+npm run places:check
+npm run places:test
+npm run check
+npm test
+```
+
+- `npm run dev` 使用本地 Wrangler。完整登录与助手依赖配置好的 IONACS、VEAIX 服务绑定。生产 D1、身份服务和路由不可用于本地试验。
+- [更新地名与统计用区划代码](scripts/gazetteer/README.md)说明数据来源、城市层级、订正规则、候选更新审核与回退。
+- [架构、验证与运行说明](docs/ionize-release-20261223.md)记录地图与 AI 对接方法、使用限制、性能测量和测试步骤。
+- [VEAIX 检索组件](https://github.com/ionize1080/llm-chat-app-template/tree/codex/ionize-search-and-forecast-20261223/search-kit) 与应用组件由 `package-lock.json` 锁定。仓库内的 `vendor/` 已提供构建所需归档。
+
+<details>
+<summary>上游 Multiplayer Globe 模板说明</summary>
+
 # Multiplayer Globe App
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/multiplayer-globe-template)
@@ -42,3 +68,5 @@ A live public deployment of this template is available at [https://multiplayer-g
    ```bash
    npx wrangler deploy
    ```
+
+</details>

@@ -1,0 +1,204 @@
+id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
+2394819	BJ	Cotonou	6.36536	2.41833	科托努		government	3		科托努	https://www.fmprc.gov.cn/web/gjhdq_676201/gj_676203/fz_677316/1206_677414/1206x0_677416/
+3911925	BO	La Paz	-16.5	-68.15	拉巴斯		government	2		拉巴斯	https://bo.china-embassy.gov.cn/zbgx_0/blwygk/202607/t20260725_11992020.htm
+6824985	CN	Zijun	24.9555	102.77264	子君	云南省 · 昆明市 · 官渡区 · 矣六街道	local	10		子君	https://www.kunming.cn/news/upload/resources/file/2024/05/30/1630179.pdf#page=1
+6825173	CN	Yangfu	24.9727	102.785	羊甫	云南省 · 昆明市 · 官渡区 · 小板桥街道	local	10		羊甫	https://scjgj.sc.gov.cn/scjgj/c104536/2021/9/3/5f7a66884bce48f2bf2c9c04bccdf992/files/f47eb13a539c4c4495e0151eaea5677f.pdf#page=14
+6958997	CN	Liuli	30.60008	104.09239	琉璃	四川省 · 成都市 · 锦江区 · 锦华路街道	local	10		琉璃	https://cdvcg.cdcyjt.com/news_details.thtml?cid=32814&t=1065
+6959006	CN	Shengdeng	30.68366	104.12824	圣灯	四川省 · 成都市 · 成华区 · 二仙桥街道	local	10		圣灯	https://cbgc.scol.com.cn/news/7871114
+6959011	CN	Dongzikou	30.72369	104.05228	洞子口	四川省 · 成都市 · 金牛区 · 沙河源街道	local	10		洞子口	https://www.sport.gov.cn/rlzx/n14894/c24432329/content.html
+6959197	CN	Dongpo	30.67066	103.97889	东坡	四川省 · 成都市 · 青羊区	local	10		东坡	https://www.sport.gov.cn/n4/n264/n15336/c25074025/content.html
+8540500	CN	Malu	31.3765	121.2939	马陆	上海市 · 嘉定区	local	11		马陆	https://english.jiading.gov.cn/2026-06/17/c_1181663.htm
+10016110	CN	Luoya	24.9584	102.732	罗衙	云南省 · 昆明市 · 官渡区 · 官渡街道	local	10		罗衙	https://www.hh.gov.cn/virtual_attach_file.vsb?afc=NUmUT8o7CboRrRLt8WfLlCsn7CPMRvjPU8lboz7so7-PMNl0gihFp2hmCIa0nShknSyZM1y4UmGPozLsLlCYM4L4MmfVM4LiUlnkMzWRL8nFL4nRnNMfL4MFoRNDMRGJv2ntuDlhgjfNQmOeo4xwqdXYp5XtgDTJQty0LzNDMzLYg49sMzNiL1bw62w8c#page=4
+10016111	CN	Guangwei	24.9584	102.783	广卫	云南省 · 昆明市 · 官渡区 · 矣六街道	local	10		广卫	https://www.kunming.cn/news/c/2020-07-22/13006326.shtml
+10156281	CN	Rixincun	25.0017	102.728	日新村	云南省 · 昆明市 · 官渡区	local	10		日新村	https://www.xinping.gov.cn/xpxzfxxgk/wgjyxpxrlzyhshbzj/20250714/1612113.html
+10156304	CN	Shuangqiao	25.0084	102.73	双桥	云南省 · 昆明市 · 官渡区 · 关上街道	local	10		双桥	https://www.kunming.cn/news/c/2021-01-06/13130806.shtml
+10156315	CN	Yangjiadi	25.0103	102.686	杨家地	云南省 · 昆明市 · 西山区 · 福海街道	local	10		杨家地	https://ynmz.yn.gov.cn/cms/shuanggongshi/12062.html
+10156326	CN	Nanba	25.0149	102.715	南坝	云南省 · 昆明市 · 西山区 · 前卫街道	local	10		南坝	https://www.kunming.cn/news/c/2026-08-25/14068650.shtml
+10156373	CN	Mingbo	25.0295	102.665	明波	云南省 · 昆明市 · 西山区 · 马街街道	local	10		明波	https://m.kunming.cn/news/c/2026-01-20/14012050.shtml
+10156465	CN	Bailongsi	25.0604	102.747	白龙寺	云南省 · 昆明市 · 盘龙区	local	10		白龙寺	https://www.forestry.gov.cn/c/www/htgk/538184.jhtml
+10156488	CN	Maxianying	25.066	102.729	麻线营	云南省 · 昆明市 · 盘龙区 · 联盟街道	local	10		麻线营	https://society.yunnan.cn/system/2026/12/11/034216470.shtml
+10156529	CN	Jindaoying	25.0812	102.726	金刀营	云南省 · 昆明市 · 盘龙区 · 金辰街道	local	10		金刀营	https://www.ynrd.gov.cn/html/2024/gedirenda_1029/4030257.html
+10156554	CN	Wangjiaqiao	25.0873	102.67	王家桥	云南省 · 昆明市 · 五华区 · 普吉街道	local	10		王家桥	https://mzzj.yn.gov.cn/html/2023/mzwh_1116/51313.html
+11072148	CN	Puxi	31.24414	121.46592	浦西	上海市	district	10		浦西	https://www.shanghai.gov.cn/nw4411/20260603/d970df3524af4fef9dfef5aa487dc4c2.html
+1628094	ID	Sekupang	1.12723	103.92672	瑟古邦	印度尼西亚 · 廖内群岛省 · 巴淡市	county	9		瑟古邦	https://bpbatam.go.id/%E5%85%B3%E4%BA%8E%E5%B7%B4%E6%B7%A1/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/%E6%B8%AF%E5%8F%A3/
+1649351	ID	Belakangpadang	1.14964	103.89164	巴当后	印度尼西亚 · 廖内群岛省 · 巴淡市	county	9		巴当后	https://bpbatam.go.id/%E6%A6%82%E5%86%B5/%E8%83%8C%E6%99%AF/
+1848243	JP	Yorii	36.11567	139.19429	寄居町		county	7	寄居	寄居町	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
+1849186	JP	Urayasu	35.65879	139.90055	浦安市		city	6	浦安	浦安市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
+1850693	JP	Tanashichō	35.72922	139.53813	田无町	东京都 · 西东京市	district	9		田无町	https://www.gotokyo.org/cn/spot/504/index.html
+1852347	JP	Shimodate	36.3	139.98333	下馆	茨城县 · 筑西市	district	9		下馆	https://visit.ibarakiguide.jp/zh-hans/column/28897/
+1853021	JP	Samukawa Machi	35.372963	139.384188	寒川町		county	7	寒川	寒川町	https://www.pref.kanagawa.jp/osirase/0602/feelshonan/sc/sightseeing/1058/index.html
+1855696	JP	Namegawa-machi	36.065990	139.360919	滑川町		county	7	滑川	滑川町	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
+1856112	JP	Nagatachō	35.67937	139.74009	永田町	东京都 · 千代田区	district	11		永田町	https://www.gotokyo.org/cn/spot/514/index.html
+1856229	JP	Nagaizumi Chō	35.137712	138.897258	长泉町		county	7	长泉	长泉町	https://shizuoka-gastronomy.jp/zh-CN/area-guide/nagaizumi/
+1856367	JP	Musashino	35.70611	139.55944	武藏野市		prefecture	5	武藏野	武藏野市	https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/007/047/Chinese.pdf#page=1
+1858286	JP	Kurihama	35.22796	139.70212	久里滨	神奈川县 · 横须贺市	district	9		久里滨	https://visitkanagawa.jp/sc/destination/yokosuka-kurihama-flower-park/225
+1860748	JP	Kashima-shi	35.96536	140.64474	鹿嶋市		prefecture	6	鹿嶋|Kashima	鹿嶋市	https://visit.ibarakiguide.jp/zh-hans/sightseeing/22730/
+1861978	JP	Ichigaya-honmurachō	35.69437	139.72857	市谷本村町	东京都 · 新宿区	district	10		市谷本村町	https://www.nids.mod.go.jp/publication/chinareport/pdf/china_report_CN_web_2025_A01.pdf#page=88
+1862755	JP	Ōkubo	35.70307	139.70436	大久保	东京都 · 新宿区	district	8		大久保	https://www.foreign.city.shinjuku.lg.jp/cn/introduction/
+1862992	JP	Hayama	35.27651	139.57733	叶山町		county	7	叶山	叶山町	https://www.pref.kanagawa.jp/osirase/0602/feelshonan/sc/sightseeing/1021/index.html
+1863023	JP	Hatogaya-honchō	35.83314	139.7425	鸠谷本町	埼玉县 · 川口市	district	9		鸠谷本町	https://www.city.kawaguchi.lg.jp/material/files/group/26/tomotomo17.pdf#page=14
+1863528	JP	Gotemba	35.31859	138.94343	御殿场市		prefecture	6	御殿场	御殿场市	https://fujinokuni.shokunomiyako-shizuoka.pref.shizuoka.jp/zh-CN/restaurant/info/2411
+1907123	JP	Hasuda	35.97113	139.6491	莲田市		prefecture	6	莲田	莲田市	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
+1907125	JP	Kamifukuoka	35.87266	139.51369	上福冈	埼玉县 · Fujimino	district	8		上福冈	https://www.city.fujimino.saitama.jp/shinojoho/shisetsuannai/1/4321.html
+1907242	JP	Nihammatsu	35.37278	139.39167		神奈川县 · 寒川町	local	10			https://www.geonames.org/1907242/nihammatsu.html
+2110480	JP	Yotsukaidō	35.65	140.16667	四街道市		prefecture	6	四街道	四街道市	https://www.city.yotsukaido.chiba.jp/kurashi/gomi/gominobunbetsu/gomi_bunnbetsu_guide/guidebook.files/2021gaido.pdf#page=1
+2111173	JP	Sawara	35.88333	140.5	佐原	千叶县 · 香取市	district	9		佐原	https://www.visitchiba.jp/tc-spot/suigo-sawara/
+2111568	JP	Ōami	35.51667	140.31667	大网	千叶县 · 大网白里市	district	9		大网	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
+2111741	JP	Naka-shi	36.457424	140.486726	那珂市		prefecture	6	那珂	那珂市	https://www.ccnta.cn/article/16077.html
+2111749	JP	Naka	36.05	140.16667		茨城县 · 土浦市	local	10			https://www.city.tsuchiura.lg.jp/data/doc/1713828161_doc_3_0.pdf#page=2
+2112297	JP	Kamogawa	35.0969	140.1003	鸭川市		prefecture	7	鸭川	鸭川市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
+2112312	JP	Katsuta	36.38333	140.53333	胜田	茨城县 · 常陆那珂市	district	9		胜田	https://visit.ibarakiguide.jp/zh-hans/sightseeing/54393/
+2112319	JP	Katori-shi	35.89767	140.49943	香取市		prefecture	6	香取	香取市	https://www.japan.travel/hk/destinations/kanto/chiba/narita-and-around/
+2112624	JP	Inada	36.43333	140.51667		茨城县 · 那珂市	local	10			https://www.geonames.org/2112624/inada.html
+2112996	JP	Choshi	35.73333	140.83333	铫子市		prefecture	6	铫子|銚子市|Chōshi	铫子市	https://www.cneb.gov.cn/2016/08/17/ARTI1471397061338144.shtml
+6822096	JP	Hitachi-Naka	36.39659	140.53479	常陆那珂市		prefecture	5	常陆那珂|Hitachinaka|ひたちなか市	常陆那珂市	https://visit.ibarakiguide.jp/zh-hans/sightseeing/54393/
+6822098	JP	Kasumigaura	36.15326	140.24635	霞浦市		prefecture	7	霞浦	霞浦市	https://visit.ibarakiguide.jp/zh-hans/sightseeing/42760/
+6822101	JP	Omitama	36.25449	140.37962	小美玉市		prefecture	7	小美玉	小美玉市	https://visit.ibarakiguide.jp/zh-hant/flagship_course/driving/
+6822104	JP	Namegata	36.00705	140.49623	行方市		prefecture	7	行方	行方市	https://visit.ibarakiguide.jp/zh-hant/sightseeing/46621/
+6822106	JP	Bandō	36.06997	139.86705	坂东市		prefecture	6	坂东	坂东市	https://visit.ibarakiguide.jp/zh-hans/sightseeing/area/west-ibaraki-zh-hans/bando-city-zh-hans/
+6822108	JP	Inashiki	35.95633	140.32356	稻敷市		prefecture	7	稻敷	稻敷市	https://www.pref.ibaraki.jp/doboku/kenshi/kansatsumennkyohp/kenchiku/kentikubutunikansuruosirase/documents/chinese_kenchikubutsunooshirase.pdf#page=2
+6822130	JP	Musashimurayama	35.74242	139.42635	武藏村山市		prefecture	6	武藏村山	武藏村山市	https://www.city.suginami.tokyo.jp/documents/546/chinese-guide_1.pdf#page=104
+6822180	JP	Isumi	35.23005	140.40492	夷隅市		prefecture	7	夷隅	夷隅市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
+6822191	JP	Izunokuni	35.03907	138.95143	伊豆之国市		prefecture	7	伊豆之国	伊豆之国市	https://exploreshizuoka.jp/cn/see-and-do/history/shogun/first-shogun/
+7522199	JP	Ikebukuro	35.73681	139.70711	池袋	东京都 · 丰岛区	district	8		池袋	https://www.gotokyo.org/cn/spot/452/index.html
+9192643	JP	Yamata	36.08171	139.37162	山田	埼玉县 · 滑川町	local	10		山田	https://www.town.namegawa.saitama.jp/material/files/group/4/20260301_jinkou.pdf#page=1
+10642464	JP	Nakatogari	35.13526	138.9028		静冈县 · 长泉町	local	10			https://www.town.nagaizumi.lg.jp/about_town/4/index.html
+10866695	JP	Motoyoyogichō	35.67192	139.68511	元代代木町	东京都 · 涩谷区	district	10		元代代木町	https://www.gotokyo.org/cn/new-and-now/new-and-trending/230925/topics.html
+10979195	JP	Matsubushi	35.91898	139.81128	松伏町		county	7	松伏	松伏町	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
+11611220	JP	Fujimino	35.86142	139.51532			prefecture	6	ふじみ野市|ふじみ野		https://www.pref.saitama.lg.jp/documents/224855/2026c_all.pdf#page=102
+11611661	JP	Fukaya	36.1771	139.26029	深谷市		prefecture	5	深谷	深谷市	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
+11612454	JP	Minamibōsō	35.03126	139.92651	南房总市		prefecture	7	南房总	南房总市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
+11612455	JP	Ōamishirasato	35.51183	140.35257	大网白里市		prefecture	7	大网白里	大网白里市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
+13118912	JP	Ranzan	36.05528	139.31503	岚山町		county	7	岚山	岚山町	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
+13132800	JP	Yachiyo	36.18229	139.89096	八千代町		county	7	八千代	八千代町	https://geoshape.ex.nii.ac.jp/city/resource/08521A1972.html
+610529	KZ	Atyrau	47.1048	51.88427	阿特劳		regional	4		阿特劳	https://kz.mofcom.gov.cn/sqfb/art/2020/art_e628050ca9b84be7a943f37a106c44a4.html
+1241622	LK	Kandy	7.2906	80.6336	康提市	斯里兰卡 · 中部省	regional	4	康提	康提市	https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676884/1206x2_676904/200705/t20070522_9303297.shtml
+1308465	MM	Mawlamyine	16.49051	97.62825	毛淡棉		regional	4		毛淡棉	https://mm.china-embassy.gov.cn/sgxw/202406/t20240625_11441278.htm
+7266440	MS	Brades	16.79183	-62.21058	布莱兹		government	5		布萊茲	https://www.boca.gov.tw/sp-foof-countrycp-01-220-ff30d-04-1.html
+1732814	MY	Yong Peng	2.0136	103.0659	永平	马来西亚 · 柔佛州	city	8		永平	https://www.fmprc.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_676716/1206x2_676736/201502/t20150224_7985891.shtml
+1732869	MY	Muar	2.0442	102.5689	麻坡	马来西亚 · 柔佛州	city	5		麻坡	https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676716/1206x2_676736/201703/t20170308_7986259.shtml
+1734883	MY	Rompin	2.7083	102.5047	弄边	马来西亚 · 森美兰州 · 仁保县	city	8		弄边	https://softskill.utar.edu.my/documents/nvreports/N9/281.%20Rompin%20%28%E5%BC%84%E8%BE%B9%29%20-%20N.S%20%28C%29.pdf#page=2
+6697380	MY	Putrajaya	2.93527	101.69112	布城	布城联邦直辖区	government	4	布特拉再也|布城联邦直辖区|布城聯邦直轄區|Putra Jaya	布城	https://my.china-embassy.gov.cn/sgxw/201904/t20190404_1717396.htm
+6930887	MY	Cyberjaya	2.92281	101.65718	赛城		city	7		赛城	https://www.mida.gov.my/zh-hans/success-stories/ic-microsystems/
+13118225	MY	Bukit Rahman Putra	3.21727	101.5608		雪兰莪州 · 八打灵县 · 双溪毛糯	district	9			https://www.mbsa.gov.my/ms-my/hubungikami/Halaman/hubungi_kami.aspx
+2747373	NL	The Hague	52.07667	4.29861	海牙	南荷兰省	government	3	Den Haag|’s-Gravenhage	海牙	https://www.fmprc.gov.cn/web/gjhdq_676201/gj_676203/oz_678770/1206_679234/
+2022890	RU	Khabarovsk	48.46204	135.0971	哈巴罗夫斯克		regional	3		哈巴罗夫斯克	https://wb.weihai.gov.cn/art/2025/11/28/art_13549_5977748.html
+2122104	RU	Petropavlovsk-Kamchatsky	53.06393	158.62751	堪察加彼得罗巴甫洛夫斯克		regional	4		堪察加彼得罗巴甫洛夫斯克	https://jt.hlj.gov.cn/jt/c105090/202610/c00_31987877.shtml
+1882118	SG	Tanglin Halt	1.30139	103.7975	东陵福	新加坡	district	9		东陵福	https://www.pmo.gov.sg/newsroom/national-day-rally-2012-chinese/
+935048	SZ	Lobamba	-26.46667	31.2	洛班巴		government	5		洛班巴	https://www.moj.gov.tw/media/26753/111%E5%B9%B4%E5%BA%A6%E5%96%AE%E4%BD%8D%E6%B1%BA%E7%AE%97-pdf%E6%AA%94.pdf?mediaDL=true#page=169
+601734	TM	Daşoguz	41.83625	59.96661	达绍古兹		regional	4		达绍古兹	https://www.gdqy.gov.cn/attachment/0/23/23988/1330915.pdf#page=32
+5322553	US	Agoura Hills	34.13639	-118.77453	阿古拉山	美国 · 加利福尼亚州	city	8		阿古拉山	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5323060	US	Alhambra	34.09529	-118.12701	阿罕布拉	美国 · 加利福尼亚州	city	7		阿罕布拉	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5323525	US	Altadena	34.18973	-118.13118	阿尔塔迪纳	美国 · 加利福尼亚州	district	8		阿尔塔迪纳	https://www.news.cn/photo/20250214/5316f57d2d884a34a4ad317f99097bfe/c.html
+5324477	US	Arcadia	34.13973	-118.03534	阿卡迪亚	美国 · 加利福尼亚州	city	7		阿卡迪亚	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5324862	US	Artesia	33.86585	-118.08312	阿蒂西亚	美国 · 加利福尼亚州	city	8		阿蒂西亚	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5325305	US	Avalon	33.34281	-118.32785	阿瓦隆	美国 · 加利福尼亚州	city	10		阿瓦隆	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5325423	US	Azusa	34.13362	-117.90756	阿祖萨	美国 · 加利福尼亚州	city	8		阿祖萨	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5325866	US	Baldwin Park	34.08529	-117.9609	鲍德温公园	美国 · 加利福尼亚州	city	7		鲍德温公园	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5327298	US	Bell	33.97751	-118.18702	贝尔	美国 · 加利福尼亚州	city	8		贝尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5327319	US	Bell Gardens	33.96529	-118.15146	贝尔花园	美国 · 加利福尼亚州	city	8		贝尔花园	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5327422	US	Bellflower	33.88168	-118.11701	贝尔弗劳尔	美国 · 加利福尼亚州	city	7		贝尔弗劳尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5328041	US	Beverly Hills	34.07362	-118.40036	比佛利山庄	美国 · 加利福尼亚州	city	8		比佛利山庄	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5330443	US	Bradbury	34.14695	-117.9709	布拉德伯里	美国 · 加利福尼亚州	city	10		布拉德伯里	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5331835	US	Burbank	34.18084	-118.30897	伯班克	美国 · 加利福尼亚州	city	6		伯班克	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5332593	US	Calabasas	34.15778	-118.63842	卡拉巴萨斯	美国 · 加利福尼亚州	city	8		卡拉巴萨斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5334519	US	Carson	33.83141	-118.28202	卡森	美国 · 加利福尼亚州	city	7		卡森	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5335663	US	Cerritos	33.85835	-118.06479	塞里托斯	美国 · 加利福尼亚州	city	8		塞里托斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5337696	US	Claremont	34.09668	-117.71978	克莱蒙特	美国 · 加利福尼亚州	city	8		克莱蒙特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5338929	US	Commerce	34.00057	-118.15979	科默斯	美国 · 加利福尼亚州	city	9		科默斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5339066	US	Compton	33.89585	-118.22007	康普顿	美国 · 加利福尼亚州	city	7		康普顿	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5339631	US	Corona	33.87529	-117.56644	科罗纳市	美国 · 加利福尼亚州	city	6	科罗纳	科罗纳市	https://xyh.hust.edu.cn/info/1084/9333.htm
+5339840	US	Costa Mesa	33.64113	-117.91867	科斯塔梅萨	美国 · 加利福尼亚州	city	6		科斯塔梅萨	https://kw.beijing.gov.cn/zwgk/sjfb/gjkjcxzczsndpm/202411/P020250312559713553976.pdf#page=32
+5340175	US	Covina	34.09001	-117.89034	科维纳	美国 · 加利福尼亚州	city	8		科维纳	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5341051	US	Cudahy	33.96057	-118.18535	卡德海	美国 · 加利福尼亚州	city	8	库达希	库达希	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5341114	US	Culver City	34.02112	-118.39647	卡尔弗城	美国 · 加利福尼亚州	city	8		卡尔弗城	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5342992	US	Diamond Bar	34.02862	-117.81034	钻石吧市	美国 · 加利福尼亚州	city	7	钻石吧	钻石吧市	https://www.diamondbarca.gov/DocumentCenter/View/13232/Preserve-Diamond-Bar---Fact-Sheet---Mandarin#page=2
+5343858	US	Downey	33.94001	-118.13257	唐尼	美国 · 加利福尼亚州	city	6		唐尼	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5344147	US	Duarte	34.13945	-117.97729	杜阿尔特	美国 · 加利福尼亚州	city	8		杜阿尔特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5345743	US	El Monte	34.06862	-118.02757	艾尔蒙特	美国 · 加利福尼亚州	city	6	埃尔蒙特	埃尔蒙特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5345860	US	El Segundo	33.91918	-118.41647	埃尔塞贡多	美国 · 加利福尼亚州	city	8		埃尔塞贡多	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5351247	US	Fullerton	33.87029	-117.92534	富勒顿	美国 · 加利福尼亚州	city	6		富勒顿	https://kw.beijing.gov.cn/zwgk/sjfb/gjkjcxzczsndpm/202411/P020250312559713553976.pdf#page=32
+5351515	US	Garden Grove	33.77391	-117.94145	加登格罗夫	美国 · 加利福尼亚州	city	6		加登格罗夫	https://kw.beijing.gov.cn/zwgk/sjfb/gjkjcxzczsndpm/202411/P020241209378012696406.pdf#page=79
+5351549	US	Gardena	33.88835	-118.30896	加迪纳	美国 · 加利福尼亚州	city	7		加迪纳	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5352423	US	Glendale	34.14251	-118.25508	格伦代尔	美国 · 加利福尼亚州	city	5	格兰岱尔	格兰岱尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5352439	US	Glendora	34.13612	-117.86534	格伦多拉	美国 · 加利福尼亚州	city	7		格伦多拉	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5354819	US	Hacienda Heights	33.99307	-117.96868	哈仙达岗	美国 · 加利福尼亚州	district	7		哈仙达岗	https://dtsc.ca.gov/wp-content/uploads/sites/31/2024/07/Ecobat-ADA-DTSC-Community-Update_Chinese-Simplified.pdf#page=3
+5355782	US	Hawaiian Gardens	33.8314	-118.07284	夏威夷花园	美国 · 加利福尼亚州	city	9		夏威夷花园	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5355828	US	Hawthorne	33.9164	-118.35257	霍桑	美国 · 加利福尼亚州	city	7		霍桑	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5356521	US	Hermosa Beach	33.86224	-118.39952	赫莫萨海滩	美国 · 加利福尼亚州	city	8		赫莫萨海滩	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5356700	US	Hidden Hills	34.16028	-118.65231	希登希尔斯	美国 · 加利福尼亚州	city	10		希登希尔斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5358736	US	Huntington Park	33.98168	-118.22507	亨廷顿公园	美国 · 加利福尼亚州	city	7		亨廷顿公园	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5359463	US	Industry	34.01973	-117.95868	工业城	美国 · 加利福尼亚州	city	11	City of Industry	工业城	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5359488	US	Inglewood	33.96168	-118.35313	英格伍德	美国 · 加利福尼亚州	city	6		英格伍德	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5359817	US	Irwindale	34.10695	-117.93534	欧文代尔	美国 · 加利福尼亚州	city	10		欧文代尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5363859	US	La Cañada Flintridge	34.19917	-118.18785	拉卡尼亚达-弗林特里奇	美国 · 加利福尼亚州	city	8		拉卡尼亚达-弗林特里奇	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5363925	US	La Habra Heights	33.96085	-117.95062	拉哈布拉高地	美国 · 加利福尼亚州	city	9		拉哈布拉高地	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5364007	US	La Mirada	33.91724	-118.01201	拉米拉达	美国 · 加利福尼亚州	city	8		拉米拉达	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5364066	US	La Puente	34.02001	-117.94951	拉蓬特	美国 · 加利福尼亚州	city	8	拉普恩特	拉普恩特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5364134	US	La Verne	34.10084	-117.76784	拉文	美国 · 加利福尼亚州	city	8		拉文	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5364855	US	Lakewood	33.85363	-118.13396	莱克伍德	美国 · 加利福尼亚州	city	7		莱克伍德	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5364940	US	Lancaster	34.69804	-118.13674	兰开斯特	美国 · 加利福尼亚州	city	6		兰开斯特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=127
+5365603	US	Lawndale	33.88724	-118.35257	劳恩代尔	美国 · 加利福尼亚州	city	8		劳恩代尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5367767	US	Lomita	33.79224	-118.31507	洛米塔	美国 · 加利福尼亚州	city	8		洛米塔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5367929	US	Long Beach	33.76696	-118.18923	长滩	美国 · 加利福尼亚州	city	5		长滩	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5368361	US	Los Angeles	34.05223	-118.24368	洛杉矶	美国 · 加利福尼亚州	city	1	LA|洛杉矶市|Los Angeles CA	洛杉矶	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5369367	US	Lynwood	33.93029	-118.21146	林伍德	美国 · 加利福尼亚州	city	7		林伍德	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5369906	US	Malibu	34.02577	-118.7804	马里布	美国 · 加利福尼亚州	city	9		马里布	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5370082	US	Manhattan Beach	33.88474	-118.41091	曼哈顿海滩	美国 · 加利福尼亚州	city	8		曼哈顿海滩	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5371261	US	Maywood	33.98668	-118.18535	梅伍德	美国 · 加利福尼亚州	city	8		梅伍德	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5374175	US	Monrovia	34.14806	-117.99895	蒙罗维亚	美国 · 加利福尼亚州	city	8		蒙罗维亚	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5374322	US	Montebello	34.00946	-118.10535	蒙特贝罗	美国 · 加利福尼亚州	city	7		蒙特贝罗	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5374406	US	Monterey Park	34.06251	-118.12285	蒙特利公园市	美国 · 加利福尼亚州	city	7	蒙特利公园	蒙特利公园	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5377995	US	Norwalk	33.90224	-118.08173	诺沃克	美国 · 加利福尼亚州	city	6		诺沃克	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5379439	US	Ontario	34.06334	-117.65089	安大略市	美国 · 加利福尼亚州	city	6	安大略	安大略市	https://zh.flyontario.com/to-from-airport/airport-directions
+5379513	US	Orange	33.78779	-117.85311	橙市	美国 · 加利福尼亚州	city	6		橙市	https://cfo.ocgov.com/sites/finance/files/2023-05/CHI_Simplified%20-%20FY23-24%20Transmittal%20Letter%20Recommended%20Budget_0.pdf#page=1
+5380184	US	Oxnard	34.1975	-119.17705	奥克斯纳德	美国 · 加利福尼亚州	city	5		奥克斯纳德	https://www.chinanews.com.cn/m/hr/2017/08-23/8311944.shtml
+5380698	US	Palmdale	34.57943	-118.11646	帕姆代尔	美国 · 加利福尼亚州	city	6		帕姆代尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5380883	US	Palos Verdes Estates	33.80105	-118.39245	帕罗斯维尔德斯庄园	美国 · 加利福尼亚州	city	9		帕罗斯维尔德斯庄园	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5381110	US	Paramount	33.88946	-118.15979	派拉蒙特	美国 · 加利福尼亚州	city	7		派拉蒙特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5381396	US	Pasadena	34.14778	-118.14452	帕萨迪纳	美国 · 加利福尼亚州	city	6		帕萨迪纳	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5382496	US	Pico Rivera	33.98307	-118.09673	皮科里维拉	美国 · 加利福尼亚州	city	7		皮科里维拉	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5383527	US	Placentia	33.87224	-117.87034	普拉森西亚	美国 · 加利福尼亚州	city	7		普拉森西亚	https://newsbuilder.ocgov.com/previews/D4/Back%20to%20School%20Giveaway_August12025/pdf/Backpack%20Flyer%202025%20-%20chinese.pdf#page=1
+5384170	US	Pomona	34.05529	-117.75228	波莫纳	美国 · 加利福尼亚州	city	6		波莫纳	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5385955	US	Rancho Cucamonga	34.1064	-117.59311	库卡蒙格牧场	美国 · 加利福尼亚州	city	6		库卡蒙格牧场	https://kw.beijing.gov.cn/zwgk/sjfb/gjkjcxzczsndpm/202411/P020250312559713553976.pdf#page=32
+5386035	US	Rancho Palos Verdes	33.74446	-118.38702	兰乔帕洛斯弗迪斯	美国 · 加利福尼亚州	city	8	帕罗斯维尔德斯牧场	帕罗斯维尔德斯牧场	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5386785	US	Redondo Beach	33.84918	-118.38841	雷东多海滩	美国 · 加利福尼亚州	city	7		雷东多海滩	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5388593	US	Rolling Hills	33.75739	-118.35752	罗灵丘陵	美国 · 加利福尼亚州	city	10		罗灵丘陵	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5388601	US	Rolling Hills Estates	33.78779	-118.35813	罗灵丘陵庄园	美国 · 加利福尼亚州	city	9		罗灵丘陵庄园	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5388867	US	Rosemead	34.08057	-118.07285	柔似蜜市	美国 · 加利福尼亚州	city	7	柔似蜜	柔似蜜市	https://isbrt.ruc.edu.cn/dtxx/rucfojiaoallcmsNews810.htm
+5389126	US	Rowland Heights	33.97612	-117.90534	罗兰岗	美国 · 加利福尼亚州	district	8		罗兰岗	https://dtsc.ca.gov/wp-content/uploads/sites/31/2024/07/Ecobat-ADA-DTSC-Community-Update_Chinese-Simplified.pdf#page=3
+5391891	US	San Dimas	34.10668	-117.80673	圣迪马斯	美国 · 加利福尼亚州	city	8		圣迪马斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5391945	US	San Fernando	34.28195	-118.43897	圣费尔南多	美国 · 加利福尼亚州	city	8		圣费尔南多	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5392034	US	San Gabriel	34.09611	-118.10583	圣盖博	美国 · 加利福尼亚州	city	8		圣盖博	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5392400	US	San Marino	34.1214	-118.10646	圣马力诺	美国 · 加利福尼亚州	city	9		圣马力诺	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5393049	US	Santa Clarita	34.39166	-118.54259	圣克拉丽塔	美国 · 加利福尼亚州	city	6		圣克拉丽塔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5393128	US	Santa Fe Springs	33.94724	-118.08535	圣塔菲斯普林斯	美国 · 加利福尼亚州	city	8		圣塔菲斯普林斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5393212	US	Santa Monica	34.01949	-118.49138	圣莫尼卡	美国 · 加利福尼亚州	city	7		圣莫尼卡	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5395622	US	Sierra Madre	34.16167	-118.05285	塞拉马德尔	美国 · 加利福尼亚州	city	9		塞拉马德尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5395754	US	Signal Hill	33.80446	-118.16785	锡格纳尔希尔	美国 · 加利福尼亚州	city	9		锡格纳尔希尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5396003	US	Simi Valley	34.26945	-118.78148	西米谷	美国 · 加利福尼亚州	city	6		西米谷	https://www.chinanews.com.cn/hr/2026/05-21/10625573.shtml
+5397376	US	South El Monte	34.05195	-118.04673	南埃尔蒙特	美国 · 加利福尼亚州	city	8		南埃尔蒙特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5397603	US	South Gate	33.95474	-118.21202	南门	美国 · 加利福尼亚州	city	7		南门	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5397717	US	South Pasadena	34.11612	-118.15035	南帕萨迪纳	美国 · 加利福尼亚州	city	8		南帕萨迪纳	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5401469	US	Temple City	34.10723	-118.05785	天普市	美国 · 加利福尼亚州	city	8	天普	天普市	https://www.templecityca.gov/934/CHINESE-TCs-SANTA-CLAUS
+5402405	US	Thousand Oaks	34.17056	-118.83759	千橡市	美国 · 加利福尼亚州	city	6	千橡	千橡市	https://www.chinanews.com.cn/m/hr/2017/08-23/8311944.shtml
+5403022	US	Torrance	33.83585	-118.34063	托兰斯	美国 · 加利福尼亚州	city	6		托兰斯	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5404119	US	Tustin	33.74585	-117.82617	塔斯廷市	美国 · 加利福尼亚州	city	7	塔斯廷	塔斯廷市	https://ceo.ocgov.com/sites/ceo/files/2023-08/Pocket%20Guide%20Resource%20Directory%20Central%204.19.2023_Chinese.pdf#page=2
+5404794	US	Universal City	34.1389	-118.35341	环球城	美国 · 加利福尼亚州	district	8		环球城	https://www.discoverlosangeles.com/sites/default/files/2021-04/IPG20_Chinese_LoRes.pdf#page=6
+5405841	US	Venice	33.99084	-118.46008	威尼斯海滩	美国 · 加利福尼亚州	district	8	Venice Beach	威尼斯海滩	https://media.visitcalifornia.com/zh-cn/%E8%B0%83%E7%A0%94%E6%8A%A5%E5%91%8A%E5%8F%8A%E5%AE%9E%E7%94%A8%E4%BF%A1%E6%81%AF/%E5%8A%A0%E5%B7%9E%E5%90%84%E5%8C%BA%E5%9F%9F%E6%A6%82%E5%86%B5/%E6%B4%9B%E6%9D%89%E7%9F%B6%E5%8E%BF
+5405878	US	Ventura	34.27834	-119.29317	文图拉	美国 · 加利福尼亚州	prefecture	6		文图拉	https://www.chinanews.com.cn/m/hr/2017/08-23/8311944.shtml
+5406001	US	Vernon	34.0039	-118.23007	弗农	美国 · 加利福尼亚州	city	11		弗农	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5406976	US	Walnut	34.02029	-117.86534	沃尔纳特	美国 · 加利福尼亚州	city	8		沃尔纳特	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5407933	US	West Covina	34.06862	-117.93895	西科维纳	美国 · 加利福尼亚州	city	6		西科维纳	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5408076	US	West Hollywood	34.09001	-118.36174	西好莱坞	美国 · 加利福尼亚州	city	8		西好莱坞	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5408395	US	Westlake Village	34.14584	-118.80565	西湖村	美国 · 加利福尼亚州	city	9		西湖村	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5408406	US	Westminster	33.75918	-118.00673	威斯敏斯特	美国 · 加利福尼亚州	city	7		威斯敏斯特	https://ssa.ocgov.com/sites/ssa/files/2024-09/Chinese_Press_Release_CCSC_Westminster_Closure.pdf#page=1
+5409059	US	Whittier	33.97918	-118.03284	惠提尔	美国 · 加利福尼亚州	city	7		惠提尔	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11
+5410902	US	Yorba Linda	33.88863	-117.81311	约巴林达	美国 · 加利福尼亚州	city	7		约巴林达	https://seuaa.seu.edu.cn/2019/0926/c23493a287756/pagem.htm
+8096217	US	Eastvale	33.96358	-117.56418	东谷市	美国 · 加利福尼亚州	city	7	东谷	东谷市	https://www.chinanews.com.cn/hr/2023/03-15/9972063.shtml
+601294	UZ	Nukus	42.45861	59.60576	努库斯		regional	4		努库斯	https://uz.china-embassy.gov.cn/sgxx/sgsd/201810/t20181006_1933374.htm
+1566319	VN	Thái Nguyên	21.59422	105.84817	太原		regional	4		太原	https://cs.mfa.gov.cn/zggmcg/ljmdd/yz_645708/yn_648500/wjyl_648540/
+1574250	VN	Mường Nhé	22.19236	102.4579	孟艺		county	7		孟艺	https://zh.vietnamplus.vn/article-post76150.vnp
+1574263	VN	Thị Trấn Mường Khương	22.76141	104.12156	猛康镇		town	8	Mường Khương|Mường Khương Town	猛康镇	https://www.hhhk.gov.cn/info/1081/255271.htm
+1576633	VN	Lạng Sơn	21.85264	106.76101	谅山		regional	4		谅山	https://cn.nhandan.vn/article-post123098.html
+1591440	VN	Bắc Quang	22.48333	104.86667	北光		county	6		北光	https://yfao.yn.gov.cn/ynwb/wsnj/202105/t20210506_1517930.html

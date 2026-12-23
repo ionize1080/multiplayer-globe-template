@@ -1,0 +1,225 @@
+ .city-weather-labels button{left:0;top:0}
+ /* Shared controls for the standalone map and the home explorer. */
+.page--explore{--sea:#93f2dc;--glass:#0b1c2cf5;--line:#a1cce233}
+.page--explore :is(.explorer-search,.explorer-tools,.explorer-exit,.explorer-logout,.atlas-mode-switch,.weather-dock,.explorer-info,.explorer-layer-options){
+ background:var(--glass);border:1px solid var(--line);border-radius:15px;box-shadow:inset 0 1px #ffffff05,0 6px 24px #0002;backdrop-filter:none
+}
+.page--explore .explorer-tools{padding:6px;z-index:6;gap:4px}
+.explorer-search{z-index:8}.explorer-search>svg{color:var(--sea);font-size:19px;flex:none}
+.explorer-search input::placeholder{color:#9fb5c4}.explorer-search form>button{display:grid;place-items:center;background:#19384a;color:var(--sea)}
+.explorer-exit{font:13px var(--font);gap:8px}.explorer-exit svg{font-size:16px;color:var(--sea)}
+.explorer-tools :is(button,select),.explorer-layer-menu summary{border:1px solid transparent;background:#ffffff07;padding:8px;min-height:34px;font-size:12px;display:flex;align-items:center;justify-content:center}
+.explorer-tools select{width:113px;display:block;background-color:#162939}
+.explorer-layer-menu summary{list-style:none;gap:5px;min-width:64px;color:#d2e8f1}
+.explorer-layer-menu summary span{color:var(--sea);padding:0}
+.explorer-layer-menu:not([open]) .explorer-layer-options{display:none}
+.page--explore .explorer-layer-options{top:calc(100% + 13px);left:-6px;max-height:calc(100dvh - 155px);gap:9px}
+.explorer-layer-options label{min-height:28px}.explorer-layer-options input{accent-color:var(--sea)}
+.explorer-tools button:hover,.explorer-layer-menu[open] summary,.explorer-tools summary:hover,.atlas-mode-switch button:hover,.explorer-exit:hover{background:#1c3948;color:white}
+.atlas-mode-switch button{padding:10px 15px;color:#c5d5de;border-radius:11px}
+.atlas-mode-switch button[aria-pressed=true],.weather-dock button[aria-pressed=true]{background:var(--sea);color:#082433;box-shadow:none;font-weight:600}
+.weather-dock{gap:3px;padding:6px;max-height:calc(100% - 185px);overflow-y:auto;scrollbar-width:thin}
+.weather-dock button{border-radius:10px;gap:9px;min-height:42px;padding:7px 10px}
+.weather-dock button>span{display:grid;place-items:center;font-size:18px;color:#a2c0d1;width:20px}.weather-dock button[aria-pressed=true]>span{color:inherit}
+.page--explore .explorer-info{max-width:min(315px,calc(100% - 40px));padding:10px 14px;pointer-events:auto;max-height:45%;overflow:auto;scrollbar-width:thin;font-size:11px;z-index:3;line-height:1.65}
+.map-info-toggle{font-size:11px;color:#acc3d2;background:none;border:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 0 5px;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
+.map-info-toggle span{display:flex;align-items:center;gap:5px;color:var(--sea)}.map-info-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.map-info-more{color:#a3bdcc}.weather-legend{margin:3px 0;width:254px}.weather-legend .weather-scale{height:6px}.weather-ticks{font-size:10px}
+.city-weather-labels button{border-radius:8px;background:#071a2cda;border:1px solid #bcd8e539;padding:5px 6px;line-height:1.15;box-shadow:0 2px 7px #00132242;text-shadow:none;transition:border-color .12s,background .12s;gap:2px}
+.city-weather-labels button span{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.city-readings button{flex-direction:column;min-width:47px;font-size:11px;padding:4px 5px}
+.city-readings button.city-metro{background:#061729f5;border-color:#d8f5ff75;min-width:53px;font-size:12px;font-weight:600}
+.city-readings button.city-regional{color:#d7e8f3;background:#0c2133ce}
+.city-readings strong{font:600 13px/1.1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;filter:none;letter-spacing:-.02em}
+.city-readings .city-metro strong{font-size:15px}
+.city-weather-labels button:is(:hover,:focus-visible){background:#092738;border-color:#acffed;z-index:1;box-shadow:0 0 0 3px #78dfcc40}
+.city-weather-note{bottom:34px;left:50%;transform:translateX(-50%);padding:7px 10px;background:var(--glass);border-radius:9px;text-align:center;z-index:5}
+.weather-details{background:linear-gradient(145deg,#102737,#081521 42%);border-color:var(--line)}
+.weather-eyebrow,.weather-temperature>span:nth-child(2){color:var(--sea)}.weather-details h2{font-size:24px}
+.weather-point-status,.weather-temperature p,.weather-metrics dt{color:#aec4d3}
+@media(min-width:901px){
+ .explorer-map{container-type:inline-size}
+ @container(max-width:790px){
+  .atlas-mode-switch{top:132px}.weather-dock{top:186px;max-height:calc(100% - 215px)}
+  .atlas-panel,.atlas-statistics{top:185px;max-height:calc(100% - 218px)}
+ }
+}
+@media(min-width:641px) and (max-width:900px){.weather-dock{top:186px;max-height:calc(100% - 215px)}}
+@media(max-width:640px){
+ .page--explore .explorer-tools{top:112px;left:12px;right:12px;max-width:none;gap:3px;padding:4px;flex-wrap:nowrap}
+ .explorer-search{width:calc(100% - 129px);top:12px;height:40px;padding:0 10px;gap:7px}
+ .map-standalone .explorer-search{width:calc(100% - 201px)}
+ .explorer-exit{min-height:40px;top:12px;font-size:12px;gap:5px}
+ .explorer-tools :is(button,select),.explorer-layer-menu summary{min-height:32px;font-size:11px;padding:5px;white-space:nowrap}
+ .explorer-tools button{min-width:29px;flex:auto}.explorer-layer-menu summary{min-width:46px}
+ .explorer-tools>select{min-width:0;width:90px;flex:1 1 90px}
+ .page--explore .explorer-layer-options{max-height:calc(100dvh - 195px)}
+ .atlas-mode-switch{top:60px;left:12px;right:12px;max-width:none;gap:1px;padding:4px}
+ .atlas-mode-switch button{flex:1;font-size:12px;min-height:33px;padding:6px 4px}
+ .weather-dock{top:auto;bottom:max(33px,env(safe-area-inset-bottom));scrollbar-width:none;gap:2px;overflow:auto;max-height:none;flex-direction:row;left:12px;right:12px;padding:4px}
+ .weather-dock button{min-height:44px;flex:1 0 auto;flex-direction:column;padding:4px 6px;gap:4px;font-size:10px}
+ .weather-dock button>span{width:16px;font-size:16px}
+ .page--explore .explorer-info{bottom:max(95px,calc(env(safe-area-inset-bottom) + 62px));max-width:calc(100% - 24px);padding:8px 12px;max-height:32%;font-size:10px}
+ .weather-legend{width:205px}.weather-legend .weather-scale{margin:4px 0 2px}.weather-legend strong{font-size:11px}.map-info-toggle{padding:1px 0}
+ .city-weather-note{bottom:94px;max-width:75%;width:max-content}
+ .explorer--details .weather-dock,.explorer--details .explorer-info{display:none}
+ .radar-timeline{bottom:96px}.weather-details{padding:16px}
+}
+@media(max-width:365px){.weather-dock button{padding:4px}.explorer-exit svg{display:none}.explorer-tools button{min-width:24px}.explorer-search input{font-size:11px}}
+@media(max-height:540px){.page--explore .explorer-info{display:none}.weather-dock{max-height:calc(100% - 192px)}}
+
+.city-weather-labels .city-metro{font-weight:650;color:#fff;font-size:13px;border-color:#9cf2df99;background:#061827f5}
+.city-readings button.city-metro{font-size:13px;padding:4px 6px;min-width:54px;border-color:#92eadcc2;box-shadow:0 3px 9px #03131f55}
+.city-readings .city-metro strong{font-size:16px}
+.city-weather-labels button.city-large{background:#0b2031e6;color:#f0f9ff;font-size:12px;font-weight:550;border-color:#bae6f471}
+.city-readings .city-large strong{font-size:14px}
+.city-weather-labels button.city-regional{border-color:#9dccdf44;font-size:11px}
+.city-weather-labels button:is(.city-local,.city-town){border:none;border-radius:6px;padding:3px 4px;min-width:40px;background:#071928c9;font-size:11px;color:#e3eef4}
+.city-weather-labels .city-local strong{font-size:12px}
+.city-weather-labels button.city-town{font-size:10px;background:#071928b8;box-shadow:0 1px 4px #0002}
+.city-weather-labels .city-town strong{font-size:11px;font-weight:500}
+.city-weather-labels button:is(:hover,:focus-visible){background:#092738;border-color:#acffed}
+
+.city-weather-labels [data-stem]::after{content:"";position:absolute;width:2px;height:10px;background:var(--sea);left:calc(50% - 1px);pointer-events:none;box-shadow:0 1px 2px #06172688}
+.city-weather-labels [data-stem]::before{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 1px #123246;left:calc(50% - 2.5px);pointer-events:none}
+.city-weather-labels [data-stem=bottom]::after{top:100%}.city-weather-labels [data-stem=bottom]::before{top:calc(100% + 7px)}
+.city-weather-labels [data-stem=top]::after{bottom:100%}.city-weather-labels [data-stem=top]::before{bottom:calc(100% + 7px)}
+.city-weather-labels button.city-town{border-radius:4px;color:#f0f7ff;padding:2px 4px;background:#0613229c}
+.city-weather-labels button.city-town:hover{background:#0a2736}
+.city-weather-labels button.city-metro{border-top:2px solid #89f0d5}
+
+/* Keep minor streets legible over imagery without adding another weather card. */
+.city-weather-labels button.city-name-only{
+  flex-direction:row;gap:4px;min-width:0;border:0;padding:4px 5px;
+  background:#04131e55;color:#fff;box-shadow:none;border-radius:5px;font-size:11px;font-weight:550;
+  text-shadow:0 1px 3px #000,0 0 4px #031121,0 0 2px #031121
+}
+.city-weather-labels .city-name-only::before{content:"";width:4px;height:4px;border-radius:50%;background:#c1eee5;box-shadow:0 0 2px #122433}
+.city-weather-labels .city-name-only:is(:hover,:focus-visible){background:#102738e6}
+.city-weather-labels button.city-large{border-top:2px solid #8ebfdb}
+.city-weather-labels button.city-town strong{font-size:12px}
+.city-weather-labels button.city-metro,.city-weather-labels button.city-large{font-variant-numeric:tabular-nums}
+.page--explore .explorer-info:has(.reading-progress){box-sizing:border-box;width:min(315px,calc(100% - 32px))}
+.page--explore .explorer-info .map-info-toggle{font-variant-numeric:tabular-nums}
+.reading-progress{font-variant-numeric:tabular-nums;font-size:11px;color:#cee4ed;white-space:nowrap}
+.weather-details .weather-eyebrow{text-transform:none;letter-spacing:.08em;color:#9be2d7;line-height:1.45}
+.weather-details .weather-point-status{padding-top:6px;margin-top:0;font-size:12px}
+.weather-details .weather-temperature{margin:12px 0 16px;padding:14px;background:linear-gradient(110deg,#113346,#14334644);border:1px solid #9ce3df26;border-radius:14px}
+.weather-details .weather-metrics{gap:0 15px}
+.weather-details .weather-metrics>div{padding:12px 0}
+.weather-details .point-location{margin:20px 0 0}
+.weather-details .point-location button{font:inherit;font-size:12px;color:var(--sea);border:1px solid #9ae5dd44;background:#123346;border-radius:8px;padding:7px 10px;cursor:pointer}
+@media(max-width:700px){.map-info-toggle{gap:6px}.reading-progress{font-size:10px}}
+
+.city-weather-labels button[aria-current=location]{outline:2px solid var(--sea);outline-offset:2px;background:#072837;box-shadow:0 0 0 5px #10202b88}
+
+.city-weather-labels.in-flight button{will-change:translate;transition:none;pointer-events:none}
+
+.city-weather-labels button span{max-width:140px}
+.city-readings button[data-rank="0"]{border-color:#a4f9e5;box-shadow:0 0 0 1px #162e3faa,0 3px 10px #00172577}
+.city-weather-labels button.city-district:not(.city-name-only){font-size:11px;background:#0e2336cb;border:1px solid #afcddd31}
+.city-readings button.city-district strong{font-size:12px}
+/* Stable row widths keep estimated-to-native changes from shifting anchors. */
+.city-readings button:not(.city-name-only){font-variant-numeric:tabular-nums;min-width:49px;letter-spacing:0}
+.city-readings button.city-metro:not(.city-name-only){min-width:62px;font-size:14px;background:#051727f7;padding:4px 7px;font-weight:675}
+.city-readings button.city-large:not(.city-name-only){min-width:55px;font-size:13px;font-weight:600;background:#091c2fed;padding:4px 6px}
+.city-readings button.city-regional:not(.city-name-only){min-width:51px;font-size:12px;font-weight:550;background:#0a1f31e3;padding:4px 5px;border-color:#add8ea65}
+.city-weather-labels button[data-role=county]:not(.city-name-only){background:#0b2134e3;border:1px solid #9cd1dc60;border-radius:7px;color:#f4f9ff;font-weight:550;font-size:12px;padding:3px 5px}
+.city-readings button[data-role=county] strong{font-size:13px;font-weight:550}
+.city-weather-labels button.city-town:not(.city-name-only){font-size:11px;font-weight:450;background:#071928c4;box-shadow:0 1px 3px #00152622;color:#e9eff4;padding:3px 4px}
+.city-weather-labels button.city-locality:not(.city-name-only){font-size:11px;background:#051825b8;border:0;box-shadow:none;border-radius:4px;color:#deebf2;padding:3px 4px}
+.city-readings button.city-locality strong{font-size:11px;font-weight:500}
+.city-weather-labels button.city-name-only:is(.city-metro,.city-large,.city-regional,[data-role=county]){font-size:12px;font-weight:600;background:#051d2eb0}
+.city-weather-labels button:is(.city-metro,.city-large).city-name-only::before{width:6px;height:6px;background:#afffe6;box-shadow:0 0 0 2px #9df7dd29}
+.city-weather-labels button:is(:hover,:focus-visible, [aria-current=location]):not(.city-name-only){background:#0a2c3e;color:white;border-color:#a3f5dc;z-index:1}
+.city-search-results button[aria-selected=true]{background:#1c3b4b;box-shadow:inset 3px 0 #9ae9d7}
+.city-search-results button small{overflow-wrap:anywhere}
+
+/* Wind is composited without forcing Cesium to render the map every frame. */
+.wind-flow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .16s ease}
+.wind-control{display:flex;gap:9px;align-items:center;justify-content:space-between}
+.wind-control button{display:inline-flex;align-items:center;justify-content:center;gap:4px;font:inherit;color:#a5f6df;border:1px solid #89f7e435;background:#8cffe80d;border-radius:8px;padding:3px 8px;cursor:pointer;min-height:28px}
+.wind-control button:hover{color:white;background:#82ffdd20}
+.wind-source{display:flex;align-items:center;gap:7px;margin-top:6px;color:#aec5d4;font-size:11px;line-height:17px;font-weight:500;font-variant-numeric:tabular-nums}
+.wind-source>span{width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.wind-source.fine{color:#a1eed7}.wind-source.fine>span{box-shadow:0 0 0 3px #79e2cc1f}
+.wind-readout{font-variant-numeric:tabular-nums;color:#adc4d3}
+.wind-meta span{font-variant-numeric:tabular-nums;color:#a4eedd}
+@media(prefers-reduced-motion:reduce){.wind-flow{transition:none}}
+
+.map-compass{position:absolute;bottom:38px;right:32px;z-index:3;display:grid;justify-items:center;gap:6px;user-select:none;pointer-events:none}
+.map-compass>button{display:block;position:relative;width:90px;height:90px;border:0;padding:1px;border-radius:50%;background:radial-gradient(circle at 42% 25%,#19394a 0%,#0a1d2df7 59%,#071329f5);box-shadow:0 4px 20px #00152655,inset 0 0 0 1px #0c1b2b;cursor:grab;touch-action:none;pointer-events:auto;transition:box-shadow .16s}
+.map-compass>button:hover,.map-compass>button:focus-visible{box-shadow:0 0 0 3px #a2ffea50,0 5px 20px #00132260}
+.map-compass>button:active{cursor:grabbing}
+.map-compass>button:disabled{cursor:default}
+.map-compass svg{display:block;width:100%;height:100%;overflow:visible}
+.compass-cardinals{font-family:'Segoe UI',sans-serif}
+.map-compass>span{border-radius:20px;background:#071a2deb;border:1px solid #adc6d547;font:600 11px/1.4 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:#d7fff5;min-width:70px;text-align:center;letter-spacing:.05em;padding:3px 5px;box-shadow:0 2px 8px #00162935}
+@media(min-width:641px){
+ .explorer--atlas .map-compass{bottom:auto;right:auto;left:22px;top:150px}
+ .explorer-map:has(.radar-timeline) .map-compass{bottom:142px}
+ @media(max-height:640px){
+  .map-compass>button{width:64px;height:64px}
+  .map-compass{bottom:28px;right:24px}
+  .map-compass>span{font-size:10px}
+  .explorer:not(.explorer--atlas) .weather-dock{max-height:calc(100% - 265px)}
+  .explorer-map:has(.radar-timeline) .map-compass{bottom:35px}
+ }
+ @media(max-width:900px){
+  .weather-dock{max-height:calc(100% - 353px)}
+  .map-compass{right:26px;bottom:40px}
+ }
+}
+@media(max-width:640px){
+ .map-compass{top:166px;right:12px;bottom:auto;gap:2px}
+ .map-compass>button{width:54px;height:54px}
+ .map-compass>span{font-size:9px;min-width:52px;padding:1px 3px}
+ .map-compass .compass-cardinals{font-size:12px}
+ .explorer--details .map-compass{top:auto;bottom:26px}
+}
+@media(min-width:641px) and (max-height:500px){
+ .map-compass,.explorer--atlas .map-compass{right:auto;left:18px;bottom:34px;top:auto}
+}
+
+/* The footprint used in CityWeather is stable between forecast hours. */
+.city-weather-labels button.city-name-only.city-metro{
+  padding:5px 8px;gap:6px;font-size:15px;letter-spacing:.015em;font-weight:700;
+  color:#f2fffc;background:#061b2bea;box-shadow:inset 0 0 0 1px #85e9dca1,0 2px 6px #00132255;border-radius:7px
+}
+.city-weather-labels button.city-name-only.city-metro::before{
+  width:7px;height:7px;border-radius:1.5px;transform:rotate(45deg);
+  background:#a7f6df;box-shadow:0 0 0 2px #7ae6cf35
+}
+.city-weather-labels button.city-name-only.city-large{
+  font-size:13px;color:#f5fbff;background:#0a2133ce;padding:5px 6px;
+  box-shadow:inset 0 0 0 1px #aedaff4a
+}
+.city-weather-labels button.city-name-only.city-regional{font-size:12px;font-weight:550;background:#071c2b96;color:#ecf6ff}
+.city-weather-labels button.city-name-only:is(.city-district,.city-town,.city-locality){
+  color:#e2eff5;background:#07152266;font-size:11px;font-weight:500
+}
+.city-weather-labels button.city-name-only:is(.city-district,.city-town,.city-locality)::before{width:3px;height:3px}
+.city-weather-labels button.city-name-only:is(:hover,:focus-visible,[aria-current=location]){
+  color:#fff;background:#112e43;box-shadow:0 0 0 1px #a1f4db,0 0 0 4px #9af6e225
+}
+.city-readings button:not(.city-name-only) strong small{
+  margin-inline-start:2px;display:inline-block;font:500 9px/1 "Segoe UI",sans-serif;letter-spacing:0;color:#c2d6df
+}
+.city-readings[data-field=wind] button:not(.city-name-only){min-width:55px}
+.city-readings[data-field=pressure] button:not(.city-name-only){min-width:63px}
+.city-readings:is([data-field=wind],[data-field=pressure]) button.city-metro:not(.city-name-only){
+  min-width:64px;font-size:14px;box-shadow:inset 0 1px #98f2df,0 3px 9px #00142766
+}
+.city-readings button.city-metro:not(.city-name-only) strong small{color:#d4e5ee;font-size:10px}
+.city-readings[data-field=pressure] button.city-metro strong{font-size:14px}
+.city-readings button[aria-current=location]:not(.city-name-only){outline:2px solid #b5f9e7;outline-offset:2px}
+.map-reading-strip{
+  background:linear-gradient(120deg,#183747,#102532);border:1px solid #5ca5ac4d;border-radius:12px;
+  margin:10px 0 12px;padding:11px 13px;font-variant-numeric:tabular-nums
+}
+.map-reading-strip div{display:flex;align-items:baseline;gap:6px;justify-content:space-between}
+.map-reading-strip span{font-size:12px;color:#c1dbe3}
+.map-reading-strip strong{color:#aff5e3;font-size:22px;font-weight:550;line-height:1.2}
+.map-reading-strip strong small{font-size:13px;color:inherit}
+.map-reading-strip p{font-size:13px;color:#ecf9ff;margin:5px 0}
+.map-reading-strip>small{display:block;font-size:10px;line-height:1.55;color:#a6c4d3;margin-top:4px}

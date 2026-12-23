@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "statistical": "modood/Administrative-divisions-of-China",
+  "inputs": {
+    "nbs-villages.csv": {
+      "sha256": "31a824829aeef7b472fced6a3f9f8321cbd9fb26661052be98904f9763ec88ce",
+      "commit": "c49d495b40ac73eb1a66f6eeae5f8fd10696f035",
+      "name": "villages.csv"
+    },
+    "historic-2018.json": {
+      "sha256": "3f4fec617d4530403a45bd79d8c648459c06b6f43622a13eb0045b71701ca1e3",
+      "commit": "31aaa3c31dc767a01f8f5e724c795f02f4540437",
+      "name": "areas.json"
+    },
+    "historic-2019.json": {
+      "sha256": "ada9999568f8ccd01f94e84e8c464e250cc6e64b379da45cc4bc1fb2b1dbc757",
+      "commit": "f7151351d5223bbd9b292c05be7f5cd2268b166b",
+      "name": "areas.json"
+    },
+    "historic-2020.json": {
+      "sha256": "698318cf826227364b92bc126bfdbf8369cbf3de3cd3fa835d3933d132e977b9",
+      "commit": "78b6f36127ff8dc8e6ca3d82e43ab10619b553d2",
+      "name": "areas.json"
+    },
+    "historic-2021.json": {
+      "sha256": "50dd2a9b284c9ceee713e0ee4693f5c7ee2f91ea64db93f36f9f862618ffef7c",
+      "commit": "0b7fd75e6bd8fef6c63d7f02cfaf0a39b33fc199",
+      "name": "areas.json"
+    },
+    "historic-2022.json": {
+      "sha256": "fbe1575eecba4ffd4d50c3d2d6887bd873ceca6a203fb2d66698b5007826b6b6",
+      "commit": "dc3a1d7acd85ca1b0979543e9259604142c52e8e",
+      "name": "areas.json"
+    }
+  },
+  "bounds": "thedavidweng/china-village-boundaries",
+  "release": "v2026.06",
+  "pyarrow": "27.0.0",
+  "files": [
+    {
+      "file": "anhui__anhuishengcunjujie4490.parquet",
+      "bytes": 122659642,
+      "rows": 17848,
+      "sha256": "7e02c064cdfde8c7535af4a869838d03e0a7aab6568807bec66bc03953a203d3",
+      "metadata": "8057e6d12b829257f18d9c9297800cc31897d5d9d1435ed36649322a285627a8",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/anhui__anhuishengcunjujie4490.parquet"
+    },
+    {
+      "file": "beijing__beijingcunjie.parquet",
+      "bytes": 9253639,
+      "rows": 8021,
+      "sha256": "8af014c360743f585a510a7ccbc77824d451dafa738452876834c27900e25b18",
+      "metadata": "95c58be659add27ef538e865c849dbdc99e94e7eb4eb1e56c23f07485494ca85",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/beijing__beijingcunjie.parquet"
+    },
+    {
+      "file": "chongqing__chongqingshishequcunjie4490-tongji.parquet",
+      "bytes": 13309546,
+      "rows": 10847,
+      "sha256": "3ad4154b6e863cb2939545257667275869af5831d2e3bd4c8b12fc4e2fa72730",
+      "metadata": "25bf9344225de8cfd9da9f61321c6bd56180f5d2b28a3c1e4a952ea6c3199292",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/chongqing__chongqingshishequcunjie4490-tongji.parquet"
+    },
+    {
+      "file": "fujian__35fujianshengcunbianjie.parquet",
+      "bytes": 182798237,
+      "rows": 19760,
+      "sha256": "9b3b04e197e89afc2dca73552e1a926072b953bda0d7dc1119ebd6fc58455dd6",
+      "metadata": "f62929e1dbbc6baa616dc1a71f326724134e52cbc5b39867ba95c3f3995a0c09",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/fujian__35fujianshengcunbianjie.parquet"
+    },
+    {
+      "file": "gansu__gansushengcunjie.parquet",
+      "bytes": 322557823,
+      "rows": 18600,
+      "sha256": "9b18e1995f2408aeb174f66c2ef14dc8b952ebfa20273a31af0e9a2b45a4dd61",
+      "metadata": "3e02ca8e7ddd977d90958b4c785450cc1286d37683d4117183d9e724f0495831",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/gansu__gansushengcunjie.parquet"
+    },
+    {
+      "file": "guangdong__guangdongshengcj.parquet",
+      "bytes": 302297352,
+      "rows": 26245,
+      "sha256": "edd9dc13af428af4d47c8f2dd99468f7ee2f8ae9754f7a2e3ff10b4d084cfbcd",
+      "metadata": "40c6749be3d6d7947f07a14c659cf06d3e927f48bbb2d2850ea17d8499256a4a",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/guangdong__guangdongshengcj.parquet"
+    },
+    {
+      "file": "guangdong__huizhoushuju.parquet",
+      "bytes": 17131954,
+      "rows": 1514,
+      "sha256": "65176116404544006497b8ccf5028cc7a5aca1938d514256992c67f44aeb7111",
+      "metadata": "25057e423df36b891c68cb6e55a596f2ba87bea896ca0cdb14b22f76323d7106",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/guangdong__huizhoushuju.parquet"
+    },
+    {
+      "file": "guangxi__guangxizhuangzuzizhiqucunjujie4490.parquet",
+      "bytes": 273029421,
+      "rows": 21403,
+      "sha256": "1d9f671513a90babdad6cf545f858f7b54369ccc4909fa3598508b908a59ece8",
+      "metadata": "ab506b1e9aa88f0e8333e72b90ba0bd3b5c6f926dffd14764785773116b8da6f",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/guangxi__guangxizhuangzuzizhiqucunjujie4490.parquet"
+    },
+    {
+      "file": "guizhou__guizhoushenggecunjujie4490.parquet",
+      "bytes": 220562621,
+      "rows": 19627,
+      "sha256": "197589f164578777d658b0a9d31cc8e412924bd89626674e5da10a88eedd7f76",
+      "metadata": "e1728e3058a84db5e03559be37993258f86b38e79b24d4c0038c29e0f5533cbf",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/guizhou__guizhoushenggecunjujie4490.parquet"
+    },
+    {
+      "file": "hainan__hainancunjie.parquet",
+      "bytes": 50196209,
+      "rows": 4822,
+      "sha256": "0d0b2bc1fc9146d6e84174bf457a89687d0c1651429c6595b5b36af639c4786b",
+      "metadata": "beb9032a4eafea31663146c620d987f253315fc5dfceec247c471805befa36cc",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/hainan__hainancunjie.parquet"
+    },
+    {
+      "file": "hebei__hebeishengxingzhengcunjie1.parquet",
+      "bytes": 128818233,
+      "rows": 58399,
+      "sha256": "968e59f053b32aea2f3319bfdb99d09224e591e5212d9a145dc020c7137ac6f7",
+      "metadata": "f0a10897cb1f3b95c6654f307c4e2a98f7dfaca2463f9015c958db45d5f28831",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/hebei__hebeishengxingzhengcunjie1.parquet"
+    },
+    {
+      "file": "heilongjiang__heilongjiangshengcunjie.parquet",
+      "bytes": 152324516,
+      "rows": 10159,
+      "sha256": "343b87c330241a6f2c16e216a4ada7d16f1e9ae4e67b1c09a00f57d071d63256",
+      "metadata": "8e5bf9098cc11b9b0a2ca31119a231c4c2c6af646238dad2164522098fab434d",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/heilongjiang__heilongjiangshengcunjie.parquet"
+    },
+    {
+      "file": "henan__henancunjiewgs1984.parquet",
+      "bytes": 157935840,
+      "rows": 50371,
+      "sha256": "d80d83760b5fca141b528637f9757b4caf0bd4ca5940add27017cbab26cfc5b4",
+      "metadata": "e72eaf7d394136e42614b190837ba3bf47c942b63288109a9b113522b1decd3b",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/henan__henancunjiewgs1984.parquet"
+    },
+    {
+      "file": "hubei__hubeicunbianjie.parquet",
+      "bytes": 292573296,
+      "rows": 32457,
+      "sha256": "cd9bb982196a77d279c0295fe87bad53aeeb7f67253be1ba63a7e243edd04a31",
+      "metadata": "078d2d0b8c80f448be465534c8206d76c5344457b9bf36a0358e3195c1c34924",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/hubei__hubeicunbianjie.parquet"
+    },
+    {
+      "file": "hunan__hunanshengcunzhuangmian1.parquet",
+      "bytes": 546835846,
+      "rows": 31238,
+      "sha256": "f5ef524c505a9f510dd039c9b1f78977a90f4bc2b4c4e3ddc8c3615cec297fe2",
+      "metadata": "9aa2bd48e949ecb49a41e41b97f56db1a19d62775e41ce92d77f930e362b9487",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/hunan__hunanshengcunzhuangmian1.parquet"
+    },
+    {
+      "file": "jiangsu__jiangsushengxingzhengcun.parquet",
+      "bytes": 20242075,
+      "rows": 22841,
+      "sha256": "925a714ed496ee8573c9a4d9d4b7d1630c7fe2ad82b885461bf6c27f1aa48b58",
+      "metadata": "0b47b03a1c7392e087feb7e6922ff0aa124e225bbbcc788247c50177756407c2",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/jiangsu__jiangsushengxingzhengcun.parquet"
+    },
+    {
+      "file": "jiangxi__jiangxicj.parquet",
+      "bytes": 203166512,
+      "rows": 21109,
+      "sha256": "b690057239b71274a8aee8294218dada3c93bc51d2529cf69dedf4b55206bc14",
+      "metadata": "d0d442f3aa800c10259950aa42972b8cd61372284417a579bf3ccf31ef2c3456",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/jiangxi__jiangxicj.parquet"
+    },
+    {
+      "file": "jiangxi__jiangxishengcunjiewgs84.parquet",
+      "bytes": 277069667,
+      "rows": 20421,
+      "sha256": "3a6e35cd64f00ceccf0120d41fc8113c5eb7c12b86c37b11ffc55d0d15a60296",
+      "metadata": "a0c3618d081454a25d51cb30237b8c786cf074222c3b3a2f5f870b27f45d0cfa",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/jiangxi__jiangxishengcunjiewgs84.parquet"
+    },
+    {
+      "file": "jilin__jilinshengguotucunjie.parquet",
+      "bytes": 129908439,
+      "rows": 10194,
+      "sha256": "96c0431a5f50ab0002a124ca269d160e704cda16b864eb6284f489f5e5578fd3",
+      "metadata": "9eb41d562e04daff7e4867afc9c4c486faa383f42ff49e1715652d7e750179f8",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/jilin__jilinshengguotucunjie.parquet"
+    },
+    {
+      "file": "liaoning__21liaoningcunbianjie.parquet",
+      "bytes": 112960850,
+      "rows": 12976,
+      "sha256": "e93e624a12a7dc43a38de358e6764ed9278e1a44890c6a78159a8891b27f1e55",
+      "metadata": "081f12b7610a27678b310eead36fccc361fdaed6bd7df25332765813e82300eb",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/liaoning__21liaoningcunbianjie.parquet"
+    },
+    {
+      "file": "neimenggu__neimengguzizhiqucunjiewgs84.parquet",
+      "bytes": 207290350,
+      "rows": 14570,
+      "sha256": "16134b31c1d5c439e5fec53c4074d5c2e401b35a32c2f9f5fd54469e71f4dc4f",
+      "metadata": "d10d9ac9aa6a4d8402fefd71414aaa1b469497b0ac6b6bfc3533db3890b7f44d",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/neimenggu__neimengguzizhiqucunjiewgs84.parquet"
+    },
+    {
+      "file": "ningxia__ningxiahuizuzizhiqucunjie2021.parquet",
+      "bytes": 3727897,
+      "rows": 2947,
+      "sha256": "f3c7ac52cc355fa678ffff7733600f336f10268d3e5ac5d005dbb55b74cbd5ff",
+      "metadata": "cc27f8f799221fac439d4cc4f142c906d1774d239fb2aa575af672aaecf09397",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/ningxia__ningxiahuizuzizhiqucunjie2021.parquet"
+    },
+    {
+      "file": "qinghai__qinghaishengcunjiquhua4490.parquet",
+      "bytes": 63885512,
+      "rows": 4049,
+      "sha256": "847b32fc536c91589a3e6f9ca7a34488988e3451da0bc82881794ff53d35a50b",
+      "metadata": "a975254d2f2ddaffd4646305cef1f1e5dd2f71e9c8f14316425c965d4ec77200",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/qinghai__qinghaishengcunjiquhua4490.parquet"
+    },
+    {
+      "file": "shaanxi__c-shanxisheng.parquet",
+      "bytes": 195804810,
+      "rows": 28200,
+      "sha256": "245cfae598ddd40abecacaa843e1ea89e1d972087566dd2d5525204dd33fea68",
+      "metadata": "5f3c4fa169a8b8a00837f5175526cfb12c391d9568e497ac81a08d7254f2cc76",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/shaanxi__c-shanxisheng.parquet"
+    },
+    {
+      "file": "shaanxi__shanxixiangzhenjie.parquet",
+      "bytes": 6216928,
+      "rows": 1435,
+      "sha256": "ea9ad34ffbc81f2565f6f2fde21b514b265840fb22a3d20f98ee8ffe3ee5ede2",
+      "metadata": "0a9de8bd96ae1b5525fd5d517f233340248dfc300eb2b0ef129e4226d3e02040",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/shaanxi__shanxixiangzhenjie.parquet"
+    },
+    {
+      "file": "shandong__shandongcunbianjie-xiuzhengban.parquet",
+      "bytes": 265476527,
+      "rows": 85879,
+      "sha256": "0dadf248b956934b13119906c356b0b004723870a34720138277f521bc504997",
+      "metadata": "05ca1965dff63c1b24395b7c57cc0dd36cc5f02fab78f50833749a6705eb5d18",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/shandong__shandongcunbianjie-xiuzhengban.parquet"
+    },
+    {
+      "file": "shanghai__shanghaicunjubianjiewgs84.parquet",
+      "bytes": 13337805,
+      "rows": 7255,
+      "sha256": "742cc5712649828ddf3a29394f128e060c7a56687618e3feb720fe97557c2009",
+      "metadata": "afb9348d228b6a2129217ed3547b30c890bbe47fe4cc9e1cf930869ad4c11fb2",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/shanghai__shanghaicunjubianjiewgs84.parquet"
+    },
+    {
+      "file": "shanghai__shanghaicunshequjie.parquet",
+      "bytes": 19487145,
+      "rows": 5601,
+      "sha256": "aac28082b9fc50bece6b6a546f6d05014637b6c3435b873a518badb1fe4a979e",
+      "metadata": "e667ceafd053e6cf5940d0952fe6256f43df7ccc82d6985bceb3555a0eca7fb1",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/shanghai__shanghaicunshequjie.parquet"
+    },
+    {
+      "file": "shanxi__shanxishengcunjie.parquet",
+      "bytes": 304588402,
+      "rows": 30778,
+      "sha256": "d2e41e80916364bf63968417828ce76b6fde71a501087cbd57c7df834ae9aab7",
+      "metadata": "9f3aad9987d4d762120a52011a3b84c380ca8fafb891f0bbdf735629e2ee83f1",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/shanxi__shanxishengcunjie.parquet"
+    },
+    {
+      "file": "sichuan__sichuansheng-cunjie.parquet",
+      "bytes": 263580898,
+      "rows": 41297,
+      "sha256": "877e1e299e2443497ec08eee90e7c8e40d8b17a6c79587a5e91f92a8c6d45797",
+      "metadata": "dee9375171aec3274a6a9101d682ae33f458a5c7482b46718e535155c5694ab5",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/sichuan__sichuansheng-cunjie.parquet"
+    },
+    {
+      "file": "tianjin__tianjinshigecunju2021.parquet",
+      "bytes": 5243566,
+      "rows": 5847,
+      "sha256": "9eec99feed34b613dda6a1ff2873bdcc93d8d0b742136bc2fbbd046e3d5ed629",
+      "metadata": "3f5848a6d5514cd8c3bf8799cc19d8f7f9ecbceba0308f1f8bf935a1cb3c2b35",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/tianjin__tianjinshigecunju2021.parquet"
+    },
+    {
+      "file": "xinjiang__xinjiangweiwuerzizhiqucunjiewgs84-2021b.parquet",
+      "bytes": 136733177,
+      "rows": 15591,
+      "sha256": "25f63e5457a29afdbfcccc55adfcf133c9c8c6126edb06e2eb243c21bb5c810d",
+      "metadata": "1aad7c3e6a21d873798616bef5ccc91c6857c2aa60d7964b4acc437309655310",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/xinjiang__xinjiangweiwuerzizhiqucunjiewgs84-2021b.parquet"
+    },
+    {
+      "file": "xizang__xizangzizhiquguotusandiaocunjie.parquet",
+      "bytes": 86185570,
+      "rows": 5638,
+      "sha256": "436f29fc3c4bce965f82e0fc49b3397864c309bddb634d17cffcb8305b4c92b6",
+      "metadata": "49a430730fd66578254c2d2c316761ad1ce0d7408d07e4aadd98e32993348c79",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/xizang__xizangzizhiquguotusandiaocunjie.parquet"
+    },
+    {
+      "file": "yunnan__yunnanshengcunjijiexian-gj.parquet",
+      "bytes": 14231751,
+      "rows": 13595,
+      "sha256": "dcc37aa96863d1951b8e74b90d55a5d6de23642fd22b900a589841603febc39c",
+      "metadata": "338593fb47fe2135148841d06a28c1b16ae32fee577df692ba855e4132cea911",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/yunnan__yunnanshengcunjijiexian-gj.parquet"
+    },
+    {
+      "file": "zhejiang__zhejiangcunjie-2zhejiangshengcunjie1.parquet",
+      "bytes": 229534438,
+      "rows": 34225,
+      "sha256": "27fb591b9dfcc413f2b1415ddfc7b8793591cc2d941a25dcccaa992ba8762d3d",
+      "metadata": "4d567de1a70e84e550bbcfe99d4f9fff0b234ec92d1c7453ef2f4d978ed6a720",
+      "url": "https://github.com/thedavidweng/china-village-boundaries/releases/download/v2026.06/zhejiang__zhejiangcunjie-2zhejiangshengcunjie1.parquet"
+    }
+  ],
+  "candidates": "c0ef3588cb78b108a4acc1a8dc700f7525a4d89751b9a3bba0f7b1e3f8555f52",
+  "excluded": {
+    "150781100": "跨区重合，保留代码和名称，暂不落点。"
+  },
+  "approved": "5a39e3d858b72ddab36b89eaaf4a18f777d1dba7203ac1f0e014c0312a4aaa07"
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091927"><title>IONIZE · 地名库与数据来源</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#d5e4ec;background:radial-gradient(ellipse at 10% 0,#183944,transparent 48%),#091723;font:15px/1.9 system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:740px;margin:auto;padding:clamp(22px,5vw,64px) 24px}a{color:#a4efda;text-underline-offset:4px}main>a{font-size:13px;letter-spacing:.1em;text-decoration:none}
+h1,h2{font-weight:580;color:#fcffff;line-height:1.4}h1{font-size:clamp(30px,5vw,42px);margin:30px 0 12px}h2{margin:36px 0 10px;padding-top:20px;border-top:1px solid #98dbda32;font-size:20px}
+p{margin:.8em 0}ul{padding-left:20px}li+li{margin-top:12px}aside{padding:14px 20px;border-left:3px solid #88dac8;background:#99ffef0a;font-size:14px}
+small{color:#a7bdca}code{font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<a href="/">◀　IONIZE　地球观测台</a>
+<h1>地名是如何标到地图上的</h1>
+<p>同一条记录连接地图标注、地点搜索、城市简介和气温采样位置。世界视图先显示主要城市，放大后逐步加入区县、乡镇和居民点。点开搜索栏的方格图标，可以按省、市、县、乡浏览中国区划。</p>
+<h2>同一串数字，可能指向不同地方</h2>
+<p>目录保留两套独立的区划资料。查找时请看清年份和来源。行政单位名称、上级辖区和代码相互印证时才关联两套目录。尚无可靠坐标的条目仍能查到资料，不会借用上级城市的中心点显示天气。</p>
+<aside>例如云南建水县的统计用代码为 <code>532524</code>。<code>532524101</code> 在 2023 统计目录对应临安镇，在 2025 民政目录对应官厅镇。两者分别标注。</aside>
+<ul><li>统计用区划采用 <a href="https://github.com/modood/Administrative-divisions-of-China">2023 年统计用区划代码整理版</a>，保留汇总项，浏览层级截至乡镇和街道。参见<a href="https://www.stats.gov.cn/hd/lyzx/zxgk/202509/t20250903_1960996.html">国家统计局公开答复</a>。</li>
+<li>民政区划根据 <a href="https://github.com/dataxiv/data-district/tree/main/民政部/2025">2025 年民政区划整理资料</a>编制。区划版本有时间差，办理行政事务时请核对主管机关当前公布的资料。</li></ul>
+<h2>从区划到地图位置</h2>
+<p>目录中的省、市、县、乡均可用名称或区划代码检索。部分乡镇只有区划资料。对这类条目，我们核对村级代码、所属县和村名，并用同一乡镇多个村的范围中心取中位数，估算区域位置。样本不足、相距太远或跨区重合的候选点暂不发布。</p>
+<p>这类区域参考点不表示政府驻地。资料更新时会比对代码、名称、位置和上级区划。新增、撤并和改名先进入复核清单，避免新版代码覆盖同号的历史地名。<a href="/data/reference/geonames-source.json">查看当前版本与覆盖统计 ↗</a></p>
+<h2>地图显示顺序与译名</h2>
+<p>首都和政府所在地可能在不同城市。马来西亚的首都是吉隆坡，行政中心在布城。荷兰的首都是阿姆斯特丹，政府设在海牙。城市简介会标出这类差异。历史聚落、废弃聚落和现有城市分开复核。</p>
+<p>城市和下辖居民点可以各有人口记录。凡已用统计局或当地政府资料订正的数字，可在城市简介中查看统计范围、可查的日期和来源。</p>
+<p>按行政职能、参考人口和区域代表性细分为十二级。级别只决定地图显示先后。相邻标注重叠时，优先保留较重要的城市。地名密度可在图层菜单调整。</p>
+<p>分别保存地名原文、中文名、搜索别名和来源。未经确认的外文译名不用于新标注，缺少可靠中文名时保留英文或拉丁字母拼法。历史条目仍在复核中。地名译法可能因国家或地区而异。</p>
+<ul><li>地名、人口、时区及部分坐标来自 <a href="https://www.geonames.org/">GeoNames</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用。IONIZE 对地名、位置、去重与显示顺序做了整理。各城市人口数据的年份与统计口径可能不同。</li>
+<li>参考<a href="https://data.gov.tw/dataset/15211">外国地名译名对照资料</a>、地方政府公开资料及 <a href="https://www.naturalearthdata.com/">Natural Earth</a>。资料中的译名经地点匹配和简体字整理，仍可能存在异名。</li>
+<li>部分参考点来自 <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a>、<a href="https://github.com/simonkuang/cn-pcas-geo">区划坐标整理资料</a>及<a href="https://github.com/thedavidweng/china-village-boundaries">村级地理数据</a>的聚合估算。点位仅供区域浏览。内置城市时钟使用当地时区，日出日落未考虑山体遮挡。</li></ul>
+<h2>看懂点位天气</h2>
+<p>点位与气象模式网格可能相距数公里。气温前带有 ≈ 时为区域估算，缩放不会改变预报源本身的空间分辨率。城市简介可在设置或地图图层中开启。</p>
+<a href="/data/weather-attribution.html">查看天气、地形与地图来源 ↗</a>
+</main></body></html>

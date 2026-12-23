@@ -1,0 +1,1 @@
+"""IONIZE offline place registry."""

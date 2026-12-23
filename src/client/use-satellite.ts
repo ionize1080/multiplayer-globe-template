@@ -1,3 +1,4 @@
+import {cameraMotion} from './camera-motion';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import type {Viewer,ImageryLayer,SingleTileImageryProvider} from 'cesium';
 import {satelliteView,type SatelliteManifest,type SatelliteMode} from '../satellite';
@@ -19,8 +20,8 @@ export function useSatellite(viewer:RefObject<Viewer>,ready:boolean,enabled:bool
  const clearImages=()=>{cancelTransfers();for(const item of cache.current.values())URL.revokeObjectURL(item.url);cache.current.clear();setLoaded(new Set());};
  useEffect(()=>{const v=viewer.current;if(!ready||!v||!enabled)return;let stopped=false,timer:ReturnType<typeof setTimeout>;
   const schedule=()=>{clearTimeout(timer);timer=setTimeout(()=>void import('cesium').then(C=>{if(stopped||v.isDestroyed())return;const r=visibleRectangle(v,C),next=r?satelliteView({west:C.Math.toDegrees(r.west),east:C.Math.toDegrees(r.east),south:C.Math.toDegrees(r.south),north:C.Math.toDegrees(r.north)}):null;setView(old=>old?.key===next?.key?old:next);if(!next)setState({status:'zoom',message:'放大至城市或区域（视野宽、高不超过 160 km），即可查找卫星观测。跨日期变更线时请移至一侧。'});}),700);};
-  const start=v.camera.moveStart.addEventListener(()=>{clearTimeout(timer);setPlaying(false);setView(null);setSelected(null);setState({status:'loading',message:'移动结束后查找当前范围的影像…'});});
-  const end=v.camera.moveEnd.addEventListener(schedule),resize=new ResizeObserver(schedule);resize.observe(v.container);schedule();
+  const start=cameraMotion(v).start.addEventListener(()=>{clearTimeout(timer);setPlaying(false);setView(null);setSelected(null);setState({status:'loading',message:'移动结束后查找当前范围的影像…'});});
+  const end=cameraMotion(v).end.addEventListener(schedule),resize=new ResizeObserver(schedule);resize.observe(v.container);schedule();
   return()=>{stopped=true;clearTimeout(timer);start();end();resize.disconnect();setView(null);setPlaying(false);clearLayers();clearImages();};
  },[ready,enabled]);
  useEffect(()=>{setPage(0);},[month,view?.key]);
@@ -67,7 +68,9 @@ export function useSatellite(viewer:RefObject<Viewer>,ready:boolean,enabled:bool
   activeKey.current=selected.key;setState(old=>({status:'loading',message:'正在加载所选拍摄时间…',scene:old.scene}));
   cancelTransfers(selected.key);
   const displayTimer=setTimeout(()=>void loadImage(selected).then(item=>{if(abort.signal.aborted||sequence!==displaySequence.current||v.isDestroyed())return;
-   const next=v.imageryLayers.addImageryProvider(item.provider,Math.min(1+renderLayers.current.length,v.imageryLayers.length));renderLayers.current.push(next);layer.current=next;stack.current();
+   // The world imagery and optional street map are above Natural Earth.
+   // Append over *all* opaque basemaps, then restore any analytical overlays.
+   const next=v.imageryLayers.addImageryProvider(item.provider);renderLayers.current.push(next);layer.current=next;stack.current();
    const finish=()=>{if(abort.signal.aborted||!v.scene.globe.tilesLoaded)return;removeReady?.();removeReady=undefined;for(const old of renderLayers.current)if(old!==next&&v.imageryLayers.contains(old))v.imageryLayers.remove(old);renderLayers.current=[next];setState({status:'ready',message:'',scene:selected});v.scene.requestRender();};
    removeReady=v.scene.postRender.addEventListener(finish);v.scene.requestRender();
    // Bound GPU layers even when unrelated base-map tiles cannot finish loading.

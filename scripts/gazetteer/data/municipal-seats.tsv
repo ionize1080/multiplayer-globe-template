@@ -1,0 +1,5 @@
+id	country	municipality	original	zh	lat	lon	population	type	updated	source_url
+1853021	JP	14321	Samukawa Machi	寒川町	35.372963	139.384188	47971	ADM3	2024-01-09	https://geoshape.ex.nii.ac.jp/city/resource/14321A1968.html
+1855696	JP	11341	Namegawa-machi	滑川町	36.065990	139.360919	19727	ADM3	2017-04-07	https://geoshape.ex.nii.ac.jp/city/resource/11341A1984.html
+1856229	JP	22342	Nagaizumi Chō	长泉町	35.137712	138.897258	42323	ADM3	2023-12-11	https://geoshape.ex.nii.ac.jp/city/resource/22342A1968.html
+2111741	JP	08226	Naka-shi	那珂市	36.457424	140.486726	55859	ADM2	2021-01-21	https://geoshape.ex.nii.ac.jp/city/resource/08226A2005.html

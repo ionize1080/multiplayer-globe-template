@@ -1,6 +1,10 @@
 {
   "compatibility_date": "2025-04-01",
   "main": "src/server/index.ts",
+  "alias": {
+    "@openmeteo/file-reader": "./node_modules/@openmeteo/file-reader/dist/esm/index.browser.js",
+    "@openmeteo/file-format-wasm": "./scripts/om-worker.js"
+  },
   "name": "multiplayer-globe-template",
   "migrations": [
     {
@@ -11,6 +15,7 @@
     }
   ],
   "assets": {
+    "binding": "ASSETS",
     "directory": "public"
   },
   "build": {
@@ -28,6 +33,10 @@
     "enabled": true
   },
   "upload_source_maps": true,
+  "services": [
+    {"binding":"IONACS","service":"ionacs-navigation","entrypoint":"MapIdentity"},
+    {"binding":"VEAIX","service":"llm-chat-app-template","entrypoint":"GlobeAssistant"}
+  ],
   "d1_databases": [
     {
       "binding": "MAIL_DB",

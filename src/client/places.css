@@ -1,0 +1,137 @@
+/* Directory and search share a consistent footprint, including in a narrow map pane. */
+.explorer-search form>.places-directory,.explorer-search form>.places-clear{
+  border-radius:8px;color:#c1dce3;background:transparent;padding:0;font-size:16px}
+.explorer-search form>.places-directory:is(:hover,[aria-expanded=true]),.explorer-search form>.places-clear:hover{background:#315366;color:var(--sea)}
+.explorer-search form>.places-clear{width:22px;color:#a6beca}
+.explorer-search form{gap:4px}
+.explorer-search .city-search-results,.division-panel{
+  position:absolute;top:calc(100% + 9px);left:-1px;width:min(346px,calc(100vw - 38px));right:auto;
+  background:linear-gradient(152deg,#112b3b,#0c1928 50%);color:#eaf4f8;border:1px solid #a0d2dd3d;
+  box-shadow:0 20px 45px #03142042;border-radius:18px;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#386172 transparent;max-height:min(545px,calc(100dvh - 105px))}
+.explorer-search .city-search-results button{align-items:center;line-height:1.45;gap:12px;color:#e3f4ff;font-weight:550;font-size:14px;border-block-end:1px solid #c0eff312}
+.city-search-results button>svg,.city-search-results button>small{color:var(--sea);flex:none}
+.city-search-results button>span small{font-weight:400}
+.explorer-search .city-search-results p{padding:9px 14px;font-size:11px;background:#102537}
+.division-panel{padding:13px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.4}
+.division-panel button,.city-brief button,.weather-details .brief-jump{
+  display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;cursor:pointer;
+  border:0;border-radius:9px;font:inherit;color:inherit;padding:6px;overflow-wrap:anywhere}
+.division-panel button:hover,.city-brief button:hover{background:#24475a;color:#e4fff6}
+.division-panel :is(header,section,nav),.city-brief header,.brief-near h4,.brief-clock,.brief-sun-times{
+  display:flex;align-items:center;justify-content:space-between;gap:8px}
+.division-panel header button{font-size:16px;min-width:31px;min-height:31px;color:#c7d9e6}
+.division-panel header strong{font-size:15px;letter-spacing:.03em}
+.division-editions{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:#03141fa6;border-radius:12px}
+.division-editions button{font-size:12px;color:#c4d8de;padding:8px 3px}
+.division-editions button[aria-pressed=true]{background:#214958;color:#b0ffea;font-weight:600}
+.division-heading{padding:0 2px 9px;border-bottom:1px solid #b0d6d62b}
+.division-heading nav{flex-wrap:wrap;justify-content:flex-start;gap:1px;color:#9dbaca;font-size:11px}
+.division-heading section{padding:7px 4px 4px;align-items:center}
+.division-heading section strong{overflow-wrap:anywhere;font-size:16px;color:white}
+.division-panel small{display:block;color:#95afbf;font:400 11px/1.6 var(--font,sans-serif);font-variant-numeric:tabular-nums;margin-top:1px}
+.division-panel .division-go{background:var(--sea);color:#082b2f;flex:none;padding:9px 12px;font-weight:600}
+.division-panel .division-pair{color:var(--sea);font-size:11px;padding:5px}
+.division-list{display:flex;flex-direction:column;overflow:auto;min-height:96px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#395667 transparent}
+.division-list button{justify-content:space-between;min-height:40px;flex:none;text-align:left;padding:9px 10px}
+.division-list svg{flex:none;color:#81a4b6}
+.division-list button:hover,.division-list button:focus-visible{background:#234657}
+.province-list{display:grid;grid-template-columns:1fr 1fr;column-gap:4px}
+.province-list button{padding:8px;gap:3px}
+.division-panel p{font-size:11px;line-height:1.65;color:#90afbf;margin:0 4px}
+.brief-preference{display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:10px;cursor:pointer;font-size:13px;text-align:left}
+.brief-preference small{display:block;font-size:11px;font-weight:400;color:#a0bac7;padding-top:3px}
+.brief-preference input,.brief-layer-pref input{accent-color:var(--sea);cursor:pointer}
+.brief-preference input{width:18px;height:18px}
+.weather-details button.brief-jump{float:right;gap:5px;margin:10px 0 5px 7px;background:#81e8d711;color:var(--sea);border:1px solid #85dcca30;font-size:11px;padding:7px 8px}
+.weather-details button.brief-jump:hover{background:#9eecd824}
+.city-brief{border-top:1px solid #aed2de32;margin:22px 0 0;padding:20px 0 14px;scroll-margin-top:4px;color:#deecf5;font-size:13px;line-height:1.8}
+.city-brief:focus{outline:none}
+.city-brief h3,.city-brief h4{color:#f3faff;font-weight:600;letter-spacing:.01em;margin:0}
+.city-brief h3{display:flex;gap:9px;align-items:center;font-size:18px}
+.city-brief h3 svg,.city-brief a,.city-brief header button{color:var(--sea);font-size:12px;text-decoration:none}
+.city-brief h3 svg{font-size:18px}
+.brief-note{margin:14px 0 0}.brief-note p{font-size:14px;line-height:1.9;color:#dfedf2;margin:0 0 3px}
+.city-brief a:hover{text-decoration:underline}
+.brief-facts{margin:14px 0;font-variant-numeric:tabular-nums}
+.brief-facts>div{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid #9ac6cd1c}
+.brief-facts dt,.brief-near h4 span,.brief-near button span+span{font-size:12px;font-weight:400;color:#a2b9c9}
+.brief-facts dd{font-size:13px;margin:0;text-align:right;text-wrap:balance;overflow-wrap:anywhere}
+.brief-facts dd>span{display:inline-block;max-width:100%;vertical-align:top}
+@media(max-width:380px){.brief-facts>div{grid-template-columns:64px minmax(0,1fr);gap:5px}.brief-near button span+span{font-size:11px}}
+.brief-day{background:linear-gradient(155deg,#18405099,#62482c33);border:1px solid #adced52b;border-radius:15px;padding:11px 13px 12px;margin:19px 0;color:#ffcf85;font-variant-numeric:tabular-nums}
+.brief-day.night{background:linear-gradient(155deg,#11293d,#172444);color:#9fc9ff}
+.brief-day>svg{width:100%;height:auto;max-height:70px;display:block;margin:3px auto 0;overflow:visible}
+.brief-clock span{display:flex;align-items:center;gap:6px;font-size:12px}
+.brief-clock strong{font-size:19px;color:#fff;font-weight:500}
+.brief-sun-times{font-size:11px;color:#cee0e9;gap:3px;margin-bottom:4px}
+.brief-day small,.brief-sources small{display:block;width:100%;font-size:10px;color:#96aebe;line-height:1.75}
+.brief-near h4{font-size:14px;padding:5px 0}
+.brief-near button{width:100%;justify-content:space-between;padding:11px 5px;border-bottom:1px solid #bddeef16;color:var(--sea);text-align:left}
+.brief-near button span+span{flex:none;display:flex;gap:5px;align-items:center}
+.brief-sources{margin:18px 0 0;display:flex;flex-wrap:wrap;column-gap:12px;row-gap:6px}
+@media(max-width:900px){
+ .explorer-search .city-search-results,.division-panel{width:min(345px,calc(100vw - 26px));max-height:min(495px,calc(100dvh - 88px))}
+ .explorer-search:focus-within{width:min(365px,calc(100% - 24px));background:#0c2130}
+ .explorer-search form>button{padding:0}
+ .page--explore .explorer-search form .places-directory{width:26px}
+ .map-standalone .explorer-search:not(:focus-within) form>button[type=submit]{display:none}
+ .brief-sun-times{font-size:12px}
+}
+@media(max-height:550px){
+ .division-panel{display:block}
+ .division-panel>*+*{margin-top:7px}
+ .division-list{overflow:visible}
+}
+
+
+/* Keep one clear search affordance even when the map shares its row with AI. */
+@media(max-width:490px){
+ .page--explore .explorer-map .explorer-search:not(:focus-within) button[type=submit]{display:none}
+ .page--explore .explorer-map .explorer-search:not(:focus-within) input::placeholder{color:transparent}
+ .page--explore .explorer-map .explorer-search:not(:focus-within) form:has(input:placeholder-shown)::before{
+   content:'搜地点';pointer-events:none;position:absolute;font-size:12px;color:#b9cedb;white-space:nowrap
+ }
+ .page--explore .explorer-map .explorer-search:focus-within{width:calc(100% - 24px);z-index:10}
+ .page--explore .explorer-map .explorer-search{gap:5px}
+ .page--explore.map-standalone .explorer-map .explorer-search:not(:focus-within) :is(.places-clear,.places-directory){display:none}
+}
+@media(max-width:385px){
+ .page--explore.map-standalone .explorer-map .explorer-search:not(:focus-within) form:has(input:placeholder-shown)::before{content:''}
+ .page--explore.map-standalone .explorer-map .explorer-search:not(:focus-within) input{min-width:20px;width:100%}
+ .explorer-map .explorer-search:not(:focus-within) .places-clear{display:none}
+}
+
+/* Keep map dimensions stable when the details sheet is expanded. */
+.weather-details{overscroll-behavior:contain;scroll-padding-top:96px;scrollbar-width:thin;scrollbar-color:#385466 transparent}
+.weather-details .hourly{clear:both;margin:12px 0 8px}
+.weather-details-heading{position:sticky;top:-24px;z-index:2;margin:-24px -24px 0;padding:19px 24px 13px;background:linear-gradient(150deg,#102737 0%,#102333 95%);border-bottom:1px solid #99dfe41c}
+.weather-details-heading>div{min-width:0;flex:1}
+.weather-details-heading h2{overflow-wrap:anywhere;line-height:1.28}
+.weather-details-heading button{flex:none;display:grid;place-items:center}
+.weather-details-heading button:is(:hover,:focus-visible){color:var(--sea);background:#284653}
+.weather-details-heading .point-size{display:none}
+.weather-details .weather-coordinates{font-size:11px;margin:15px 0 10px;line-height:1.75}
+.weather-details button.brief-jump{margin:10px 0 8px 5px}
+@media(max-width:800px){
+ .explorer--details>.weather-details{
+   position:relative;align-self:end;height:100%;box-sizing:border-box;z-index:12;scroll-padding-top:85px;
+   padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))
+ }
+ .explorer--details>.weather-details-large{height:min(84dvh,800px);border-radius:20px 20px 0 0;box-shadow:0 -20px 48px #05141d55}
+ .weather-details-heading{margin:-16px -16px 0;padding:11px 16px;top:-16px;gap:8px}
+ .weather-details-heading .point-size{display:grid;font-size:15px}
+ .weather-details-heading h2{font-size:20px;margin:4px 0 0}
+ .weather-details-heading .weather-eyebrow{font-size:10px}
+ .weather-details .hourly{margin:8px 0}
+ .weather-details .hour-panel{max-width:520px;margin-inline:auto}
+ .weather-details button.brief-jump{padding:6px}
+ .hour-scale button{min-height:30px}
+ .hour-days button{min-height:33px}
+ .hourly .hour-locate{min-height:40px}
+}
+@media(max-height:460px) and (max-width:800px){
+ .explorer--details{grid-template-rows:55% 45%}
+ .weather-details-heading{padding-block:6px}
+ .weather-details-heading .weather-eyebrow{display:none}
+}

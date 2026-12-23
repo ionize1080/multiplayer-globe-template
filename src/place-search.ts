@@ -1,4 +1,4 @@
-export type PlaceResult={id:string;name:string;detail:string;lat:number;lon:number;kind:string};
+export type PlaceResult={id:string;name:string;detail:string;lat:number;lon:number;kind:string;rank?:number;placeId?:number;role?:string};
 export const normalizeQuery=(q:string)=>q.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 /** Unlabelled pairs are latitude, longitude. Cardinal directions permit either order. */
 export function parseCoordinates(input:string):{lat:number;lon:number}|null{

@@ -43,3 +43,12 @@ test("metadata never passes publication/check time off as observation time; chan
     await assert.rejects(cloudTexture(2048, null));
   } finally { globalThis.fetch = original; }
 });
+
+import {cloudUpdateNote} from '../src/cloud-time';
+test('cloud legend differentiates file update and site check even across UTC days',()=>{
+  const m={observedAt:null,publishedAt:null,checkedAt:'2026-12-23T00:10:01Z'};
+  assert.equal(cloudUpdateNote(m),'最近检查 12-23 00:10 UTC · 观测时刻未公布');
+  assert.equal(cloudUpdateNote({...m,publishedAt:'2026-12-22T21:51:05Z'}),'图像更新 12-22 21:51 UTC · 观测时刻未公布');
+  assert.equal(cloudUpdateNote({...m,observedAt:'2026-12-22T21:00:00Z'}),'观测于 12-22 21:00 UTC');
+  assert.equal(cloudUpdateNote({...m,checkedAt:'bad'}),'观测时刻未公布');
+});

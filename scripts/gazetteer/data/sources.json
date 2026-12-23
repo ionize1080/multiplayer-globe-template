@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "sources": {
+    "geonames": {
+      "authority": "https://download.geonames.org/export/dump/",
+      "date": "2026-12-22",
+      "inputs": {
+        "admin1CodesASCII.txt": "f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813",
+        "admin2Codes.txt": "9642c604ccf52555cad96728adc09bad5c4788c2d90dffb23179c38440ffc3e5",
+        "cities500.zip": "61bbb724c76d0935411b247538c2282ccb5141b4a42cf534500418e83b78e1f0"
+      },
+      "output": "context.tsv",
+      "sha256": "d980b453b7f326cb01a044301967715e56efb7d2307eb0a096d59180823e69fd"
+    },
+    "mca": {
+      "authority": "https://dmfw.mca.gov.cn/",
+      "commit": "105e4a4e931ebeebad3b6e6160548418499ceda1",
+      "date": "2025-12-31",
+      "inputs": {
+        "mo-2025.txt": "bb12f1d4fd24d611cb95b40084c746d4854904923af0fd178a915960ffebd8e4"
+      },
+      "output": "mca.tsv",
+      "repository": "dataxiv/data-district",
+      "sha256": "2515da0f0724bd1f5e4cd3cfcf27bc9eb55f5a743987ce60ff8ebf6b712a4d25",
+      "year": 2025
+    },
+    "nbs": {
+      "authority": "https://www.stats.gov.cn/hd/lyzx/zxgk/202509/t20250903_1960996.html",
+      "commit": "c49d495b40ac73eb1a66f6eeae5f8fd10696f035",
+      "date": "2023-06-30",
+      "inputs": {
+        "areas.json": "fbe1575eecba4ffd4d50c3d2d6887bd873ceca6a203fb2d66698b5007826b6b6",
+        "cncity.json": "3f569aaa0bfbeba72f1597657511c64f54107baae71710fef7146f390a41af32",
+        "provinces.json": "a7e6a230102fee054daa7f63d91ca8da4320c11a2ddd4e5f093999b579fd7d4f",
+        "streets.json": "7f5e073a7e543de44a0cb7f05cd9e4bf8ecf7a887be0e36870c0dc1ed4ef066b"
+      },
+      "output": "nbs.tsv",
+      "repository": "modood/Administrative-divisions-of-China",
+      "sha256": "bb8c8d699eaa54b7734a408ed6781e49d8f8ec78eff198b0f68a9f78b2cd11d8",
+      "year": 2023
+    },
+    "wikidata": {
+      "authority": "https://query.wikidata.org/",
+      "date": "2026-12-23",
+      "inputs": {
+        "wd-division.xml": "39b5e0bd96de13f5838b5111302c6cd87aa519b594f35b77776d98f17d9bf78c"
+      },
+      "output": "wikidata.tsv",
+      "properties": [
+        "P442",
+        "P625"
+      ],
+      "sha256": "f65863efe94664fe7b1b2f76745da56cb3ac22cd4ee2d6794a5967cb38c4f8e8"
+    }
+  }
+}

@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {Miniflare} from 'miniflare';
+import {testWorker} from './test-worker';
 import {authRoute,globeUser,digest} from '../src/server/globe-auth';
 test('SSO rejects missing/mismatched state, consumes codes once, enforces revocation and logout origin',async()=>{
-  const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
+  const mf=await testWorker({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
   try {
     const db=await mf.getD1Database('DB');
     await db.exec('CREATE TABLE address(id INTEGER PRIMARY KEY,name TEXT,password TEXT);\nCREATE TABLE nav_sessions(token_hash TEXT PRIMARY KEY,address_id INTEGER,password_version TEXT,expires_at INTEGER);\nCREATE TABLE globe_tickets(token_hash TEXT PRIMARY KEY,session_hash TEXT,state TEXT,expires_at INTEGER);\nCREATE TABLE globe_sessions(token_hash TEXT PRIMARY KEY,session_hash TEXT,expires_at INTEGER);');
@@ -30,7 +30,7 @@ test('SSO rejects missing/mismatched state, consumes codes once, enforces revoca
   }finally{await mf.dispose();}
 });
 test('standalone map login returns through a fixed one-time bridge with host-only state cookies',async()=>{
- const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
+ const mf=await testWorker({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});
  try{
   const db=await mf.getD1Database('DB');await db.exec('CREATE TABLE address(id INTEGER PRIMARY KEY,name TEXT,password TEXT);\nCREATE TABLE nav_sessions(token_hash TEXT PRIMARY KEY,address_id INTEGER,password_version TEXT,expires_at INTEGER);\nCREATE TABLE globe_tickets(token_hash TEXT PRIMARY KEY,session_hash TEXT,state TEXT,expires_at INTEGER);\nCREATE TABLE globe_sessions(token_hash TEXT PRIMARY KEY,session_hash TEXT,expires_at INTEGER);');
   const mapLogin=(await authRoute(new Request('https://map.ionize.club/auth/login'),db))!;assert.equal(mapLogin.status,302);const central=new URL(mapLogin.headers.get('Location')!),mapState=central.searchParams.get('map_state')!;assert.equal(central.origin,'https://ionize.club');assert.match(mapLogin.headers.get('Set-Cookie')!,/Secure; HttpOnly; SameSite=Lax/);assert.ok(!mapLogin.headers.get('Set-Cookie')!.includes('Domain='));

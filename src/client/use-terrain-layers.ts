@@ -1,3 +1,4 @@
+import {cameraMotion} from './camera-motion';
 import {terrainImageryRectangle} from './terrain-imagery';
 import {visibleRectangle} from './visible-rectangle';
 import {useEffect,useRef,useState,type RefObject} from 'react';
@@ -12,7 +13,7 @@ export function useTerrainLayers(viewer:RefObject<Viewer|null>,ready:boolean,opt
   const data=useRef<TerrainData|null>(null),layer=useRef<ImageryLayer|null>(null),[error,setError]=useState('');
   const expired=useRef(onExpired),alpha=useRef(opacity);expired.current=onExpired;alpha.current=opacity;
   useEffect(()=>{data.current=new TerrainData(()=>expired.current());renderer.current=new TerrainRenderer();return()=>{renderer.current?.dispose();renderer.current=null;data.current?.dispose();data.current=null;};},[]);
-  useEffect(()=>{const v=viewer.current;if(!ready||!v)return;let stopped=false,timer:ReturnType<typeof setTimeout>;const update=async()=>{const C=await import('cesium');if(stopped||v.isDestroyed())return;const r=visibleRectangle(v,C);const next=terrainViewPlan(r?{west:C.Math.toDegrees(r.west),east:C.Math.toDegrees(r.east),south:C.Math.toDegrees(r.south),north:C.Math.toDegrees(r.north)}:{west:-180,east:180,south:-90,north:90});setPlan(old=>old?.key===next.key?old:next);};const schedule=()=>{clearTimeout(timer);timer=setTimeout(()=>void update(),180);};const remove=v.camera.moveEnd.addEventListener(schedule);const resize=new ResizeObserver(schedule);resize.observe(v.container);void update();return()=>{stopped=true;clearTimeout(timer);remove();resize.disconnect();};},[ready]);
+  useEffect(()=>{const v=viewer.current;if(!ready||!v)return;let stopped=false,timer:ReturnType<typeof setTimeout>;const update=async()=>{const C=await import('cesium');if(stopped||v.isDestroyed())return;const r=visibleRectangle(v,C);const next=terrainViewPlan(r?{west:C.Math.toDegrees(r.west),east:C.Math.toDegrees(r.east),south:C.Math.toDegrees(r.south),north:C.Math.toDegrees(r.north)}:{west:-180,east:180,south:-90,north:90});setPlan(old=>old?.key===next.key?old:next);};const schedule=()=>{clearTimeout(timer);timer=setTimeout(()=>void update(),180);};const remove=cameraMotion(v).end.addEventListener(schedule);const resize=new ResizeObserver(schedule);resize.observe(v.container);void update();return()=>{stopped=true;clearTimeout(timer);remove();resize.disconnect();};},[ready]);
   useEffect(()=>()=>{const v=viewer.current;if(v&&!v.isDestroyed()){for(const old of retired.current)if(v.imageryLayers.contains(old))v.imageryLayers.remove(old);if(layer.current&&v.imageryLayers.contains(layer.current))v.imageryLayers.remove(layer.current);}retired.current=[];},[]);
   useEffect(()=>{
     if(!ready||!plan)return;

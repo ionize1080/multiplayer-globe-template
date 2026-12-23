@@ -1,3 +1,4 @@
+import {cameraMotion} from './camera-motion';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import type {Viewer,ImageryLayer} from 'cesium';
 import {visibleRectangle} from './visible-rectangle';
@@ -36,7 +37,7 @@ export function useAtlas(viewer:RefObject<Viewer>,ready:boolean,enabled:boolean,
     const params=new URLSearchParams({layer,taxon:String(taxon),filter,west:(Math.floor(w*1000)/1000).toFixed(3),east:(Math.ceil(e*1000)/1000).toFixed(3),south:(Math.max(-90,Math.floor(s*1000)/1000)).toFixed(3),north:(Math.min(90,Math.ceil(n*1000)/1000)).toFixed(3)}),key=params.toString(),hit=cache.current.get(key);if(hit&&Date.now()-hit.at<600000){setRecords(hit.data);setRecordNote('');return;}
     setRecords(null);setRecordNote('正在查询视野内的公开记录…');const controller=new AbortController();abort=controller;
     void fetch('/api/globe/atlas/records?'+key,{signal:controller.signal}).then(async r=>{if(r.status===401){expired.current();throw Error();}if(!r.ok)throw Error();return await r.json() as AtlasRecords;}).then(data=>{if(stopped||current!==sequence)return;cache.current.set(key,{at:Date.now(),data});while(cache.current.size>64)cache.current.delete(cache.current.keys().next().value!);setRecords(data);setRecordNote(data.records.length?'':'当前视野内暂无已收录记录，可移动或缩小地图。');}).catch(()=>{if(!stopped&&!controller.signal.aborted&&current===sequence)setRecordNote('记录查询暂不可用，请移动地图重试');});
-   };const schedule=()=>{clearTimeout(timer);timer=setTimeout(update,650);};remove=v.camera.moveEnd.addEventListener(schedule);schedule();});
+   };const schedule=()=>{clearTimeout(timer);timer=setTimeout(update,650);};remove=cameraMotion(v).end.addEventListener(schedule);schedule();});
   return()=>{stopped=true;abort?.abort();clearTimeout(timer);remove?.();};
  },[ready,enabled,layer,taxon,filter,revision]);
  return {note,records,recordNote,pointClass,pointNote,imagery,refresh:()=>{cache.current.clear();refresh(n=>n+1);}};

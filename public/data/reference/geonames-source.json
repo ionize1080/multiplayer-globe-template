@@ -1,8 +1,1 @@
-{
-  "source": "GeoNames cities15000",
-  "url": "https://download.geonames.org/export/dump/cities15000.zip",
-  "license": "CC BY 4.0",
-  "date": "2026-11-03",
-  "sha256": "f3bce12026e673fbef0833cd7fe1960009c90576a45ac208e73544e16d5bfbc5",
-  "added": 28135
-}
+{"source":"IONIZE gazetteer · GeoNames · Natural Earth · NBS 2023 · MCA 2025 · Wikidata · NAER 15211","license":"CC BY 4.0","url":"https://download.geonames.org/export/dump/","sha256":{"cities500.zip":"61bbb724c76d0935411b247538c2282ccb5141b4a42cf534500418e83b78e1f0","alternateNamesV2.zip":"a00888fa53a95aaa6453e60961b418afee962ae45c1f951061046729f25598ff","places.geojson":"9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"},"cities":266401,"chinese":45517,"overview":2141,"local":210604,"registry":"72c53edde928194c01896d4cc8bc6e291582110478082fcb3ad171c8a03cef1f","ranks":{"0":27,"1":68,"2":186,"3":551,"4":1336,"5":4234,"6":3203,"7":11661,"8":34531,"9":70200,"10":83248,"11":57156},"divisionCodes":41318,"revision":"5a83aa8e863f6f96","china":{"province":{"nbs":31,"located":31,"mca":33,"linked":31,"renumbered":0},"prefecture":{"nbs":342,"located":333,"mca":333,"linked":333,"renumbered":0},"county":{"nbs":2978,"located":2864,"mca":2845,"linked":2840,"renumbered":0},"town":{"nbs":41352,"located":38090,"mca":38643,"linked":37207,"renumbered":9670}},"profiles":266401,"notes":55,"reviews":203,"jurisdictions":39,"editions":{"geonames":"2026-12-22","mca":"2025-12-31","nbs":"2023-06-30","wikidata":"2026-12-23"},"settlements":112}

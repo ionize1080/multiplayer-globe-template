@@ -13,13 +13,27 @@ export function satelliteView(bounds:SatelliteBounds){
  const width=Math.max(1,Math.ceil(metersX/resolution)),height=Math.max(1,Math.ceil(metersY/resolution));
  return {bounds:b,width:Math.min(1024,width),height:Math.min(1024,height),resolutionMeters:Math.round(resolution),key:[b.west,b.south,b.east,b.north].join(',')};
 }
+// At a UTM boundary one overpass produces multiple adjacent granules.
+// CDSE timestamps for their individual recording centres differ slightly.
+// Collapse only matching platform, product sensing time and relative orbit.
+export function satellitePasses(rows:SatelliteScene[]){
+ const passes=new Map<string,SatelliteScene>();
+ for(const row of rows){
+  const m=/^(S2[A-Z])_MSIL2A_(\d{8}T\d{6})_N\d{4}_(R\d{3})_T[A-Z0-9]{5}_/.exec(row.id);
+  const key=m?m[1]+'/'+m[2]+'/'+m[3]:row.acquiredAt,prior=passes.get(key);
+  const clouds=(row.cloudCover??101)-(prior?.cloudCover??101);
+  if(!prior||clouds<0||(!clouds&&row.acquiredAt>prior.acquiredAt))passes.set(key,row);
+ }
+ return [...passes.values()].sort((a,b)=>Date.parse(b.acquiredAt)-Date.parse(a.acquiredAt));
+}
 export function selectSatelliteScene(payload:unknown,mode:SatelliteMode,now=Date.now()):SatelliteScene|null{
  const features=(payload as {features?:unknown[]})?.features;if(!Array.isArray(features))return null;
  const rows:SatelliteScene[]=[];
  for(const raw of features){const f=raw as {id?:unknown;properties?:Record<string,unknown>};if(typeof f?.id!=='string'||f.id.length>250)continue;const date=f.properties?.datetime,time=typeof date==='string'?Date.parse(date):NaN;if(!Number.isFinite(time)||time>now+60000||time<now-30*86400000)continue;const cloud=f.properties?.['eo:cloud_cover'];rows.push({id:f.id,acquiredAt:new Date(time).toISOString(),cloudCover:typeof cloud==='number'&&cloud>=0&&cloud<=100?cloud:null});}
- rows.sort((a,b)=>(mode==='clear'?(a.cloudCover??101)-(b.cloudCover??101):0)||Date.parse(b.acquiredAt)-Date.parse(a.acquiredAt));return rows[0]||null;
+ const passes=satellitePasses(rows);
+ passes.sort((a,b)=>(mode==='clear'?(a.cloudCover??101)-(b.cloudCover??101):0)||Date.parse(b.acquiredAt)-Date.parse(a.acquiredAt));return passes[0]||null;
 }
 export function satelliteProcess(manifest:SatelliteManifest){
  const {bounds:b,width,height,acquiredAt}=manifest,time=Date.parse(acquiredAt);
- return {input:{bounds:{bbox:[b.west,b.south,b.east,b.north],properties:{crs:'http://www.opengis.net/def/crs/EPSG/0/4326'}},data:[{type:'sentinel-2-l2a',dataFilter:{timeRange:{from:new Date(time-500).toISOString(),to:new Date(time+500).toISOString()},mosaickingOrder:'mostRecent'},processing:{upsampling:'BILINEAR',downsampling:'BILINEAR'}}]},output:{width,height,responses:[{identifier:'default',format:{type:'image/png'}}]},evalscript:'//VERSION=3\nfunction setup(){return {input:["B04","B03","B02","dataMask"],output:{bands:4,sampleType:"AUTO"}};}\nfunction evaluatePixel(s){return [2.5*s.B04,2.5*s.B03,2.5*s.B02,s.dataMask];}'};
+ return {input:{bounds:{bbox:[b.west,b.south,b.east,b.north],properties:{crs:'http://www.opengis.net/def/crs/EPSG/0/4326'}},data:[{type:'sentinel-2-l2a',dataFilter:{timeRange:{from:new Date(time-60000).toISOString(),to:new Date(time+60000).toISOString()},mosaickingOrder:'mostRecent'},processing:{upsampling:'BILINEAR',downsampling:'BILINEAR'}}]},output:{width,height,responses:[{identifier:'default',format:{type:'image/png'}}]},evalscript:'//VERSION=3\nfunction setup(){return {input:["B04","B03","B02","dataMask"],output:{bands:4,sampleType:"AUTO"}};}\nfunction evaluatePixel(s){return [2.5*s.B04,2.5*s.B03,2.5*s.B02,s.dataMask];}'};
 }

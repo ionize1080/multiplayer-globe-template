@@ -30,3 +30,9 @@ test('weather interpolation preserves missing data, wraps direction and blends w
   assert.equal(sample(-50,0).temperature,null);
   assert.deepEqual(weatherColor(-40,true),[53,39,132]);assert.deepEqual(weatherColor(50,true),[141,34,83]);
 });
+
+test('regional plan respects the four-tile interactive budget and wraps the date line',()=>{
+ const plan=planWeatherTiles({west:179.8,east:-179.8,south:10,north:10.2},4);
+ assert.ok(plan.length>0&&plan.length<=4);
+ assert.ok(plan.some(t=>t.west<0)&&plan.some(t=>t.west>0));
+});

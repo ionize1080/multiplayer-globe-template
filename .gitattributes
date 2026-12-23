@@ -1,0 +1,9 @@
+# Dataset identities and reviewer diffs must be identical on Windows and Unix.
+scripts/gazetteer/*.tsv text eol=lf whitespace=-blank-at-eol
+scripts/gazetteer/data/*.tsv text eol=lf whitespace=-blank-at-eol
+scripts/gazetteer/data/*.json text eol=lf
+public/data/reference/*.places.json text eol=lf
+src/client/city-overview.ts text eol=lf
+src/client/city-version.ts text eol=lf
+*.grb2 binary
+*.tgz binary

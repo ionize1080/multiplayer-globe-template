@@ -14,3 +14,21 @@ places.json now contains only the overview cities; finer cities and province lab
 reference/*.places.json contains label-only payloads for independent, faster place-name loading.
 Terrain overlays use Mapzen Terrarium XYZ tiles via the authenticated terrain proxy.
 See terrain-attribution.html for all required source credits, resolution and coverage limitations.
+
+City label data
+GeoNames cities500 and alternateNamesV2, https://download.geonames.org/export/dump/
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+The directory uses GeoNames coordinates, stable IDs, population and place types.
+It matches Chinese aliases per ID, cross-checks Natural Earth coordinates, converts
+traditional Chinese to simplified Chinese and applies curated per-place corrections.
+See reference/geonames-source.json for input checksums and catalogue totals.
+Coordinates are WGS84. Population estimates have different reference years and
+geographic definitions. They determine display priority only.
+The main catalogue uses 20-degree tiles. Towns and districts use 10-degree
+tiles under reference/towns, loaded only at closer zoom levels.
+
+The Chinese county-seat index (scripts/city-seats-cn.json) labels selected
+settlements by their county or district for map navigation. Supplementary settlements with unknown population
+(1809831, 12746871, 1808315 and scripts/city-extra-cn.json) are from
+GeoNames CN.txt, https://download.geonames.org/export/dump/CN.zip (CC BY 4.0).
+Localized search uses the same IDs as the display catalogue.

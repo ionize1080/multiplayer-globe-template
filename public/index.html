@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -7,21 +7,33 @@
       content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
     />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>ionize.club · Live Globe</title>
+    <title>ionize.club · 地球观测台</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="title" content="ionize.club" />
     <meta
       name="description"
-      content="Live multiplayer three.js globe with real-time ISS 3D model and orbit, world clocks, Singapore weather, and major market indices."
+      content="在交互式地球上追踪国际空间站与星链，探索全球城市天气、地形、自然图谱和卫星影像。"
     />
     <meta name="author" content="ionize" />
     <meta name="theme-color" content="#030712" />
 
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" href="/normalize.css" />
-    <link rel="stylesheet" href="/dist/index.css?v=satellite-20261105" />
+    <link rel="stylesheet" href="/dist/index.css?v=cd2df3cdb1ad107d" />
+    <style>
+      .boot {display:grid;place-content:center;justify-items:center;gap:16px;min-height:100svh;background:radial-gradient(ellipse,#0c283d,#030a13 72%);color:#bfceda;font:14px system-ui,sans-serif}
+      .boot strong {font-size:26px;color:#9bf2df;letter-spacing:-.04em}
+      #boot-reload {color:#a6eada;padding:10px 18px;border:1px solid #8ef1dc50;border-radius:24px}
+      #boot-reload:not(.available){animation:show-reload 5s step-end}
+      @keyframes show-reload {from {visibility:hidden}to {visibility:visible}}
+    </style>
   </head>
   <body>
-    <div id="root">正在加载 IONIZE…</div>
-    <script type="module" src="/dist/bootstrap.js?v=satellite-20261105"></script>
+    <div id="root"><div class="boot">
+      <strong>ionize.club</strong>
+      <span id="boot-status" role="status">正在加载地球…</span>
+      <a href="" id="boot-reload">重新加载</a>
+    </div></div>
+    <script type="module" src="/dist/bootstrap.js?v=a876911951524d3b"></script>
   </body>
 </html>

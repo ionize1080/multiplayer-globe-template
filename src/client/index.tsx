@@ -1,4 +1,18 @@
 import "./styles.css";
+import "./observatory.css";
+import "./map-controls.css";
+import "./weather-time.css";
+import "./hourly.css";
+import "./assistant.css";
+import "./places.css";
+import "./home.css";
+import {cloudUpdateNote} from '../cloud-time';
+import {stations,degreeText,type CityStation} from '../home-stations';
+import type {Location as HomeLocation} from './nearby';
+import {useHomeConditions} from './use-home-conditions';
+import {StationCard,StationList,stationPageSize,useStationFeed} from './home-stations';
+import {useCityBrief} from "./use-city-brief";
+import { FiActivity, FiArrowUpRight, FiClock, FiCompass, FiSearch, FiLayers, FiPause, FiPlay, FiSliders, FiSun, FiX, FiTrendingUp, FiCloud, FiCloudLightning, FiCloudRain, FiWind, FiDroplet, FiGlobe, FiRotateCcw } from "react-icons/fi";
 
 import React, { useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
@@ -6,17 +20,18 @@ import usePartySocket from "partysocket/react";
 import type { LegacyRef } from "react";
 
 import type { OutgoingMessage } from "../shared";
+import type {GlobeMode} from './globe-quality';
+import {useStarlink} from './use-starlink';
 import type { SunLighting } from "./sun-lighting";
 import {
   createGlobeThree,
   LIVE_CLOUDS_BUILD,
-  GLOBE_FX_BUILD,
   type CloudMode,
   type IssSnapshot,
   type LatLngMarker,
-  type StarlinkTlePair,
 } from "./globe-three";
 
+const HomePlace=lazy(()=>import('./home-place'));
 const Explorer = lazy(() => import('./explorer'));
 type MarketQuote = {
   symbol: string;
@@ -76,6 +91,7 @@ type CloudMetaPayload = {
   ok: true;
   source: string;
   observedAt: string | null;
+  publishedAt?: string | null;
   checkedAt: string;
   revision: string;
   texturePath: string;
@@ -84,20 +100,12 @@ type CloudMetaPayload = {
   lagNote: string;
 };
 
-type StarlinkStats = {
-  ok: true;
-  count: number;
-  source: string;
-  fetchedAt: string;
-  note?: string;
-};
-
 type InteractionMode = "rotate" | "drag";
 
 const CLOCKS: ClockZone[] = [
-  { id: "sg", label: "SGT", city: "Singapore", timeZone: "Asia/Singapore" },
-  { id: "sh", label: "CST", city: "Shanghai", timeZone: "Asia/Shanghai" },
-  { id: "utc", label: "UTC", city: "Coordinated", timeZone: "UTC" },
+  { id: "sg", label: "SGT", city: "新加坡", timeZone: "Asia/Singapore" },
+  { id: "sh", label: "CST", city: "上海", timeZone: "Asia/Shanghai" },
+  { id: "utc", label: "UTC", city: "协调世界时", timeZone: "UTC" },
 ];
 
 function formatPrice(n: number | null, currency: string): string {
@@ -133,7 +141,8 @@ function formatIssVelocityKms(v: number): number {
 function useNow(tickMs = 1000) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), tickMs);
+    if(!tickMs)return;
+    const id = window.setInterval(() => {if(!document.hidden)setNow(new Date());}, tickMs);
     return () => window.clearInterval(id);
   }, [tickMs]);
   return now;
@@ -146,6 +155,7 @@ function useDashboard(pollMs = 45_000) {
 
   useEffect(() => {
     let cancelled = false;
+    if(!pollMs)return;
     let timer: number | undefined;
 
     async function load(isRefresh: boolean) {
@@ -183,6 +193,7 @@ function useIssTle(pollMs = 60 * 60 * 1000) {
   const [tle, setTle] = useState<[string, string] | null>(null);
   useEffect(() => {
     let cancelled = false;
+    if(!pollMs)return;
     let timer: number | undefined;
     let failStreak = 0;
 
@@ -264,16 +275,16 @@ function AltitudeGauge({ altitudeKm }: { altitudeKm: number | null }) {
   const max = 450;
   const value = altitudeKm ?? 400;
   const t = Math.min(1, Math.max(0, (value - min) / (max - min)));
-  const angle = -120 + t * 240;
+  const angle = -210 + t * 240;
   const rad = (angle * Math.PI) / 180;
   const cx = 50;
-  const cy = 52;
-  const r = 36;
+  const cy = 46;
+  const r = 34;
   const x = cx + r * Math.cos(rad);
   const y = cy + r * Math.sin(rad);
 
-  const start = polar(cx, cy, r, -120);
-  const end = polar(cx, cy, r, 120);
+  const start = polar(cx, cy, r, -210);
+  const end = polar(cx, cy, r, 30);
 
   return (
     <svg className="gauge" viewBox="0 0 100 70" aria-hidden>
@@ -282,14 +293,14 @@ function AltitudeGauge({ altitudeKm }: { altitudeKm: number | null }) {
         className="gauge-track"
       />
       <path
-        d={`M ${start.x} ${start.y} A ${r} ${r} 0 ${t > 0.5 ? 1 : 0} 1 ${x} ${y}`}
+        d={`M ${start.x} ${start.y} A ${r} ${r} 0 ${t > 0.75 ? 1 : 0} 1 ${x} ${y}`}
         className="gauge-value"
       />
       <circle cx={x} cy={y} r="3.5" className="gauge-knob" />
-      <text x="50" y="50" textAnchor="middle" className="gauge-text">
+      <text x="50" y="45" textAnchor="middle" className="gauge-text">
         {altitudeKm != null ? altitudeKm.toFixed(0) : "—"}
       </text>
-      <text x="50" y="62" textAnchor="middle" className="gauge-sub">
+      <text x="50" y="57" textAnchor="middle" className="gauge-sub">
         km alt
       </text>
     </svg>
@@ -311,15 +322,30 @@ function SkeletonCard() {
   );
 }
 
+const dial = <svg className="orbit-dial" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+  <circle cx="300" cy="300" r="276" stroke="currentColor" strokeOpacity=".24"/>
+  <circle cx="300" cy="300" r="281" stroke="currentColor" strokeWidth="5" strokeDasharray="1 8.81" opacity=".46"/>
+  {Array.from({length:24},(_,i)=><path key={i} d="M300 13v10" stroke="currentColor" opacity={i%3?.5:1} transform={`rotate(${15*i} 300 300)`}/>)}
+  <path d="M265 26a276 276 0 0 1 70 0M265 574a276 276 0 0 0 70 0" stroke="#7ee9e4" strokeWidth="1.5"/>
+  <path d="M295 7h10l-5 8z" fill="#aafcf0"/>
+</svg>;
+const clocksWithFormat=CLOCKS.map(z=>({...z,
+  clock:new Intl.DateTimeFormat("en-GB",{timeZone:z.timeZone,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}),
+  calendar:new Intl.DateTimeFormat("zh-CN",{timeZone:z.timeZone,month:"short",day:"numeric",weekday:"short"})
+}));
 function App() {
+  const settings=useRef<HTMLDialogElement>(null);
+  const [quality,setQuality]=useState<GlobeMode>('auto');
+  const [paused,setPaused]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
   const canvasRef = useRef<HTMLCanvasElement>();
   const [zoom, setZoom] = useState(1);
   const [counter, setCounter] = useState(0);
-  const [rotationSpeed, setRotationSpeed] = useState(0.004);
+  const [showBrief,setShowBrief]=useCityBrief();
+  const [rotationSpeed, setRotationSpeed] = useState(0.001);
   const rotationSpeedRef = useRef(rotationSpeed);
   useEffect(() => {
-    rotationSpeedRef.current = rotationSpeed;
-  }, [rotationSpeed]);
+    rotationSpeedRef.current = paused?0:rotationSpeed;
+  }, [rotationSpeed,paused]);
 
   const [cloudAmount, setCloudAmount] = useState(0.48);
   const cloudAmountRef = useRef(cloudAmount);
@@ -330,13 +356,85 @@ function App() {
   const [cloudMode, setCloudMode] = useState<CloudMode>("live");
   const [cloudStatus, setCloudStatus] = useState("");
   const [cloudMeta, setCloudMeta] = useState<CloudMetaPayload | null>(null);
-  const [cloudWidth, setCloudWidth] = useState(4096);
+  const [cloudWidth, setCloudWidth] = useState(()=>matchMedia("(max-width: 760px)").matches?2048:4096);
   const cloudLoadedRef = useRef(false);
   const globeApiRef = useRef<ReturnType<typeof createGlobeThree> | null>(null);
 
-  const now = useNow(1000);
-  const { data, status, error } = useDashboard(45_000);
-  const tle = useIssTle();
+  const [interactionMode, setInteractionMode] = useState<InteractionMode>(() => {
+    try {
+      return sessionStorage.getItem("ionize-interaction") === "drag" ? "drag" : "rotate";
+    } catch {
+      return "rotate";
+    }
+  });
+  const [globeUser, setGlobeUser] = useState<{email:string}|null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const exploring=interactionMode==='drag'&&!!globeUser;
+  const exploringRef=useRef(exploring);exploringRef.current=exploring;
+  const now = useNow(exploring?0:1000);
+  const [station,setStation]=useState(stations[0]);
+  const [stationStart,showStations]=useState(0);
+  function highlight(city:CityStation){
+    setStation(city);
+    showStations(Math.floor(stations.indexOf(city)/stationPageSize)*stationPageSize);
+  }
+  const [display,setDisplay]=useState<'weather'|'markets'>('weather');
+  const [selected,selectPlace]=useState<{lat:number;lon:number;name?:string;id?:number}>();
+  const [article,openArticle]=useState<HomeLocation|'search'>();
+  const [earth,setEarth]=useState<'loading'|'ready'|'failed'>('loading');
+  const [credits,setCredits]=useState(false);
+  const [earthSlow,setEarthSlow]=useState(false);
+  const pinRef=useRef<HTMLDivElement>(null),selection=useRef(selected);selection.current=selected;
+  const {feed,failed}=useStationFeed(!exploring);
+  const conditions=useHomeConditions(exploring?undefined:selected,feed);
+  const custom=selected&&!stations.some(p=>p.id===selected.id)?selected:undefined;
+  const stationProps={station,feed,now,visit:visitStation};
+  function pauseAt(p:{lat:number;lon:number;name?:string;id?:number}){
+    setPaused(true);setZoom(1);selectPlace(p);globeApiRef.current?.focus(p.lat,p.lon);
+  }
+  function visitStation(city:CityStation){highlight(city);pauseAt(city);}
+  function browse(target:HomeLocation){
+    const city=stations.find(c=>c.id===target.id);
+    if(city)highlight(city);
+    pauseAt(target);
+  }
+  const [sharedForecast,setSharedForecast]=useState<import('../hourly').SharedHours>();
+  useEffect(()=>{
+    const q=new URLSearchParams(location.search);
+    if(q.get('guest')!=='1'||!q.has('place'))return;
+    let active=true;
+    const selectedBefore=selection.current;
+    const show=async()=>{
+      const {sharedCityRequest,sharedCity}=await import('./city-index');
+      const request=sharedCityRequest(location.search);
+      if(!request)return;
+      // The compact station list is already on this page.
+      const place=stations.find(p=>p.id===request.id)||await sharedCity(request.id);
+      if(!active||selection.current!==selectedBefore)return;
+      if(!place){openArticle('search');return;}
+      setSharedForecast(request);
+      browse(place);
+      openArticle(place);
+    };
+    void show().catch(()=>{if(active&&selection.current===selectedBefore)openArticle('search');});
+    return ()=>{active=false;};
+  },[]);
+  const [problem,setProblem]=useState(false);
+  useEffect(()=>{
+    if(earth!=='loading'||exploring)return;
+    const timeout=window.setTimeout(()=>setEarthSlow(true),4500);
+    return ()=>window.clearTimeout(timeout);
+  },[earth,exploring]);
+  function findCity(){
+    if(!selected)visitStation(station);
+    openArticle(selected||station);
+  }
+  function raiseExplore(){
+    if(globeUser)setInteractionMode('drag');
+    else location.assign('/auth/login');
+  }
+  const { data, status, error } = useDashboard(exploring?0:45_000);
+  const tle = useIssTle(exploring?0:3600000);
   const tleRef = useRef<[string, string] | null>(null);
   useEffect(() => {
     tleRef.current = tle;
@@ -356,17 +454,11 @@ function App() {
     showStarlinkRef.current = showStarlink;
   }, [showStarlink]);
 
-  const [interactionMode, setInteractionMode] = useState<InteractionMode>(() => {
-    try {
-      return sessionStorage.getItem("ionize-interaction") === "drag" ? "drag" : "rotate";
-    } catch {
-      return "rotate";
-    }
-  });
-  const [globeUser, setGlobeUser] = useState<{email:string}|null>(null);
-  const [authChecked, setAuthChecked] = useState(false);
   useEffect(() => {
     let active=true;
+    if(new URLSearchParams(location.search).get('guest')==='1'){
+      setGlobeUser(null);setAuthChecked(true);setInteractionMode('rotate');return;
+    }
     const check=async()=>{try{const res=await fetch('/api/globe/me',{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();if(active){setGlobeUser(data.user);setAuthChecked(true);if(!data.user)setInteractionMode('rotate');else if(new URLSearchParams(location.search).get('explore')==='1'){setInteractionMode('drag');history.replaceState(null,'',location.pathname);}}}catch{if(active){setGlobeUser(null);setAuthChecked(true);setInteractionMode('rotate');}}};
     void check();const timer=setInterval(check,60000);const focus=()=>void check();window.addEventListener('focus',focus);
     return()=>{active=false;clearInterval(timer);window.removeEventListener('focus',focus);};
@@ -387,12 +479,12 @@ function App() {
   useEffect(() => {
     starlinkDensityRef.current = starlinkDensity;
   }, [starlinkDensity]);
-  const [starlinkBrightness, setStarlinkBrightness] = useState(0.42);
+  const [starlinkBrightness, setStarlinkBrightness] = useState(0.76);
   const starlinkBrightnessRef = useRef(starlinkBrightness);
   useEffect(() => {
     starlinkBrightnessRef.current = starlinkBrightness;
   }, [starlinkBrightness]);
-  const [starlinkDrawn, setStarlinkDrawn] = useState(0);
+  const orbit=useStarlink(globeApiRef,showStarlink&&!exploring,starlinkDensity);
 
   // Day-hemisphere brightness (shader uDayBoost) — user t104u
   const [dayBrightness, setDayBrightness] = useState(1.35);
@@ -407,10 +499,7 @@ function App() {
     dayBrightnessRef.current = dayBrightness;
   }, [dayBrightness]);
 
-  const [starlinkStats, setStarlinkStats] = useState<StarlinkStats | null>(null);
-  const [starlinkError, setStarlinkError] = useState<string | null>(null);
-  const [starlinkLoading, setStarlinkLoading] = useState(false);
-  const starlinkLoadedRef = useRef(false);
+
 
   const positions = useRef<Map<string, LatLngMarker>>(new Map());
   const socketIdRef = useRef<string | null>(null);
@@ -468,8 +557,13 @@ function App() {
     if (!canvas) return;
     if (globeApiRef.current) return; // already running — do not recreate
 
+    try{
     const globe = createGlobeThree({
       canvas,
+      onMapLoaded:ok=>setEarth(ok?'ready':'failed'),
+      onPick:p=>{setPaused(true);selectPlace(p);openArticle(p);},
+      onManipulate:()=>{setPaused(true);selectPlace(undefined);},
+      getPin:()=>pinRef.current&&selection.current?{element:pinRef.current,...selection.current}:undefined,
       getRotationSpeed: () => rotationSpeedRef.current,
       getCloudAmount: () => cloudAmountRef.current,
       getMarkers: () => [...positions.current.values()],
@@ -494,14 +588,16 @@ function App() {
       getDayBrightness: () => dayBrightnessRef.current,
       getSunLighting: () => sunLightingRef.current,
       getInteractionMode: () => interactionModeRef.current,
-      getPaused: () => interactionModeRef.current === "drag",
+      getPaused: () => exploringRef.current,
     });
     globeApiRef.current = globe;
+    }catch{setProblem(true);setEarth("failed");}
     // no cleanup destroy — pagehide below
   }, []);
 
   useEffect(() => {
-    const onHide = () => {
+    const onHide = (event:PageTransitionEvent) => {
+      if(event.persisted)return;
       const g = globeApiRef.current;
       if (!g) return;
       globeApiRef.current = null;
@@ -514,13 +610,13 @@ function App() {
   // Satellite masks: refresh metadata without re-decoding an unchanged image.
   useEffect(() => {
     const globe = globeApiRef.current;
-    if (!globe) return;
+    if (!globe || exploring) return;
     let cancelled = false;
     let busy = false;
     const controller = new AbortController();
 
     async function applyLive() {
-      if (busy) return;
+      if (busy || exploring || document.hidden) return;
       busy = true;
       if (!cloudLoadedRef.current) setCloudStatus("加载卫星云图…");
       try {
@@ -563,146 +659,9 @@ function App() {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", refreshOnReturn);
     };
-  }, [cloudMode, cloudWidth]);
+  }, [cloudMode, cloudWidth, exploring]);
 
-  // Starlink catalog via Worker proxy — load when layer enabled (retry + always clear loading)
-  useEffect(() => {
-    if (!showStarlink) {
-      globeApiRef.current?.setStarlinkTles(null);
-      setStarlinkLoading(false);
-      setStarlinkError(null);
-      return;
-    }
-    let cancelled = false;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    const ac = new AbortController();
-
-    async function loadOnce(attempt: number): Promise<boolean> {
-      const res = await fetch("/api/starlink?tles=1&max=8000", {
-        signal: ac.signal,
-      });
-      const data = (await res.json()) as
-        | (StarlinkStats & { tles: StarlinkTlePair[]; drawn?: number })
-        | { ok: false; error?: string };
-      if (!res.ok || !("ok" in data) || data.ok !== true) {
-        throw new Error(
-          "error" in data && data.error ? String(data.error) : `starlink → ${res.status}`,
-        );
-      }
-      if (cancelled) return false;
-      const tles = data.tles || [];
-      if (!tles.length) throw new Error("starlink empty tles");
-      setStarlinkStats({
-        ok: true,
-        count: data.count,
-        source: data.source,
-        fetchedAt: data.fetchedAt,
-        note:
-          ("note" in data && data.note) ||
-          (data.drawn != null ? `drawing ${data.drawn}` : undefined),
-      });
-      // Yield so StrictMode / paint can settle before heavy satrec parse
-      await new Promise((r) => setTimeout(r, 0));
-      if (cancelled) return false;
-      globeApiRef.current?.setStarlinkTles(tles);
-      starlinkLoadedRef.current = true;
-      setStarlinkError(null);
-      return true;
-    }
-
-    async function load() {
-      setStarlinkLoading(true);
-      setStarlinkError(null);
-      let lastErr: unknown;
-      for (let attempt = 1; attempt <= 3; attempt++) {
-        if (cancelled) break;
-        try {
-          const ok = await loadOnce(attempt);
-          if (ok || cancelled) {
-            lastErr = null;
-            break;
-          }
-        } catch (e) {
-          lastErr = e;
-          console.warn(`starlink load attempt ${attempt} failed`, e);
-          if (cancelled || ac.signal.aborted) break;
-          await new Promise((r) => setTimeout(r, 400 * attempt));
-        }
-      }
-      if (!cancelled) {
-        if (lastErr) {
-          setStarlinkError(String(lastErr));
-          globeApiRef.current?.setStarlinkTles(null);
-        }
-        setStarlinkLoading(false);
-      }
-    }
-
-    void load();
-    timer = setInterval(load, 30 * 60 * 1000);
-    return () => {
-      cancelled = true;
-      ac.abort();
-      if (timer) clearInterval(timer);
-      setStarlinkLoading(false);
-    };
-  }, [showStarlink]);
-
-  // Reflect live drawn count from globe (density slider)
-  useEffect(() => {
-    if (!showStarlink) {
-      setStarlinkDrawn(0);
-      return;
-    }
-    const id = window.setInterval(() => {
-      const n = globeApiRef.current?.getStarlinkDrawn?.() ?? 0;
-      setStarlinkDrawn(n);
-    }, 500);
-    return () => clearInterval(id);
-  }, [showStarlink, starlinkDensity]);
-
-    // Stats-only prefetch so panel can show count even before enabling layer
-  useEffect(() => {
-    let cancelled = false;
-    async function peek() {
-      try {
-        const res = await fetch("/api/starlink?tles=0");
-        const data = (await res.json()) as StarlinkStats | { ok: false; error?: string };
-        if (!res.ok || !("ok" in data) || data.ok !== true) return;
-        if (!cancelled) {
-          setStarlinkStats({
-            ok: true,
-            count: data.count,
-            source: data.source,
-            fetchedAt: data.fetchedAt,
-          });
-        }
-      } catch {
-        /* optional peek */
-      }
-    }
-    void peek();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const clocks = CLOCKS.map((z) => {
-    const time = new Intl.DateTimeFormat("en-GB", {
-      timeZone: z.timeZone,
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    }).format(now);
-    const date = new Intl.DateTimeFormat("en-GB", {
-      timeZone: z.timeZone,
-      weekday: "short",
-      day: "2-digit",
-      month: "short",
-    }).format(now);
-    return { ...z, time, date };
-  });
+  const clocks=clocksWithFormat.map(z=>({...z,time:z.clock.format(now),date:z.calendar.format(now)}));
 
   const panelIss = liveIss
     ? {
@@ -721,16 +680,22 @@ function App() {
 
       <header className="topbar">
         <div className="brand">
-          <span className="brand-mark" aria-hidden />
-          <div>
-            <h1>ionize.club</h1>
-            <p className="tagline">Live globe · ISS · Starlink · markets</p>
-          </div>
+          <svg className="ion-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+            <circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="23" ry="7" transform="rotate(-34 24 24)"/>
+            <path d="M16 19q5-9 14-6" strokeLinecap="round"/><circle cx="40" cy="10" r="3" fill="currentColor" stroke="#06121d"/>
+          </svg>
+          <h1>ionize<span>.club</span></h1>
+          <p className="tagline">地球观测台</p>
         </div>
-        <div className="live-pill" title="People currently connected">
-          <span className="pulse" />
-          <strong>{counter}</strong>
-          <span>{counter === 1 ? "visitor" : "visitors"} online</span>
+        <button className="search-globe" aria-haspopup="dialog" aria-label="查找城市" title="查找城市和地区"
+          onPointerEnter={()=>{void import('./home-place');}} onFocus={()=>{void import('./home-place');}} onTouchStart={()=>{void import('./home-place');}} onClick={()=>openArticle('search')}>
+          <FiSearch/><span>查找城市和地区</span>
+        </button>
+        <div className="live-pill" title="当前在线访客">
+          <time className="home-utc">{clocks[2].time} <span>UTC</span></time>
+          <span className="pulse" /><strong>{counter||'…'}</strong> 在线
+          {!globeUser&&<a href="/auth/login" className="home-login">登录 <FiArrowUpRight/></a>}
+          {globeUser&&<button className="session-action" title={globeUser.email} onClick={async()=>{const r=await fetch('/api/globe/logout',{method:'POST'});if(r.ok){setGlobeUser(null);setInteractionMode('rotate');}}}>退出登录</button>}
         </div>
       </header>
 
@@ -738,14 +703,14 @@ function App() {
         <aside className="rail left-rail">
           <section className="card clocks-card">
             <div className="card-head">
-              <h2>World Clocks</h2>
-              <span className="chip">local</span>
+              <h2><FiClock/>世界时钟</h2>
+              <span className="chip">LOCAL TIME</span>
             </div>
             <div className="clock-list">
               {clocks.map((c) => (
                 <div className="clock-row" key={c.id}>
                   <div>
-                    <div className="clock-city">{c.city}</div>
+                    <div className="clock-city">{c.id==='utc'?c.city:<button title={'前往'+c.city} onClick={()=>visitStation(stations[c.id==='sg'?0:1])}>{c.city}<FiArrowUpRight/></button>}</div>
                     <div className="clock-date">{c.date}</div>
                   </div>
                   <div className="clock-time">
@@ -757,157 +722,69 @@ function App() {
             </div>
           </section>
 
-          {status === "loading" && !data ? (
-            <SkeletonCard />
-          ) : data?.weather ? (
-            <section className="card weather-card">
-              <div className="card-head">
-                <h2>{data.weather.city}</h2>
-                <span className="chip">Open-Meteo</span>
-              </div>
-              <div className="weather-main">
-                <div className="weather-temp">
-                  {data.weather.temperature.toFixed(1)}
-                  <span>°C</span>
-                </div>
-                <div className="weather-desc">{data.weather.description}</div>
-              </div>
-              <div className="stat-grid">
-                <div>
-                  <span className="muted">Humidity</span>
-                  <strong>{data.weather.humidity}%</strong>
-                </div>
-                <div>
-                  <span className="muted">Wind</span>
-                  <strong>{data.weather.windSpeed.toFixed(0)} km/h</strong>
-                </div>
-              </div>
-            </section>
-          ) : (
-            <section className="card error-card">
-              <h2>Weather</h2>
-              <p>Unavailable{error ? ` · ${error}` : ""}</p>
-            </section>
-          )}
-
+          <StationCard {...stationProps} custom={custom} conditions={conditions} failed={failed} read={()=>{if(custom)openArticle(custom);else{visitStation(station);openArticle(station);}}}/>
           {status === "loading" && !data && !liveIss ? (
             <SkeletonCard />
           ) : panelIss ? (
             <section className="card iss-card">
               <div className="card-head">
-                <h2>ISS Tracker</h2>
-                <span className="chip glow-chip">3D · live</span>
+                <h2><FiActivity/>国际空间站</h2>
+                <span className="chip glow-chip">ISS</span>
               </div>
               <div className="iss-body">
                 <AltitudeGauge altitudeKm={panelIss.altitude} />
                 <div className="iss-stats">
                   <div>
-                    <span className="muted">Lat / Lon</span>
+                    <span className="muted">纬度 / 经度</span>
                     <strong>
                       {panelIss.latitude.toFixed(2)}°, {panelIss.longitude.toFixed(2)}°
                     </strong>
                   </div>
                   <div>
-                    <span className="muted">Velocity</span>
+                    <span className="muted">速度</span>
                     <strong>
                       {formatIssVelocityKms(panelIss.velocity).toFixed(2)} km/s
                     </strong>
                   </div>
                   <div>
-                    <span className="muted">Visibility</span>
-                    <strong className="cap">{panelIss.visibility}</strong>
+                    <span className="muted">光照</span>
+                    <strong className="cap">{panelIss.visibility==='daylight'?'日照':panelIss.visibility==='eclipsed'?'地影':panelIss.visibility}</strong>
                   </div>
                 </div>
               </div>
               <p className="hint">
                 {showIss
-                  ? "Cyan orbit · TLE/SGP4 · dims when behind Earth"
-                  : "ISS layer off — enable in Controls"}
+                  ? "青色轨迹 · TLE / SGP4 轨道推算"
+                  : "轨道已隐藏"}
               </p>
             </section>
           ) : (
             <section className="card error-card">
-              <h2>ISS Tracker</h2>
-              <p>Orbit feed offline</p>
+              <h2><FiActivity/>国际空间站</h2>
+              <p>轨道数据暂不可用</p>
             </section>
           )}
 
-          <section className="card starlink-card">
-            <div className="card-head">
-              <h2>Starlink</h2>
-              <span className="chip">{showStarlink ? "layer on" : "layer off"}</span>
-            </div>
-            {starlinkLoading && !starlinkStats ? (
-              <p className="hint">Loading Celestrak catalog…</p>
-            ) : starlinkStats ? (
-              <div className="iss-stats">
-                <div>
-                  <span className="muted">Catalog sats</span>
-                  <strong>{starlinkStats.count.toLocaleString()}</strong>
-                </div>
-                <div>
-                  <span className="muted">Source</span>
-                  <strong className="cap" style={{ fontSize: "0.78rem" }}>
-                    {starlinkStats.source}
-                  </strong>
-                </div>
-                <div>
-                  <span className="muted">Fetched</span>
-                  <strong>
-                    {new Intl.DateTimeFormat("en-GB", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      hour12: false,
-                      timeZone: "Asia/Singapore",
-                    }).format(new Date(starlinkStats.fetchedAt))}{" "}
-                    SGT
-                  </strong>
-                </div>
-              </div>
-            ) : (
-              <p className="hint">Stats unavailable{starlinkError ? ` · ${starlinkError}` : ""}</p>
-            )}
-            {showStarlink ? (
-              <div className="starlink-sliders">
-                <label htmlFor="starlinkDensity">
-                  Density <b>{starlinkDrawn || starlinkDensity}</b>
-                  <span className="muted"> / target {starlinkDensity}</span>
-                </label>
-                <input
-                  id="starlinkDensity"
-                  type="range"
-                  min={500}
-                  max={8000}
-                  step={100}
-                  value={starlinkDensity}
-                  onChange={(e) => setStarlinkDensity(parseInt(e.target.value, 10))}
-                />
-                <label htmlFor="starlinkBright">
-                  Brightness <b>{Math.round(starlinkBrightness * 100)}%</b>
-                </label>
-                <input
-                  id="starlinkBright"
-                  type="range"
-                  min={0.05}
-                  max={1}
-                  step={0.01}
-                  value={starlinkBrightness}
-                  onChange={(e) => setStarlinkBrightness(parseFloat(e.target.value))}
-                />
-              </div>
-            ) : null}
-            <p className="hint">
-              {showStarlink
-                ? `Drawing ${starlinkDrawn || "…"} pts · bright ${Math.round(starlinkBrightness * 100)}% · chunked SGP4`
-                : "Enable Starlink in Controls · density & brightness sliders appear here"}
-              {starlinkLoading ? " · updating…" : ""}
-              {starlinkError ? ` · ${starlinkError}` : ""}
-            </p>
-          </section>
         </aside>
 
         <section className="stage">
           <div className="globe-wrap">
+            {dial}
+            {interactionMode!=='drag'&&earth!=='ready'&&<div className="earth-wait" role="status">
+              <svg aria-hidden="true" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="47"/><ellipse cx="50" cy="50" rx="22" ry="47"/>
+                <ellipse cx="50" cy="50" rx="38" ry="47"/><path d="M3 50H97M50 3V97M10 25Q50 35 90 25M10 75Q50 65 90 75"/>
+              </svg>
+              {earth==='failed'||problem?<button onClick={()=>location.reload()}>{problem?'无法启动 3D 地球':'地球纹理暂不可用'} · 重试</button>:
+                <span>{earthSlow?'仍在载入，可先查看城市':'正在载入地球'}</span>}
+            </div>}
+            {!exploring&&selected&&earth==='ready'&&<div className="earth-pin-wrap" style={{transform:'scale('+zoom+')'}}>
+              <div className="earth-pin" ref={pinRef} hidden><i/>
+                <button title="查看地点资料" aria-label="查看所选位置" style={{'--zoom':zoom} as React.CSSProperties} onClick={findCity}>
+                  {selected.name||degreeText(selected)} <FiArrowUpRight/>
+                </button>
+              </div>
+            </div>}
             {/* Zoom scales three.js Earth + Fresnel atmosphere together */}
             <div
               className="globe-scene"
@@ -916,48 +793,39 @@ function App() {
               <canvas
                 ref={canvasRef as LegacyRef<HTMLCanvasElement>}
                 className="globe-canvas"
+                tabIndex={exploring?-1:0} role="img" aria-label="交互地球，拖动旋转，点选查看附近城市，也可用左右方向键切换城市"
+                onKeyDown={e=>{
+                  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+                    e.preventDefault();visitStation(stations[(stations.indexOf(station)+(e.key==='ArrowLeft'?-1:1)+stations.length)%stations.length]);
+                  }else if(e.key==='Enter'){e.preventDefault();findCity();}
+                }}
               />
             </div>
-            {interactionMode === 'drag' && globeUser && <Suspense fallback={<div className="explorer-loading">加载探索模式…</div>}><Explorer onExit={()=>setInteractionMode('rotate')} onExpired={()=>{setGlobeUser(null);setInteractionMode('rotate');}}/></Suspense>}
+            {interactionMode === 'drag' && globeUser && <Suspense fallback={<div className="explorer-loading">加载探索模式…</div>}><Explorer key={globeUser.email} onExit={()=>setInteractionMode('rotate')} onExpired={()=>{setGlobeUser(null);setInteractionMode('rotate');}}/></Suspense>}
           </div>
-          <div className="globe-legend" aria-hidden style={{visibility:interactionMode === 'drag' && globeUser ? 'hidden':'visible'}}>
-            <span className="legend-dot iss" /> ISS
-            <span className="legend-dot visitor" /> visitors
-            <span className="legend-dot starlink" /> Starlink
-            <span className="legend-dot sun" /> Sun
+          <div className="globe-actions">
+            <button className="minor-action" onClick={()=>{if(!rotationSpeed)setRotationSpeed(.001);if(paused||!rotationSpeed)selectPlace(undefined);setPaused(!paused&&rotationSpeed>0);}}>{paused||!rotationSpeed?<><FiPlay/>自转</>:<><FiPause/>暂停</>}</button>
+            <button className="explore-action" disabled={!authChecked}
+              onPointerEnter={()=>{if(globeUser)void import('./explorer');}}
+              onClick={raiseExplore}>
+              <FiCompass/>自由探索<FiArrowUpRight/>
+            </button>
+            <button className="minor-action" onClick={()=>{globeApiRef.current?.wake();settings.current?.showModal();}}><FiSliders/>设置</button>
           </div>
-
+          <p className="globe-caption">{zoom!==1?<button onClick={()=>setZoom(1)}><FiRotateCcw/> 恢复视野 · {Math.round(zoom*100)}%</button>:selected?<button onClick={findCity}>{selected.name?selected.name+' · ':''}{degreeText(selected)} <FiArrowUpRight/></button>:<>拖动旋转 · 点地球看附近城市{authChecked&&!globeUser?' · 登录后自由探索':''}</>}</p>
+          <dialog className="globe-dialog" ref={settings} aria-label="地球设置" onClick={e=>{if(e.target===e.currentTarget)settings.current?.close();}}>
           <div className="speed-control card inline-card controls-row">
+            <header><h2>地球设置</h2><button aria-label="关闭设置" onClick={()=>settings.current?.close()}><FiX/></button></header>
             <div className="control-block">
-              <span className="cloud-mode-label">交互模式</span>
-              <div className="segmented" role="group" aria-label="交互模式">
-                <button
-                  type="button"
-                  className={interactionMode === "rotate" ? "seg active" : "seg"}
-                  onClick={() => setInteractionMode("rotate")}
-                >
-                  自转
-                </button>
-                <button
-                  type="button"
-                  className={interactionMode === "drag" ? "seg active" : "seg"}
-                  onClick={() => globeUser ? setInteractionMode('drag') : location.assign('/auth/login')}
-                  disabled={!authChecked}
-                >
-                  {globeUser ? '自由探索' : '登录后探索'}
-                </button>
+              <div className="globe-quality"><span>地球画质</span><small>{settings.current?.open&&globeApiRef.current?.renderStats()}</small></div>
+              <div className="segmented quality-options" role="group" aria-label="地球画质">
+                {(['fast','auto','fine'] as const).map((mode,i)=><button key={mode} aria-pressed={quality===mode} className={'seg'+(quality===mode?' active':'')}
+                  onClick={()=>{setQuality(mode);globeApiRef.current?.setQuality(mode);}}>{['流畅','自动','精细'][i]}</button>)}
               </div>
-              <p className="cloud-status" style={{ opacity: 0.75 }}>
-                {interactionMode === "drag"
-                  ? "拖拽平移 · 滚轮或双指缩放至地面 · 天气图层"
-                  : "自动缓转 · 可调速度"}
-              </p>
             </div>
             <div className="control-block">
-              <span className="cloud-status">{globeUser ? globeUser.email : '使用 IONACS 邮箱账户登录后开启卫星探索'}</span>
-              {globeUser && <button type="button" className="seg" onClick={async()=>{const r=await fetch('/api/globe/logout',{method:'POST'});if(r.ok){setGlobeUser(null);setInteractionMode('rotate');}}}>退出探索登录</button>}
               <label htmlFor="speedRange">
-                Rotation <b>{rotationSpeed.toFixed(3)}</b>
+                自转速度 <b>{rotationSpeed.toFixed(3)}</b>
               </label>
               <input
                 id="speedRange"
@@ -967,36 +835,25 @@ function App() {
                 step="0.001"
                 value={rotationSpeed}
                 disabled={interactionMode === "drag"}
-                onChange={(e) => setRotationSpeed(parseFloat(e.target.value))}
+                onChange={(e) => {setPaused(false);setRotationSpeed(+e.target.value);}}
               />
             </div>
             <div className="control-block">
-              <span className="cloud-mode-label" title={GLOBE_FX_BUILD}>图层</span>
+              <label className="brief-preference"><span>城市简介<small>在自由探索的天气详情下方显示</small></span><input type="checkbox" checked={showBrief} aria-label="城市简介" onChange={e=>setShowBrief(e.target.checked)}/></label>
+            </div>
+            <div className="control-block">
+              <span className="cloud-mode-label" title="国际空间站与星链 · SGP4 轨道推算">轨道图层</span>
               <div className="layer-toggles">
-                <label className="layer-toggle">
-                  <input
-                    type="checkbox"
-                    checked={showIss}
-                    onChange={(e) => setShowIss(e.target.checked)}
-                  />
-                  <span>ISS</span>
-                </label>
-                <label className="layer-toggle">
-                  <input
-                    type="checkbox"
-                    checked={showStarlink}
-                    onChange={(e) => setShowStarlink(e.target.checked)}
-                  />
-                  <span>Starlink</span>
-                </label>
+                <label className="layer-toggle"><input type="checkbox" checked={showIss} onChange={e=>setShowIss(e.target.checked)}/>国际空间站</label>
+                <label className="layer-toggle"><input type="checkbox" checked={showStarlink} onChange={e=>setShowStarlink(e.target.checked)}/>Starlink</label>
               </div>
               {showStarlink ? (
                 <div className="starlink-sliders compact">
                   <label htmlFor="starlinkDensityCtrl">
-                    SL density <b>{starlinkDensity}</b>
+                    星链密度 <b>{starlinkDensity}</b>
                   </label>
                   <input
-                    id="starlinkDensityCtrl"
+                    aria-describedby="orbit-status" id="starlinkDensityCtrl"
                     type="range"
                     min={500}
                     max={8000}
@@ -1005,7 +862,7 @@ function App() {
                     onChange={(e) => setStarlinkDensity(parseInt(e.target.value, 10))}
                   />
                   <label htmlFor="starlinkBrightCtrl">
-                    SL brightness <b>{Math.round(starlinkBrightness * 100)}%</b>
+                    星链亮度 <b>{Math.round(starlinkBrightness * 100)}%</b>
                   </label>
                   <input
                     id="starlinkBrightCtrl"
@@ -1049,7 +906,7 @@ function App() {
             </div>
             <div className="control-block">
               <label htmlFor="cloudRange">
-                Clouds <b>{Math.round(cloudAmount * 100)}%</b>
+                云层浓度 <b>{Math.round(cloudAmount * 100)}%</b>
               </label>
               <input
                 id="cloudRange"
@@ -1116,10 +973,10 @@ function App() {
                     ))}
                   </div>
                   <p className="cloud-status" style={{ opacity: 0.75 }}>
-                    保留气旋云系结构；缺测与极区不补造云。更新时柔和过渡，云系不做虚构漂移。
+                    云图按观测更新。缺测处与极区保留空白。
                   </p>
                   <p className="cloud-status" style={{ opacity: 0.75 }}>
-                    观测时刻：上游未提供{cloudMeta ? ` · 最近检查 ${new Date(cloudMeta.checkedAt).toISOString().slice(11, 16)} UTC` : ""}
+                    {cloudMeta?cloudUpdateNote(cloudMeta):'正在检查可用云图'}
                   </p>
                   <p className="cloud-status" style={{ opacity: 0.75 }}>
                     <a href="https://github.com/matteason/live-cloud-maps" target="_blank" rel="noreferrer">EUMETSAT / Live Cloud Maps</a>
@@ -1129,18 +986,24 @@ function App() {
               ) : null}
             </div>
           </div>
+          </dialog>
         </section>
 
         <aside className="rail right-rail">
-          <section className="card markets-card">
-            <div className="card-head">
-              <h2>Markets</h2>
-              <span className="chip">
-                {data?.markets?.some((m) => m.kind === "futures")
-                  ? "Yahoo · futures"
-                  : "Yahoo · 1D"}
-              </span>
+          <section className="card layers-card">
+            <div className="card-head"><h2><FiLayers/>观测图层</h2><span className="chip">LAYERS</span></div>
+            <button aria-pressed={showIss} onClick={()=>setShowIss(!showIss)}><i className="legend-dot iss"/>国际空间站 <small>ISS</small></button>
+            <button aria-pressed={showStarlink} onClick={()=>setShowStarlink(!showStarlink)}><i className="legend-dot starlink"/>星链 <small>Starlink</small></button>
+            <button aria-pressed={sunMode==='live'} onClick={()=>setSunMode(sunMode==='live'?'photo':'live')}><i className="legend-dot sun"/>真实日照 <small>昼夜分界</small></button>
+            {showStarlink&&<div id="orbit-status" className="hint orbit-summary" title={orbit.title} role="status">{orbit.label}</div>}
+          </section>
+          <section className="card markets-card" aria-label="环球数据">
+            <div className="station-tabs" role="group" aria-label="地球动态">
+              <button aria-pressed={display==='weather'} onClick={()=>setDisplay('weather')}><FiGlobe/>环球天气</button>
+              <button aria-pressed={display==='markets'} onClick={()=>setDisplay('markets')}><FiTrendingUp/>全球市场</button>
             </div>
+            {display==='weather'?<StationList {...stationProps} unselected={!!custom} start={stationStart} setStart={showStations}/>:<>
+            <div className="market-caption">{data?.markets?.some(m=>m.kind==='futures')?'Yahoo · 期货':'Yahoo · 1D'}</div>
             {status === "loading" && !data ? (
               <div className="market-list">
                 <SkeletonCard />
@@ -1180,11 +1043,11 @@ function App() {
                 })}
               </div>
             ) : (
-              <p className="empty">Market data unavailable</p>
+              <p className="empty">行情暂不可用</p>
             )}
             {data?.updatedAt && (
               <p className="hint">
-                Updated{" "}
+                更新于{" "}
                 {new Intl.DateTimeFormat("en-GB", {
                   hour: "2-digit",
                   minute: "2-digit",
@@ -1195,17 +1058,35 @@ function App() {
                 SGT
               </p>
             )}
+            </>}
           </section>
         </aside>
       </main>
 
       <footer className="footer">
-        <span>
-          Powered by <a href="https://threejs.org/">three.js</a>,{" "}
-          <a href="https://npmjs.com/package/partyserver/">PartyServer</a>, Celestrak TLE (ISS + Starlink),
-          Open-Meteo, WhereTheISS.at & Yahoo Finance · Earth: NASA Blue Marble · clouds: animated webgl-earth / EUMETSAT Live Cloud Maps
-        </span>
+        <div><span>IONIZE</span> <span>·</span> 地球观测台</div>
+        <nav>
+          <a href="/data/places.html" target="_blank" rel="noreferrer">地名库</a>
+          <a href="/data/weather-attribution.html" target="_blank" rel="noreferrer">观测数据</a>
+          <button onClick={()=>setCredits(v=>!v)} aria-expanded={credits}>来源与致谢</button>
+        </nav>
+        {credits&&<div className="home-credits">
+          <a href="https://threejs.org/">three.js</a> · <a href="https://npmjs.com/package/partyserver/">PartyServer</a> ·
+          CelesTrak GP (ISS) · <a href="https://celestrak.org/NORAD/elements/supplemental/">CelesTrak SupGP (SpaceX)</a> · Open-Meteo · WhereTheISS.at · Yahoo Finance · NASA Blue Marble ·
+          <a href="https://github.com/vasturiano/three-globe">three-globe</a> · webgl-earth · EUMETSAT Live Cloud Maps
+        </div>}
       </footer>
+      {article&&!exploring&&<Suspense fallback={<div className="home-place-load" role="status">正在打开地点资料…</div>}>
+        <HomePlace feed={feed} conditions={conditions} target={article} shared={sharedForecast} close={()=>{
+          openArticle(undefined);
+          if(sharedForecast){
+            setSharedForecast(undefined);
+            const url=new URL(location.href);
+            url.searchParams.delete('forecast');url.searchParams.delete('place');
+            history.replaceState(history.state,'',url);
+          }
+        }} visit={browse}/>
+      </Suspense>}
     </div>
   );
 }

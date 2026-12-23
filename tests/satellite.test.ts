@@ -1,5 +1,5 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {Miniflare} from 'miniflare';
-import {satelliteView,selectSatelliteScene,satelliteProcess,type SatelliteManifest} from '../src/satellite';import {satelliteScene,satelliteImage,SatelliteError} from '../src/server/satellite';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {testWorker} from './test-worker';
+import {satellitePasses,satelliteView,selectSatelliteScene,satelliteProcess,type SatelliteManifest} from '../src/satellite';import {satelliteScene,satelliteImage,SatelliteError} from '../src/server/satellite';
 test('satellite bounds reject unbounded, polar and dateline requests and preserve native resolution',()=>{
  for(const b of [{west:-180,east:180,south:-85,north:85},{west:179,east:-179,south:0,north:1},{west:0,east:1,south:85,north:90},{west:NaN,east:1,south:0,north:1}])assert.equal(satelliteView(b),null);
  const small=satelliteView({west:103.8,east:103.801,south:1.3,north:1.301})!;assert.equal(small.resolutionMeters,10);assert.ok(small.width<20);
@@ -9,8 +9,18 @@ test('latest and least cloudy select valid recent observations without trusting 
  const now=Date.parse('2026-11-03T12:00:00Z');const features=[['new','2026-11-02T12:00:00Z',80],['clear','2026-10-29T12:00:00Z',2],['old','2026-09-01T12:00:00Z',0],['future','2027-01-01',0],['broken','invalid',0],['unknown','2026-11-01',-1]].map(([id,datetime,cloud])=>({id,properties:{datetime,'eo:cloud_cover':cloud}}));
  assert.equal(selectSatelliteScene({features},'latest',now)?.id,'new');assert.equal(selectSatelliteScene({features},'clear',now)?.id,'clear');assert.equal(selectSatelliteScene({features:[]},'latest',now),null);
 });
+test('neighbouring UTM granules yield one frame per pass, with a range that covers both timestamps',()=>{
+ const a={id:'S2B_MSIL2A_20261221T034149_N0513_R061_T47QRG_20261221T072117',acquiredAt:'2026-12-21T03:51:41.056Z',cloudCover:74.1};
+ const b={id:a.id.replace('47QRG','48QTM'),acquiredAt:'2026-12-21T03:51:40.324Z',cloudCover:32};
+ const c={...a,id:a.id.replace('S2B','S2C'),acquiredAt:'2026-12-22T03:51:40.324Z'};
+ assert.deepEqual(satellitePasses([a,b,c]),[c,b]);
+ const manifest={...b,bounds:{west:102,south:23,east:103,north:24},width:512,height:320} as SatelliteManifest;
+ const t=satelliteProcess(manifest).input.data[0].dataFilter.timeRange;
+ assert.ok(Date.parse(t.from)<Date.parse(b.acquiredAt)&&Date.parse(t.to)>Date.parse(a.acquiredAt));
+ assert.ok(Date.parse(t.to)-Date.parse(t.from)<=120000);
+});
 test('authenticated service paginates catalogues, reuses token and image cache; bounds and monthly quota guard upstream requests',async()=>{
- const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});const original=globalThis.fetch,originalCaches=globalThis.caches;let auth=0,catalogue=0,images=0;const pending:Promise<unknown>[]=[];const cached=new Map<string,Response>();
+ const mf=await testWorker({modules:true,script:'export default {fetch(){return new Response("ok")}}',compatibilityDate:'2025-04-01',d1Databases:['DB']});const original=globalThis.fetch,originalCaches=globalThis.caches;let auth=0,catalogue=0,images=0;const pending:Promise<unknown>[]=[];const cached=new Map<string,Response>();
  try{
   const db=await mf.getD1Database('DB');for(const sql of readFileSync('migrations/0001_weather_cache.sql','utf8').split(';').filter(s=>s.trim()))await db.prepare(sql).run();
   const env={MAIL_DB:db,CDSE_CLIENT_ID:'unit-client',CDSE_CLIENT_SECRET:'unit-secret'};const date=new Date(Date.now()-86400000).toISOString();

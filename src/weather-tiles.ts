@@ -12,14 +12,14 @@ export function tileGeometry(level:number,x:number,y:number) {
   const west=Number((-180+x*size).toFixed(6)),south=Number((-90+y*size).toFixed(6));
   return {level,x,y,resolution,west,south,east:Number((west+size).toFixed(6)),north:Number((south+size).toFixed(6)),key:`${level}/${x}/${y}`};
 }
-export function planWeatherTiles(bounds:Bounds) {
+export function planWeatherTiles(bounds:Bounds,limit=6) {
   const east=bounds.east<=bounds.west?bounds.east+360:bounds.east;
   if(![bounds.west,east,bounds.south,bounds.north].every(Number.isFinite)||bounds.north<=bounds.south)return [];
   for(let level=WEATHER_STEPS.length-1;level>=0;level--){
     const size=WEATHER_STEPS[level]*4,nx=Math.round(360/size),ny=Math.round(180/size);
     const left=Math.floor((bounds.west+180)/size),right=Math.ceil((east+180)/size-1e-9)-1;
     const bottom=Math.max(0,Math.floor((bounds.south+90)/size)),top=Math.min(ny-1,Math.ceil((bounds.north+90)/size-1e-9)-1);
-    if((right-left+1)*(top-bottom+1)>6)continue;
+    if((right-left+1)*(top-bottom+1)>limit)continue;
     const result=[];
     for(let y=bottom;y<=top;y++)for(let x=left;x<=right;x++){const tile=tileGeometry(level,((x%nx)+nx)%nx,y);if(tile)result.push(tile);}
     return result;

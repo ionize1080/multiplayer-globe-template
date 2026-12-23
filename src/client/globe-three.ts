@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import * as satellite from "satellite.js";
 import { normalizeCloudRows } from "./cloud-mask";
-import { sampleOrbit } from "./orbit-sampler";
-import { OrbitInterpolator } from "./orbit-interpolation";
+import {OrbitPipeline} from './orbit-pipeline';
+import {GlobeQuality,type GlobeMode} from './globe-quality';
 import { createIssModel } from "./iss-model";
 import { sunDirModel, photoSunDirection, type SunLighting } from "./sun-lighting";
 
@@ -41,17 +41,21 @@ type GlobeThreeOptions = {
   getShowStarlink?: () => boolean;
   /** Drawn Starlink count target (500–8000); default ~2200 */
   getStarlinkDensity?: () => number;
-  /** Starlink point opacity (0.05–1); default ~0.42 */
+  /** Starlink point opacity (0.05–1); default ~0.76 */
   getStarlinkBrightness?: () => number;
   /** Day-hemisphere shader gain (uDayBoost); default 1.35 */
   getDayBrightness?: () => number;
   getSunLighting?: () => SunLighting;
-  /** "rotate" = auto-spin; "drag" = pointer orbit (mutually exclusive) */
+  onMapLoaded?:(ok:boolean)=>void;
+  onManipulate?:()=>void;
+  onPick?:(point:{lat:number;lon:number})=>void;
+  getPin?:()=>{element:HTMLElement;lat:number;lon:number}|undefined;
+  /** The dashboard accepts both manual dragging and automatic rotation. */
   getInteractionMode?: () => "rotate" | "drag";
   getPaused?: () => boolean;
 };
 
-export type StarlinkTlePair = [string, string];
+import {sampleEvenly,type Track} from '../starlink';
 
 /** Survives React remounts / StrictMode — Alan fx5 ~10s snap-back */
 export type GlobeViewPose = { theta: number; phi: number; camYaw?: number; framed?: boolean };
@@ -61,7 +65,7 @@ const VIEW_PHI_DEFAULT = 0.18;
 const CAM_DIST = 3.05;
 
 function clampPhi(phi: number) {
-  return Math.min(0.95, Math.max(-0.85, phi));
+  return Math.min(1.5, Math.max(-1.5, phi));
 }
 
 function readStoredViewPose(): GlobeViewPose {
@@ -152,7 +156,7 @@ const CLOUD_TEX_FALLBACK =
 /** Cache-bust / Aura verify marker — must appear in deployed /dist/index.js */
 export const LIVE_CLOUDS_BUILD = "c8-20261028-satellite-alpha";
 /** ISS far-side dim + visitor ripple markers */
-export const GLOBE_FX_BUILD = "fx25-20261028-smooth-clouds";
+
 
 function latLngAltToVec3(lat: number, lng: number, altKm: number, target = new THREE.Vector3()) {
   const r = 1 + altKm / EARTH_RADIUS_KM;
@@ -440,7 +444,7 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
 
   const loader = new THREE.TextureLoader();
 
-  loader.load(`${TEX}/earth-water.png`, (mask) => {
+  loader.load("/data/earth/water-3a8132db.png", (mask) => {
     // Texture loads may finish after a remount has disposed this globe.
     if (disposed) { mask.dispose(); return; }
     mask.colorSpace = THREE.NoColorSpace;
@@ -451,16 +455,21 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     console.warn("Ocean color mask unavailable; keeping the original Earth texture.");
   });
 
-  loader.load(`${TEX}/earth-blue-marble.jpg`, (day) => {
+  function applyDay(day:THREE.Texture){
+    if(disposed){day.dispose();return;}
+    opts.onMapLoaded?.(true);
     day.colorSpace = THREE.SRGBColorSpace;
     day.anisotropy = 8;
     earthMat.map = day;
     earthMat.needsUpdate = true;
+  }
+  loader.load('/data/earth/day-228deba2.jpg',applyDay,undefined,()=>{
+    if(!disposed)loader.load(TEX+'/earth-blue-marble.jpg',applyDay,undefined,()=>{if(!disposed)opts.onMapLoaded?.(false);});
   });
-  const NIGHT_LIGHTS =
-    "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/earth_lights_2048.png";
+  const NIGHT_LIGHTS = "/data/earth/night-3cc6972d.png";
   const NIGHT_FALLBACK = `${TEX}/earth-night.jpg`;
   function applyNightMap(night: THREE.Texture) {
+    if(disposed){night.dispose();return;}
     night.colorSpace = THREE.SRGBColorSpace;
     night.anisotropy = 8;
     dayNightUniforms.uNightMap.value = night;
@@ -655,6 +664,7 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
       cloudShadow.rotation.copy(clouds.rotation);
       if (animatedCloudTex) bindCloudTex(animatedCloudTex, THREE.RepeatWrapping);
       else {
+        loadAnimated();
         cloudMat.map = cloudShadowMat.map = null;
         cloudBlend.uPreviousCloud.value = null;
         cloudMat.needsUpdate = cloudShadowMat.needsUpdate = true;
@@ -697,17 +707,15 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     }
   }
 
-  loader.load(
-    CLOUD_TEX,
-    applyCloudTex,
-    undefined,
-    () => {
-      loader.load(CLOUD_TEX_FALLBACK, applyCloudTex, undefined, () => {
-        clouds.visible = false;
-        cloudShadow.visible = false;
-      });
-    },
-  );
+  let loadingAnimated=false;
+  function loadAnimated(){
+    if(loadingAnimated)return;
+    loadingAnimated=true;
+    const done=(tex:THREE.Texture)=>{loadingAnimated=false;applyCloudTex(tex);};
+    loader.load(CLOUD_TEX,done,undefined,()=>{
+      loader.load(CLOUD_TEX_FALLBACK,done,undefined,()=>{loadingAnimated=false;});
+    });
+  }
 
   // Second wispy cloud layer for depth (animated mode only)
   const cloudMat2 = cloudMat.clone();
@@ -728,9 +736,9 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
 
   // Fresnel atmosphere (subtle)
   const atmosUniforms = {
-    uGlowColor: { value: new THREE.Color(0x24445e) },
+    uGlowColor: { value: new THREE.Color(0x2462a1) },
     uRimColor: { value: new THREE.Color(0xb5e5ff) },
-    uIntensity: { value: 0.78 },
+    uIntensity: { value: 0.95 },
     uPower: { value: 3.6 },
     uPulse: { value: 0 },
   };
@@ -1029,27 +1037,25 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
   (issCyanGlow.material as THREE.SpriteMaterial).opacity = ISS_CYAN_OPACITY;
 
   // --- Starlink constellation as Points (chunked SGP4, no heavy meshes) ---
-  const STARLINK_CHUNK = 64;
   const STARLINK_HARD_MAX = 8000;
   const STARLINK_DEFAULT_DENSITY = 2200;
-  const STARLINK_DEFAULT_BRIGHTNESS = 0.42;
-  let starlinkCatalog: StarlinkTlePair[] = [];
-  let starlinkSatrecs: satellite.SatRec[] = [];
-  let starlinkMotion: OrbitInterpolator | null = null;
+  const STARLINK_DEFAULT_BRIGHTNESS = 0.76;
+  let starlinkCatalog: Track[] = [];
+  let starlinkMotion:OrbitPipeline|null=null;
   let starlinkDrawn = 0;
   let starlinkAppliedDensity = -1;
-  const starlinkPositions = new Float32Array(3); // replaced on catalog load
-  let starlinkPosAttr = new THREE.BufferAttribute(starlinkPositions, 3);
+  const starlinkPositions = new Float32Array(3*STARLINK_HARD_MAX);
+  const starlinkPosAttr = new THREE.BufferAttribute(starlinkPositions, 3).setUsage(THREE.DynamicDrawUsage);
   const starlinkGeo = new THREE.BufferGeometry();
   starlinkGeo.setAttribute("position", starlinkPosAttr);
   const starlinkMat = new THREE.PointsMaterial({
-    color: 0xa5b4fc,
-    size: 0.0055,
+    color: 0xc1cfff,
+    size: 1.8,
     transparent: true,
     opacity: STARLINK_DEFAULT_BRIGHTNESS,
     depthTest: true,
     depthWrite: false,
-    sizeAttenuation: true,
+    sizeAttenuation: false,
   });
   const starlinkPoints = new THREE.Points(starlinkGeo, starlinkMat);
   starlinkPoints.frustumCulled = false;
@@ -1062,39 +1068,14 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
       STARLINK_HARD_MAX,
       Math.max(500, Math.floor(densityTarget) || STARLINK_DEFAULT_DENSITY),
     );
-    if (!starlinkCatalog.length) {
-      starlinkSatrecs = [];
-      starlinkMotion = null;
-      starlinkDrawn = 0;
-      starlinkAppliedDensity = max;
-      starlinkPoints.visible = false;
-      starlinkGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(3), 3));
-      return;
-    }
-    const step = Math.max(1, Math.ceil(starlinkCatalog.length / max));
-    const recs: satellite.SatRec[] = [];
-    for (let i = 0; i < starlinkCatalog.length; i += step) {
-      const pair = starlinkCatalog[i]!;
-      try {
-        const rec = satellite.twoline2satrec(pair[0], pair[1]);
-        if (rec) recs.push(rec);
-      } catch {
-        /* skip */
-      }
-      if (recs.length >= max) break;
-    }
-    starlinkSatrecs = recs;
-    starlinkAppliedDensity = max;
-    const buf = new Float32Array(Math.max(1, recs.length) * 3);
-    starlinkPosAttr = new THREE.BufferAttribute(buf, 3);
-    starlinkPosAttr.setUsage(THREE.DynamicDrawUsage);
-    starlinkGeo.setAttribute("position", starlinkPosAttr);
-    starlinkGeo.setDrawRange(0, 0);
-    starlinkDrawn = 0;
-    starlinkMotion = new OrbitInterpolator(recs.length, (index, time) => sampleOrbit(starlinkSatrecs[index]!, time));
+    const rows=sampleEvenly(starlinkCatalog,max);
+    starlinkAppliedDensity=max;
+    if(!rows.length){starlinkMotion?.destroy();starlinkMotion=null;return;}
+    starlinkMotion??=new OrbitPipeline();
+    starlinkMotion.set(rows);
   }
 
-  function setStarlinkTles(tles: StarlinkTlePair[] | null) {
+  function setStarlinkCatalog(tles: Track[] | null) {
     starlinkCatalog = tles && tles.length ? tles.slice(0, STARLINK_HARD_MAX) : [];
     const density = opts.getStarlinkDensity?.() ?? STARLINK_DEFAULT_DENSITY;
     rebuildStarlinkSatrecs(density);
@@ -1104,7 +1085,7 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     const bright = Math.min(1, Math.max(0.05, opts.getStarlinkBrightness?.() ?? STARLINK_DEFAULT_BRIGHTNESS));
     starlinkMat.opacity = bright;
     // Slight size couple so brighter also reads a bit larger, still modest
-    starlinkMat.size = 0.0035 + bright * 0.005;
+    starlinkMat.size = 1.15 + bright * 1.08;
     const density = opts.getStarlinkDensity?.() ?? STARLINK_DEFAULT_DENSITY;
     if (Math.abs(density - starlinkAppliedDensity) >= 50 && starlinkCatalog.length) {
       rebuildStarlinkSatrecs(density);
@@ -1118,10 +1099,11 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
       return;
     }
     const epoch = now.getTime();
-    starlinkMotion.update(epoch, STARLINK_CHUNK);
     starlinkDrawn = starlinkMotion.render(epoch, starlinkPosAttr.array as Float32Array);
     starlinkGeo.setDrawRange(0, starlinkDrawn);
-    starlinkPosAttr.needsUpdate = true;
+    starlinkPosAttr.clearUpdateRanges();
+    if(starlinkDrawn)starlinkPosAttr.addUpdateRange(0,starlinkDrawn*3);
+    starlinkPosAttr.needsUpdate = starlinkDrawn>0;
     starlinkPoints.visible = starlinkDrawn > 0;
   }
 
@@ -1251,8 +1233,12 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
   sun.position.copy(liveSun).multiplyScalar(6);
   sun.target.position.set(0, 0, 0);
 
+  let lastSunTime=-Infinity;
   function updateSun(date: Date) {
-    sunDirModel(date, astronomicalSun);
+    if(Math.abs(date.getTime()-lastSunTime)>1000){
+      sunDirModel(date, astronomicalSun);
+      lastSunTime=date.getTime();
+    }
     initializeView(astronomicalSun);
     const lighting = opts.getSunLighting?.() ?? { mode: "photo", azimuth: 0 };
     axis.visible = lighting.mode === "live";
@@ -1267,6 +1253,7 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     sun.target.updateMatrixWorld();
   }
 
+  const quality=new GlobeQuality();
   function resize() {
     const box = canvas.parentElement ?? canvas;
     const css = Math.max(
@@ -1275,7 +1262,7 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
         Math.min(box.clientWidth || 0, box.clientHeight || 0) || canvas.clientWidth || 520,
       ),
     );
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(quality.scale(css,window.devicePixelRatio||1));
     renderer.setSize(css, css, false);
     canvas.style.width = "100%";
     canvas.style.height = "100%";
@@ -1398,78 +1385,96 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     persistViewPose(viewTheta, viewPhi, camYaw, globeId);
     viewInitialized = true;
   }
-  const DRAG_PHI_MIN = -0.85;
-  const DRAG_PHI_MAX = 0.95;
-  const DRAG_SENS = 0.0032;
-  const DRAG_INERTIA = 0.78;
-  const ROTATE_PHI = VIEW_PHI_DEFAULT;
-
+  const DRAG_PHI_MIN = -1.50;
+  const DRAG_PHI_MAX = 1.50;
+  const tilt=(v:number)=>Math.min(DRAG_PHI_MAX,Math.max(DRAG_PHI_MIN,v));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const xAxis=new THREE.Vector3(1,0,0),yAxis=new THREE.Vector3(0,1,0),zAxis=new THREE.Vector3(0,0,1);
+  const qPose=new THREE.Quaternion(),pinWorld=new THREE.Vector3(),pinNDC=new THREE.Vector3();
+  const point=new THREE.Vector3(),ray=new THREE.Ray(),sphere=new THREE.Sphere(new THREE.Vector3(),1);
+  let dragTime=0,moved=false,gain=.004,dragStartX=0,dragStartY=0;
+  let flight:{start:number;duration:number;from:number;delta:number;fromTilt:number;toTilt:number}|undefined;
+  let liveRoll=0;
+  canvas.style.cursor='grab';
   function applyInteractionMode(mode: "rotate" | "drag") {
-    if (mode === interactionMode) return; // no-op — never treat as drag→rotate
-    const prev = interactionMode;
-    interactionMode = mode;
-    dragVelX = 0;
-    dragVelY = 0;
-    if (mode === "drag") {
-      canvas.style.cursor = "grab";
-      // Keep current theta/phi/camYaw — user continues from where they were
-    } else {
-      canvas.style.cursor = "";
-      // Resume from the current location; lighting controls own only the light.
-      if (prev === "drag") dragPointerId = null;
-    }
+    if(mode===interactionMode)return;
+    interactionMode=mode;dragPointerId=null;dragVelX=0;dragVelY=0;
+    canvas.style.cursor='grab';
   }
-
-  function onPointerDown(e: PointerEvent) {
-    if ((opts.getInteractionMode?.() ?? "rotate") !== "drag") return;
-    if (e.button !== 0) return;
-    dragPointerId = e.pointerId;
-    dragLastX = e.clientX;
-    dragLastY = e.clientY;
-    dragVelX = 0;
-    dragVelY = 0;
-    try {
-      canvas.setPointerCapture(e.pointerId);
-    } catch {
-      /* ignore */
-    }
-    canvas.style.cursor = "grabbing";
-    e.preventDefault();
+  function focus(lat:number,lon:number){
+    if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+    initializeView(astronomicalSun);
+    const arc=thetaForCenterLon(lon*Math.PI/180,camYaw)-viewTheta;
+    const delta=Math.atan2(Math.sin(arc),Math.cos(arc));
+    dragVelX=dragVelY=0;
+    flight={start:performance.now(),duration:reduced.matches?0:Math.min(1250,535+Math.abs(delta)*245),
+      from:viewTheta,delta,fromTilt:viewPhi,toTilt:tilt(lat*Math.PI/180)};
   }
-  function onPointerMove(e: PointerEvent) {
-    if (dragPointerId !== e.pointerId) return;
-    const dx = e.clientX - dragLastX;
-    const dy = e.clientY - dragLastY;
-    dragLastX = e.clientX;
-    dragLastY = e.clientY;
-    viewTheta += dx * DRAG_SENS;
-    viewPhi = Math.min(DRAG_PHI_MAX, Math.max(DRAG_PHI_MIN, viewPhi + dy * DRAG_SENS));
-    dragVelY = dx * DRAG_SENS;
-    dragVelX = dy * DRAG_SENS;
-    // Persist every move so remount cannot restore a stale mid-drag snapshot (E3)
-    // Yaw only when framed+nonzero; theta/phi always written (persistViewPose merges yaw)
-    persistViewPose(
-      viewTheta,
-      viewPhi,
-      sunFramed ? camYaw : undefined,
-      globeId,
-    );
-    lastPosePersist = performance.now();
+  function showPin(){
+    const pin=opts.getPin?.();
+    if(!pin)return;
+    const {element,lat,lon}=pin;
+    latLngAltToVec3(lat,lon,0,pinWorld).applyMatrix4(root.matrixWorld);
+    const visible=pinWorld.dot(camera.position)>1.02;
+    if(element.hidden===visible)element.hidden=!visible;
+    if(!visible)return;
+    pinNDC.copy(pinWorld).project(camera);
+    const x=(1+pinNDC.x)*50,y=(1-pinNDC.y)*50;
+    element.style.left=x.toFixed(3)+'%';element.style.top=y.toFixed(3)+'%';
+    element.dataset.side=x>63?'left':'right';
   }
-  function onPointerUp(e: PointerEvent) {
-    if (dragPointerId !== e.pointerId) return;
-    dragPointerId = null;
-    try {
-      canvas.releasePointerCapture(e.pointerId);
-    } catch {
-      /* ignore */
+  function locationAt(x:number,y:number){
+    const box=canvas.getBoundingClientRect();
+    const u=2*(x-box.left)/box.width-1,v=1-2*(y-box.top)/box.height;
+    ray.origin.copy(camera.position);
+    ray.direction.set(u,v,.5).unproject(camera).sub(ray.origin).normalize();
+    if(!ray.intersectSphere(sphere,point))return;
+    root.worldToLocal(point);
+    return {lat:THREE.MathUtils.radToDeg(Math.asin(Math.max(-1,Math.min(1,point.y)))),
+      lon:THREE.MathUtils.radToDeg(Math.atan2(-point.z,point.x))};
+  }
+  function onPointerDown(e:PointerEvent){
+    if(e.button!==0||!e.isPrimary||dragPointerId!=null||opts.getPaused?.())return;
+    if(!locationAt(e.clientX,e.clientY))return;
+    dragPointerId=e.pointerId;
+    dragLastX=dragStartX=e.clientX;dragLastY=dragStartY=e.clientY;
+    dragVelX=dragVelY=0;dragTime=e.timeStamp;moved=false;
+    gain=2.65/Math.max(170,canvas.getBoundingClientRect().width);
+    try{canvas.setPointerCapture(e.pointerId);}catch{}
+    canvas.style.cursor='grabbing';
+  }
+  function onPointerMove(e:PointerEvent){
+    if(dragPointerId!==e.pointerId)return;
+    if(!moved){
+      if(Math.hypot(e.clientX-dragStartX,e.clientY-dragStartY)<4)return;
+      flight=undefined;moved=true;opts.onManipulate?.();
     }
-    if ((opts.getInteractionMode?.() ?? "rotate") === "drag") canvas.style.cursor = "grab";
+    const dx=e.clientX-dragLastX,dy=e.clientY-dragLastY;
+    dragLastX=e.clientX;dragLastY=e.clientY;
+    const cos=Math.cos(liveRoll),sin=Math.sin(liveRoll);
+    const h=(dx*cos-dy*sin)*gain,v=(dy*cos+dx*sin)*gain;
+    viewTheta+=h;viewPhi=tilt(viewPhi+v);
+    const t=Math.min(2,16.67/Math.max(6,e.timeStamp-dragTime));dragTime=e.timeStamp;
+    dragVelY=dragVelY*.45+THREE.MathUtils.clamp(h*t,-.047,.047)*.55;
+    dragVelX=dragVelX*.45+THREE.MathUtils.clamp(v*t,-.047,.047)*.55;
+  }
+  function onPointerUp(e:PointerEvent){
+    if(dragPointerId!==e.pointerId)return;
+    dragPointerId=null;
+    try{canvas.releasePointerCapture(e.pointerId);}catch{}
+    canvas.style.cursor='grab';
+    if(reduced.matches||e.timeStamp-dragTime>65||e.type!=='pointerup')dragVelX=dragVelY=0;
+    if(!moved&&e.type==='pointerup'){
+      const pos=locationAt(e.clientX,e.clientY);if(pos)opts.onPick?.(pos);
+    }
+    persistViewPose(viewTheta,viewPhi,camYaw,globeId);
+    lastPosePersist=performance.now();
   }
   canvas.addEventListener("pointerdown", onPointerDown);
   canvas.addEventListener("pointermove", onPointerMove);
   canvas.addEventListener("pointerup", onPointerUp);
   canvas.addEventListener("pointercancel", onPointerUp);
+  canvas.addEventListener("lostpointercapture", onPointerUp);
   // Do NOT bind pointerleave → up: it cancelled capture mid-drag and contributed to snap-back
 
   // Stable ISS orientation — avoid lookAt singularity when velocity ‖ radial
@@ -1537,10 +1542,41 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     (issCyanGlow.material as THREE.SpriteMaterial).opacity = ISS_CYAN_OPACITY * bright;
   }
 
+  let lastPaint=0,painted=0,inView=true,lost=false;
+  const visibility=new IntersectionObserver(entries=>{inView=entries[entries.length-1].isIntersecting;});
+  visibility.observe(canvas);
+  const wake=()=>{
+    if(!running||document.hidden)return;
+    const box=canvas.getBoundingClientRect();
+    inView=box.width>0&&box.height>0&&box.bottom>0&&box.right>0&&box.top<innerHeight&&box.left<innerWidth;
+    if(inView&&performance.now()-painted>1200){
+      lastPaint=0;quality.reset();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+    }
+  };
+  const suspend=()=>{lost=true;};
+  const restore=()=>{lost=false;resize();wake();};
+  document.addEventListener('visibilitychange',wake);
+  window.addEventListener('pageshow',wake);
+  window.addEventListener('focus',wake);
+  canvas.addEventListener('webglcontextlost',suspend);
+  canvas.addEventListener('webglcontextrestored',restore);
+  function setQuality(mode:GlobeMode){
+    quality.mode=mode;quality.reset();resize();wake();
+  }
+  function renderStats(){
+    const hold=lost?'正在恢复图形上下文':document.hidden?'后台已暂停':opts.getPaused?.()?'探索模式':!inView?'地球在视野外':
+      performance.now()-painted>2200?'等待画面更新':quality.fps?quality.fps+' FPS':'正在测量';
+    return hold+' · '+canvas.width+' × '+canvas.height;
+  }
+
   function frame(time: number) {
     if (!running) return;
     raf = requestAnimationFrame(frame);
-    if (opts.getPaused?.() || document.hidden) return;
+    if (lost || !inView || opts.getPaused?.() || document.hidden) {lastPaint=0;return;}
+    if(quality.sample(time))resize();
+    // Animation speed is independent of the display refresh rate.
+    const step=lastPaint?Math.min(3,(time-lastPaint)*.06):1;
+    lastPaint=time;
 
     const mode = opts.getInteractionMode?.() ?? "rotate";
     if (mode !== interactionMode) applyInteractionMode(mode);
@@ -1549,25 +1585,32 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     const showStarlink = opts.getShowStarlink?.() ?? false;
     if (showStarlink) applyStarlinkVisuals();
 
-    if (interactionMode === "drag") {
-      if (dragPointerId == null) {
-        viewTheta += dragVelY;
-        viewPhi = Math.min(DRAG_PHI_MAX, Math.max(DRAG_PHI_MIN, viewPhi + dragVelX));
-        dragVelY *= DRAG_INERTIA;
-        dragVelX *= DRAG_INERTIA;
-        if (Math.abs(dragVelY) < 1e-5) dragVelY = 0;
-        if (Math.abs(dragVelX) < 1e-5) dragVelX = 0;
-      }
-    } else {
-      viewTheta += opts.getRotationSpeed();
-      // Softly ease tilt toward default — never hard-reset yaw (Alan R2 snap-back fix)
-      viewPhi += (ROTATE_PHI - viewPhi) * 0.04;
+    if(!viewInitialized)initializeView(astronomicalSun);
+    if(flight){
+      const t=flight.duration?THREE.MathUtils.clamp((time-flight.start)/flight.duration,0,1):1;
+      const eased=t*t*t*(t*(t*6-15)+10);
+      viewTheta=flight.from+flight.delta*eased;
+      viewPhi=flight.fromTilt+(flight.toTilt-flight.fromTilt)*eased;
+      if(t>=1)flight=undefined;
+    }else if(dragPointerId==null){
+      const decay=Math.pow(.845,step);
+      const integral=(1-decay)/(1-.845);
+      viewTheta+=dragVelY*integral+opts.getRotationSpeed()*step;
+      viewPhi=tilt(viewPhi+dragVelX*integral);
+      dragVelX*=decay;dragVelY*=decay;
+      if(Math.abs(dragVelY)<.00001)dragVelY=0;
+      if(Math.abs(dragVelX)<.00001)dragVelX=0;
     }
-    root.rotation.y = viewTheta;
-    root.rotation.x = opts.getSunLighting?.().mode === "live" ? 0 : viewPhi;
-    root.rotation.z = opts.getSunLighting?.().mode === "live" ? THREE.MathUtils.degToRad(23.439) : 0;
+    // Express tilt and axial roll in camera space. A different solar azimuth
+    // must never change the longitude/latitude selected by the visitor.
+    const roll=opts.getSunLighting?.().mode==='live'?THREE.MathUtils.degToRad(23.439):0;
+    liveRoll+=(roll-liveRoll)*(reduced.matches?1:1-Math.pow(.86,step));
+    root.quaternion.setFromAxisAngle(yAxis,camYaw)
+      .multiply(qPose.setFromAxisAngle(zAxis,liveRoll))
+      .multiply(qPose.setFromAxisAngle(xAxis,viewPhi))
+      .multiply(qPose.setFromAxisAngle(yAxis,viewTheta-camYaw));
     root.updateMatrixWorld(true);
-
+    showPin();
     const now = new Date();
     updateSun(now);
     // Day brightness slider → shader uDayBoost (does not fake sunDir)
@@ -1680,14 +1723,14 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
       if (t === 1) finishCloudTransition();
     }
     applyCloudAmount(opts.getCloudAmount());
-    clouds.rotation.y += cloudDrift;
-    clouds2.rotation.y += cloudDrift2;
+    clouds.rotation.y += cloudDrift*step;
+    clouds2.rotation.y += cloudDrift2*step;
     cloudShadow.rotation.y = clouds.rotation.y;
     cloudShadow.rotation.z = clouds.rotation.z;
 
     phi = viewTheta;
     // Drag mode: persist often so remount restores latest tilt (E3 ~33s snap-back)
-    const persistEvery = interactionMode === "drag" ? 50 : 250;
+    const persistEvery = dragPointerId!=null ? 180 : 1200;
     if (time - lastPosePersist > persistEvery) {
       lastPosePersist = time;
       persistViewPose(
@@ -1706,6 +1749,7 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     (hazeMat.uniforms.uPulse as { value: number }).value = pulse;
 
     renderer.render(scene, camera);
+    painted=performance.now();
   }
   raf = requestAnimationFrame(frame);
 
@@ -1721,6 +1765,12 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
       globeId,
     );
     running = false;
+    visibility.disconnect();
+    document.removeEventListener('visibilitychange',wake);
+    window.removeEventListener('pageshow',wake);
+    window.removeEventListener('focus',wake);
+    canvas.removeEventListener('webglcontextlost',suspend);
+    canvas.removeEventListener('webglcontextrestored',restore);
     cancelAnimationFrame(raf);
     if (activeGlobeDispose === destroy) activeGlobeDispose = null;
     liveLoadToken += 1;
@@ -1729,6 +1779,7 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     canvas.removeEventListener("pointermove", onPointerMove);
     canvas.removeEventListener("pointerup", onPointerUp);
     canvas.removeEventListener("pointercancel", onPointerUp);
+    canvas.removeEventListener("lostpointercapture", onPointerUp);
     ro?.disconnect();
     orbitGeo.dispose();
     orbitGlowGeo.dispose();
@@ -1749,6 +1800,7 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
     sunTex.dispose();
     (sunSprite.material as THREE.SpriteMaterial).dispose();
     (sunBeam.material as THREE.SpriteMaterial).dispose();
+    starlinkMotion?.destroy();
     starlinkGeo.dispose();
     starlinkMat.dispose();
     liveCloudTex?.dispose();
@@ -1762,9 +1814,11 @@ export function createGlobeThree(opts: GlobeThreeOptions) {
 
   return {
     destroy,
+    focus,
     resize,
     setCloudSource,
-    setStarlinkTles,
+    setStarlinkCatalog,
+    renderStats,setQuality,wake,
     getStarlinkDrawn: () => starlinkDrawn,
   };
 }

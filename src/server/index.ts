@@ -1,3 +1,8 @@
+import {hourResponse} from './hourly';
+import {starlinkResponse} from './starlink';
+import {stations} from '../home-stations';
+import {conditionsResponse} from './observatory-conditions';
+import {homeWeather,stationResponse} from './home-weather';
 import {atlasStats} from './atlas-stats';
 import {speciesDetails} from './species';
 import {atlasData,atlasRecords} from './atlas';
@@ -8,7 +13,12 @@ import { cityWeather } from './weather-cities';
 import { weatherPoint, visibleCityWeather, WeatherLimit } from './weather-access';
 import { terrainTile } from './terrain';
 import { cloudWidth, cloudMetadata, cloudTexture } from "./clouds";
+import {mapAssistant} from './map-assistant';
 import { authRoute, globeUser, digest } from './globe-auth';
+import { identityClient } from './ionacs-client.mjs';
+import {timedForecast} from './timed-forecast';
+import {forecastBlock} from './forecast';
+import {detailedWind} from './wind-forecast';
 import { weatherGrid, weatherTile } from './weather-grid';
 import { routePartykitRequest, Server } from "partyserver";
 
@@ -222,6 +232,7 @@ let dashboardInflight: Promise<DashboardPayload> | null = null;
 
 async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
+    signal:AbortSignal.timeout(7500),
     ...init,
     headers: {
       Accept: "application/json",
@@ -328,29 +339,17 @@ async function fetchMarket(def: MarketDef, preferFutures: boolean): Promise<Mark
   };
 }
 
-async function fetchSingaporeWeather(): Promise<WeatherData> {
-  const data = await fetchJson<{
-    current: {
-      temperature_2m: number;
-      relative_humidity_2m: number;
-      wind_speed_10m: number;
-      weather_code: number;
-    };
-  }>(
-    "https://api.open-meteo.com/v1/forecast?latitude=1.3521&longitude=103.8198&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia%2FSingapore",
-  );
-  const code = data.current.weather_code;
-  return {
-    city: "Singapore",
-    temperature: data.current.temperature_2m,
-    humidity: data.current.relative_humidity_2m,
-    windSpeed: data.current.wind_speed_10m,
-    weatherCode: code,
-    description: WEATHER_CODES[code] || "Unknown",
-  };
+// Preserve the original dashboard contract for older clients. The standalone
+// station feed is independent of ISS and stock lookups and shares the same data.
+async function fetchSingaporeWeather(db:D1Database): Promise<WeatherData> {
+  const detail=(await homeWeather(db)).cities[stations[0].id];
+  if(!detail||detail.humidity==null||detail.windSpeed==null||detail.weatherCode==null)
+    throw Error('No current city observation');
+  return {city:'Singapore',temperature:detail.temperature,humidity:detail.humidity,windSpeed:detail.windSpeed,
+    weatherCode:detail.weatherCode,description:WEATHER_CODES[detail.weatherCode]||'Unknown'};
 }
 
-async function buildDashboard(): Promise<DashboardPayload> {
+async function buildDashboard(db:D1Database): Promise<DashboardPayload> {
   const errors: string[] = [];
   const usRth = isUsEquityRth();
   const preferFutures = !usRth;
@@ -359,7 +358,7 @@ async function buildDashboard(): Promise<DashboardPayload> {
       (v) => ({ ok: true as const, v }),
       (e) => ({ ok: false as const, e }),
     ),
-    fetchSingaporeWeather().then(
+    fetchSingaporeWeather(db).then(
       (v) => ({ ok: true as const, v }),
       (e) => ({ ok: false as const, e }),
     ),
@@ -405,14 +404,14 @@ async function buildDashboard(): Promise<DashboardPayload> {
   };
 }
 
-async function getDashboard(): Promise<DashboardPayload> {
+async function getDashboard(db:D1Database): Promise<DashboardPayload> {
   const now = Date.now();
   if (dashboardCache && now - dashboardCache.at < CACHE_TTL_MS) {
     return dashboardCache.data;
   }
   if (dashboardInflight) return dashboardInflight;
 
-  dashboardInflight = buildDashboard()
+  dashboardInflight = buildDashboard(db)
     .then((data) => {
       dashboardCache = { at: Date.now(), data };
       return data;
@@ -490,158 +489,34 @@ export class Globe extends Server {
 }
 
 
-const STARLINK_CACHE_TTL_MS = 30 * 60 * 1000;
-
-type StarlinkTlePair = [string, string];
-
-type StarlinkPayload = {
-  ok: true;
-  count: number;
-  source: string;
-  fetchedAt: string;
-  catalogUrl: string;
-  tles: StarlinkTlePair[];
-  note: string;
-};
-
-let starlinkCache: { at: number; data: StarlinkPayload } | null = null;
-let starlinkInflight: Promise<StarlinkPayload> | null = null;
-
-function parseStarlinkTleText(text: string): StarlinkTlePair[] {
-  const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
-  const out: StarlinkTlePair[] = [];
-  let i = 0;
-  while (i < lines.length) {
-    const a = (lines[i] || "").trim();
-    if (!a) {
-      i += 1;
-      continue;
-    }
-    // Celestrak GROUP TLE: name, L1, L2
-    if (a.startsWith("1 ") && i + 1 < lines.length) {
-      const l1 = a;
-      const l2 = (lines[i + 1] || "").trim();
-      if (l2.startsWith("2 ")) {
-        out.push([l1, l2]);
-        i += 2;
-        continue;
-      }
-    }
-    if (!a.startsWith("1 ") && !a.startsWith("2 ") && i + 2 < lines.length) {
-      const l1 = (lines[i + 1] || "").trim();
-      const l2 = (lines[i + 2] || "").trim();
-      if (l1.startsWith("1 ") && l2.startsWith("2 ")) {
-        out.push([l1, l2]);
-        i += 3;
-        continue;
-      }
-    }
-    i += 1;
-  }
-  return out;
-}
-
-async function fetchStarlinkCatalog(): Promise<StarlinkPayload> {
-  const urls = [
-    "https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=tle",
-    "https://www.celestrak.com/NORAD/elements/gp.php?GROUP=starlink&FORMAT=tle",
-  ];
-  const headers = {
-    Accept: "text/plain,*/*",
-    "User-Agent": "ionize.club-globe/1.0 (educational; contact via ionize.club)",
-  };
-  let lastErr: unknown;
-  for (const catalogUrl of urls) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const res = await fetch(catalogUrl, { headers });
-        if (!res.ok) throw new Error(`Celestrak Starlink → ${res.status}`);
-        const text = await res.text();
-        if (!text || text.length < 100) throw new Error("Celestrak Starlink empty body");
-        const tles = parseStarlinkTleText(text);
-        if (tles.length < 100) throw new Error(`Starlink parse too small: ${tles.length}`);
-        return {
-          ok: true,
-          count: tles.length,
-          source: "Celestrak GP · GROUP=starlink",
-          fetchedAt: new Date().toISOString(),
-          catalogUrl,
-          tles,
-          note: "Active Starlink TLEs from Celestrak; positions via client SGP4",
-        };
-      } catch (e) {
-        lastErr = e;
-      }
-    }
-  }
-  // Serve last good cache if upstream flaps (522 etc.)
-  if (starlinkCache?.data) {
-    return {
-      ...starlinkCache.data,
-      note: `${starlinkCache.data.note} (stale cache; upstream: ${String(lastErr)})`,
-    };
-  }
-  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
-}
-
-async function fetchStarlinkSampleAsset(origin: string): Promise<StarlinkPayload> {
-  const catalogUrl = new URL("/starlink-sample.tle", origin).toString();
-  const res = await fetch(catalogUrl);
-  if (!res.ok) throw new Error(`starlink-sample.tle → ${res.status}`);
-  const text = await res.text();
-  const tles = parseStarlinkTleText(text);
-  if (tles.length < 50) throw new Error(`starlink-sample too small: ${tles.length}`);
-  return {
-    ok: true,
-    count: tles.length,
-    source: "Bundled sample · starlink-sample.tle (Celestrak snapshot)",
-    fetchedAt: new Date().toISOString(),
-    catalogUrl,
-    tles,
-    note: "Fallback sample when Celestrak unreachable from Worker; thinned snapshot",
-  };
-}
-
-async function getStarlinkCatalog(origin?: string): Promise<StarlinkPayload> {
-  const now = Date.now();
-  if (starlinkCache && now - starlinkCache.at < STARLINK_CACHE_TTL_MS) {
-    return starlinkCache.data;
-  }
-  if (starlinkInflight) return starlinkInflight;
-  starlinkInflight = (async () => {
-    try {
-      return await fetchStarlinkCatalog();
-    } catch (e) {
-      if (origin) {
-        try {
-          return await fetchStarlinkSampleAsset(origin);
-        } catch (e2) {
-          throw e;
-        }
-      }
-      throw e;
-    }
-  })()
-    .then((data) => {
-      starlinkCache = { at: Date.now(), data };
-      return data;
-    })
-    .finally(() => {
-      starlinkInflight = null;
-    });
-  return starlinkInflight;
-}
-
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    if(url.pathname.startsWith('/auth/')||url.pathname.startsWith('/api/globe/')) {
+    if(url.pathname.startsWith('/auth/')||url.pathname.startsWith('/api/globe/')||url.pathname.startsWith('/api/ionacs/')) {
       try {
-        const auth=await authRoute(request,env.MAIL_DB);
-        if(auth)return auth;
-        const user=await globeUser(request,env.MAIL_DB);
+        const client=url.origin==='https://map.ionize.club'?'map':url.origin==='https://ionize.club'?'globe':null;
+        if(!client) return new Response('Access denied',{status:403});
+        const sso=identityClient({app:client,origin:url.origin,service:env.IONACS,home:client==='map'?'/':'/?explore=1'});
+        if(url.pathname==='/auth/login')return await sso.start(request);
+        if(url.pathname==='/api/ionacs/callback'){
+          const result=await sso.finish(request);
+          if(result.status===303)result.headers.append('Set-Cookie','__Host-ionize_session=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
+          return result;
+        }
+        if(url.pathname==='/api/globe/logout'){
+          const result=await sso.logout(request);
+          if(!result.ok)return result;
+          const legacy=await authRoute(request,env.MAIL_DB);
+          const clear=legacy?.headers.get('Set-Cookie');
+          if(clear)result.headers.append('Set-Cookie',clear);
+          return result;
+        }
+        const user=await sso.user(request) || await globeUser(request,env.MAIL_DB);
+        if(url.pathname==='/api/globe/me')return Response.json({user},{headers:{'Cache-Control':'private, no-store'}});
         if(!user)return Response.json({error:'请先使用 IONACS 邮箱登录'},{status:401,headers:{'Cache-Control':'no-store'}});
-        if(request.method==='GET'&&url.pathname==='/api/globe/atlas/stats')return await atlasStats(request);
+        if(url.pathname==='/api/globe/assistant'||url.pathname==='/api/globe/assistant/keys')
+          return await mapAssistant(request,env,user.email,url.pathname.endsWith('/keys'));
+        if(request.method==='GET'&&url.pathname==='/api/globe/atlas/stats')return await atlasStats(request,env.ASSETS);
         if(request.method==='GET'&&url.pathname==='/api/globe/atlas/species')return await speciesDetails(request);
         if(request.method==='GET'&&url.pathname==='/api/globe/atlas/records')return await atlasRecords(request);
         if(request.method==='GET'&&url.pathname.startsWith('/api/globe/atlas/'))return await atlasData(request,ctx);
@@ -653,6 +528,10 @@ export default {
         if(request.method==='GET'&&url.pathname==='/api/globe/search')return await searchPlaces(request,env.MAIL_DB,await digest(user.email));
         if(request.method==='GET'&&url.pathname==='/api/globe/city-points')return await visibleCityWeather(request,env.MAIL_DB,await digest(user.email));
         if(request.method==='GET'&&url.pathname==='/api/globe/cities')return await cityWeather(env.MAIL_DB);
+        if(request.method==='GET'&&url.pathname==='/api/globe/hourly')return hourResponse(request,env.MAIL_DB,await digest(user.email));
+        if(request.method==='GET'&&url.pathname==='/api/globe/wind')return await detailedWind(request,env.MAIL_DB,await digest(user.email),ctx);
+        if(request.method==='GET'&&url.pathname==='/api/globe/forecast')return url.searchParams.has('at')?
+          await timedForecast(request,env.MAIL_DB,await digest(user.email),ctx):await forecastBlock(request,env.MAIL_DB,ctx);
         if(request.method==='GET'&&url.pathname==='/api/globe/weather')return await weatherGrid(request,env.MAIL_DB);
         if(request.method==='GET'&&url.pathname==='/api/globe/tile')return await weatherTile(request,env.MAIL_DB,await digest(user.email));
         if(request.method==='GET'&&url.pathname==='/api/globe/point')return await weatherPoint(request,env.MAIL_DB,await digest(user.email));
@@ -686,15 +565,30 @@ export default {
       }
     }
 
+    if(request.method==='GET'&&url.pathname==='/api/observatory/hourly'){
+      const scope=await digest('forecast/'+Math.floor(Date.now()/86400000)+'/'+(request.headers.get('CF-Connecting-IP')||'guest'));
+      return hourResponse(request,env.MAIL_DB,scope,true);
+    }
+    if(request.method==='GET'&&url.pathname==='/api/observatory/conditions')return conditionsResponse(request,env.MAIL_DB,ctx);
+    if(request.method==='GET'&&url.pathname==='/api/observatory/weather')return stationResponse(request,env.MAIL_DB,ctx);
     if (request.method === "GET" && url.pathname === "/api/dashboard") {
       try {
-        const data = await getDashboard();
-        return Response.json(data, {
+        // This feed is public and independent of cookies. Never cache a session response.
+        const key = new Request(url.origin + "/api/dashboard");
+        const edge = caches.default;
+        const hit = await edge.match(key).catch(()=>undefined);
+        if (hit) return hit;
+        const data = await getDashboard(env.MAIL_DB);
+        const dashboard = Response.json(data, {
           headers: {
             "Cache-Control": "public, max-age=30",
             "Access-Control-Allow-Origin": "*",
           },
         });
+        if (!data.errors.length && Date.now()-Date.parse(data.updatedAt)<15000) {
+          ctx.waitUntil(edge.put(key,dashboard.clone()).catch(()=>{}));
+        }
+        return dashboard;
       } catch (e) {
         return Response.json(
           {
@@ -724,53 +618,7 @@ export default {
       }
     }
 
-    if (request.method === "GET" && url.pathname === "/api/starlink") {
-      try {
-        const data = await getStarlinkCatalog(url.origin);
-        const includeTles = url.searchParams.get("tles") !== "0";
-        const maxRaw = Number(url.searchParams.get("max") || "2200");
-        const max = Number.isFinite(maxRaw)
-          ? Math.min(8000, Math.max(200, Math.floor(maxRaw)))
-          : 2200;
-        let tles = includeTles ? data.tles : ([] as StarlinkTlePair[]);
-        let drawn = tles.length;
-        if (includeTles && tles.length > max) {
-          const step = Math.ceil(tles.length / max);
-          const thin: StarlinkTlePair[] = [];
-          for (let i = 0; i < tles.length && thin.length < max; i += step) {
-            thin.push(tles[i]!);
-          }
-          tles = thin;
-          drawn = thin.length;
-        }
-        const body = {
-          ok: true as const,
-          count: data.count,
-          drawn,
-          source: data.source,
-          fetchedAt: data.fetchedAt,
-          catalogUrl: data.catalogUrl,
-          note: includeTles
-            ? `${data.note}; response thinned to ${drawn} for globe Points`
-            : data.note,
-          tles,
-        };
-        return Response.json(body, {
-          headers: {
-            "Cache-Control": "public, max-age=600",
-            "Access-Control-Allow-Origin": "*",
-          },
-        });
-      } catch (e) {
-        return Response.json(
-          { ok: false, error: String(e) },
-          {
-            status: 502,
-            headers: { "Access-Control-Allow-Origin": "*" },
-          },
-        );
-      }
-    }
+    if(request.method==='GET'&&url.pathname==='/api/starlink')return starlinkResponse(request,env.MAIL_DB,ctx,env.ASSETS);
 
     return (
       (await routePartykitRequest(request, { ...env })) ||
