@@ -61,6 +61,26 @@ test('county guide and verified exceptions stay attached to the correct GeoNames
   assert.equal(profile(184745)[8],'内罗毕郡');
   assert.deepEqual(ids('Fujimino'),[11611220]);
   assert.equal(profile(6822159),undefined);
+  assert.deepEqual(profile(11611220).slice(4,10),['prefecture',5,114441,'Asia/Tokyo','埼玉县','']);
+  assert.deepEqual(profile(1856544).slice(4,10),['county',7,31390,'Asia/Tokyo','埼玉县','入间郡']);
+  assert.equal(profile(1856560)[0],'Morohongō');
+  assert.equal(profile(1856560)[6],0);
+  assert.equal(profile(1857379)[9],'下都贺郡');
+  assert.equal(profile(1850746)[9],'佐波郡');
+});
+test('reviewed townships, districts and former towns retain their own names and search aliases',()=>{
+  for(const [alias,label,id] of [
+    ['Jiuhe','九河白族乡',1530721213],['Fazhanhe','发展河哈尼族乡',1530828201],
+    ['Shaochang Zhen','邵厂',1895856],['Shuyuan Zhen','书院镇',1794310],
+    ['One Tree Hill','独木山',1882712],['富士见野','富士见野市',11611220],
+  ] as const){
+    assert.equal(profile(id)[0],label);
+    assert.ok(ids(alias).includes(id),alias);
+  }
+  for(const id of [7525002,7525003,12358572,12358503])assert.equal(profile(id),undefined);
+  assert.equal(profile(6975018)[3],'四川省 · 成都市 · 崇州市 · 观胜镇');
+  assert.equal(profile(6997559)[3],'四川省 · 乐山市 · 夹江县 · 木城镇');
+  assert.equal(profile(1807529)[3],'上海市 · 嘉定区 · 安亭镇');
 });
 
 

@@ -8,7 +8,7 @@ from scripts.gazetteer import sync, fetch_villages, villages
 from scripts.gazetteer.authorities import DATA, read_tsv, sha, check_label, parse_nbs
 from scripts.gazetteer.china import China, crosswalk, hierarchy, GROUPS, WRAPPERS
 from scripts.gazetteer.reviews import Reviews
-from scripts.gazetteer.settlements import Settlements
+from scripts.gazetteer.settlements import Settlements, reviewed_short_name
 
 
 class Catalogue(unittest.TestCase):
@@ -101,6 +101,16 @@ class Catalogue(unittest.TestCase):
         for field in ('country','lat','lon','zh','parent','role','rank','original','aliases'):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError,'Changed reviewed'):
                 reviewed.check({**row, field:row[field]+'x'})
+
+    def test_short_township_alias_requires_both_suffixes_and_a_reviewed_id(self):
+        self.assertEqual(reviewed_short_name('九河白族乡','jiuhebaizu'),('九河','jiuhe'))
+        self.assertEqual(reviewed_short_name('九河乡','jiuhebaizu'),('',''))
+        self.assertEqual(reviewed_short_name('九河白族乡','jiuhewazu'),('',''))
+        self.assertEqual(reviewed_short_name('白族乡','baizu'),('',''))
+        selected=Settlements(self.cn).review
+        self.assertEqual(selected[12358572]['code'],'530721213')
+        self.assertEqual(selected[12358503]['code'],'530828201')
+        self.assertNotIn(6824889,selected)  # 通红 is missing part of the stem 通红甸
 
     def test_settlement_alias_preserves_admin_identity_and_population(self):
         settlements = Settlements(self.cn)

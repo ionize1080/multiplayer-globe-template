@@ -8,6 +8,7 @@ id	zone	region	county	type	updated	country	original	lon	lat
 1853021	Asia/Tokyo	神奈川县	Kōza-gun	ADM3	2024-01-09	JP	Samukawa Machi	139.384188	35.372963
 1855696	Asia/Tokyo	埼玉县	Hiki-gun	ADM3	2017-04-07	JP	Namegawa-machi	139.360919	36.065990
 1856229	Asia/Tokyo	静冈县	Suntō-gun	ADM3	2023-12-11	JP	Nagaizumi Chō	138.897258	35.137712
+1856544	Asia/Tokyo	埼玉县	Iruma-gun	ADM3	2024-02-08	JP	Moroyama Machi	139.315954	35.941596
 1903192	Asia/Shanghai			PPL	2021-09-20	CN	Heilinpu	102.65333	25.065
 1909718	Asia/Shanghai			PPL	2021-09-20	CN	Longquan	102.75472	25.11417
 2111741	Asia/Tokyo	茨城县		ADM2	2021-01-21	JP	Naka-shi	140.486726	36.457424

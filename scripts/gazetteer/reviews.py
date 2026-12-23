@@ -6,7 +6,12 @@ from .authorities import DATA, read_tsv
 
 # Unresolved duplicate of Fujimino, placed inside Kawagoe. Keep the upstream
 # record for review. The municipal seat (11611220) is on the correct side.
-WITHHELD = {6822159: ('JP','Fujimino')}
+WITHHELD = {
+    6822159: ('JP','Fujimino'),
+    # Shanghai. These two duplicates lie within 60 m of the same namesake.
+    7525002: ('CN','Shaochang Zhen'),  # 邵厂, 1895856 under 四团镇
+    7525003: ('CN','Shuyuan Zhen'),    # 书院镇, 1794310 (NBS 310115142)
+}
 SEARCH_EXCLUSIONS = {9931406,1791621,1815463}
 
 def verified_rows(directory, name):

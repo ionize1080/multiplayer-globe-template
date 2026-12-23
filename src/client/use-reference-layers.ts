@@ -1,4 +1,5 @@
 import {cityVersion} from './city-version';
+import {referencePage} from './reference-page';
 import {cameraMotion} from './camera-motion';
 import {visibleRectangle} from './visible-rectangle';
 import {useEffect,useRef,useState,type RefObject} from 'react';
@@ -24,7 +25,7 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
     const json=async<T,>(path:string):Promise<T>=>{
       const cached=payloads.current.get(path);if(cached)return cached as T;
       const running=pending.current.get(path);if(running)return running as Promise<T>;
-      const task=(async()=>{const response=await fetch(path);if(!response.ok)throw Error('Reference data unavailable');const value=await response.json();payloads.current.delete(path);payloads.current.set(path,value);while(payloads.current.size>24)payloads.current.delete(payloads.current.keys().next().value!);return value;})();
+      const task=(async()=>{const value=await referencePage<T>(path);payloads.current.delete(path);payloads.current.set(path,value);while(payloads.current.size>24)payloads.current.delete(payloads.current.keys().next().value!);return value;})();
       pending.current.set(path,task);try{return await task;}finally{pending.current.delete(path);}
     };
     async function update(id:number){
@@ -66,7 +67,7 @@ export function useReferenceLayers(viewer:RefObject<Viewer>,ready:boolean,bounda
             const key=keys[index++];let loaded=chunks.current.get(key);
             if(!loaded){loaded={};chunks.current.set(key,loaded);}else{chunks.current.delete(key);chunks.current.set(key,loaded);}
             if(labels&&!loaded.labels){const places=await json<Place[]>(`/data/reference/${key}.places.json`+cityVersion);if(!active())return;loaded.labels=makeLabels(places);await v!.dataSources.add(loaded.labels);layout();sync();}
-            if(boundaries&&!loaded.lines){const payload=await json<object>(`/data/reference/${key}.json`);if(!active())return;
+            if(boundaries&&!loaded.lines){const payload=await json<object>(`/data/reference/${key}.json`+cityVersion);if(!active())return;
               const lines=await C.GeoJsonDataSource.load(payload,{stroke:C.Color.fromCssColorString('#dce9f3'),strokeWidth:1.1,clampToGround:false});if(!active())return;
               for(const entity of lines.entities.values)if(entity.polyline&&entity.properties?.kind?.getValue()==='province')entity.polyline.material=new C.ColorMaterialProperty(C.Color.fromCssColorString('#a6c2d8').withAlpha(.65));
               loaded.lines=lines;await v!.dataSources.add(lines);sync();

@@ -10,7 +10,7 @@
         "cities500.zip": "61bbb724c76d0935411b247538c2282ccb5141b4a42cf534500418e83b78e1f0"
       },
       "output": "context.tsv",
-      "sha256": "d980b453b7f326cb01a044301967715e56efb7d2307eb0a096d59180823e69fd"
+      "sha256": "2dae1a7d327935beff40e140c914e839d89857e0674ec7c1c0087f6d98d689ef"
     },
     "mca": {
       "authority": "https://dmfw.mca.gov.cn/",

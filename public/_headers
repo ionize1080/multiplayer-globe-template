@@ -11,3 +11,8 @@
   Cache-Control: public, max-age=86400
 /favicon.svg
   Cache-Control: public, max-age=86400
+
+# The application appends the gazetteer revision to all reference pages.
+# Keep a bounded window for people visiting a raw file without its revision.
+/data/reference/*
+  Cache-Control: public, max-age=3600

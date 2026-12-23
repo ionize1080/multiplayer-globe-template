@@ -1,12 +1,21 @@
 id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 2394819	BJ	Cotonou	6.36536	2.41833	科托努		government	3		科托努	https://www.fmprc.gov.cn/web/gjhdq_676201/gj_676203/fz_677316/1206_677414/1206x0_677416/
 3911925	BO	La Paz	-16.5	-68.15	拉巴斯		government	2		拉巴斯	https://bo.china-embassy.gov.cn/zbgx_0/blwygk/202607/t20260725_11992020.htm
+1807529	CN	Huangdu	31.27672	121.20777	黄渡	上海市 · 嘉定区 · 安亭镇	local	10	黄渡社区|黄渡镇	黄渡	https://www.shanghai.gov.cn/nw17239/20261202/deb7b39a549b47e7828c8cf0d587c719.html
+1895856	CN	Shaochang	30.9083	121.75345	邵厂	上海市 · 奉贤区 · 四团镇	local	10	邵厂社区|邵厂镇|Shaochang Zhen	邵厂	https://www.shanghai.gov.cn/fxqywjy/20241014/4192687cc257457b8d561e604ed6d3a8.html
+6824190	CN	Jiujie	24.11367	102.68678	九街	云南省 · 玉溪市 · 通海县 · 九龙街道	local	10	九街社区|九街镇	九街	https://www.tonghai.gov.cn/u/cms/thxzfxxgk/202406/28162144dt1e.pdf#page=3
 6824985	CN	Zijun	24.9555	102.77264	子君	云南省 · 昆明市 · 官渡区 · 矣六街道	local	10		子君	https://www.kunming.cn/news/upload/resources/file/2024/05/30/1630179.pdf#page=1
+6824989	CN	Xiaowangjiaying	24.91265	102.79156	小王家营	云南省 · 昆明市 · 呈贡区 · 斗南街道	local	10	小王家营村	小王家营	https://www.ccgp.gov.cn/cggg/zygg/gkzb/202605/t20260511_26543330.htm
 6825173	CN	Yangfu	24.9727	102.785	羊甫	云南省 · 昆明市 · 官渡区 · 小板桥街道	local	10		羊甫	https://scjgj.sc.gov.cn/scjgj/c104536/2021/9/3/5f7a66884bce48f2bf2c9c04bccdf992/files/f47eb13a539c4c4495e0151eaea5677f.pdf#page=14
+6825232	CN	Weize	24.70772	103.40501	维则	云南省 · 昆明市 · 石林彝族自治县 · 长湖镇	local	10	维则村	维则	https://www.ynrd.gov.cn/html/2026/daibiaofengcai_1125/4048064.html?show=2025new
 6958997	CN	Liuli	30.60008	104.09239	琉璃	四川省 · 成都市 · 锦江区 · 锦华路街道	local	10		琉璃	https://cdvcg.cdcyjt.com/news_details.thtml?cid=32814&t=1065
 6959006	CN	Shengdeng	30.68366	104.12824	圣灯	四川省 · 成都市 · 成华区 · 二仙桥街道	local	10		圣灯	https://cbgc.scol.com.cn/news/7871114
 6959011	CN	Dongzikou	30.72369	104.05228	洞子口	四川省 · 成都市 · 金牛区 · 沙河源街道	local	10		洞子口	https://www.sport.gov.cn/rlzx/n14894/c24432329/content.html
 6959197	CN	Dongpo	30.67066	103.97889	东坡	四川省 · 成都市 · 青羊区	local	10		东坡	https://www.sport.gov.cn/n4/n264/n15336/c25074025/content.html
+6975018	CN	Zitong	30.7502	103.69657	梓潼	四川省 · 成都市 · 崇州市 · 观胜镇	local	10	梓潼镇	梓潼	https://www.xzqh.org/show/china/2019/51/510184.html
+6997559	CN	Nan’an	29.78347	103.49379	南安	四川省 · 乐山市 · 夹江县 · 木城镇	local	10	南安乡	南安	https://www.jiajiang.gov.cn/jjx/gfxwj/2022022815331133623100000.html
+7524999	CN	Pingan	30.89973	121.72595	平安	上海市 · 奉贤区 · 四团镇	local	10	平安社区|平安镇	平安	https://www.shanghai.gov.cn/fxqywjy/20241014/4192687cc257457b8d561e604ed6d3a8.html
+7525001	CN	Qianxu Zhen	30.77672	121.24194	钱圩	上海市 · 金山区 · 金山卫镇	local	10	钱圩社区|钱圩镇|Qianxu	钱圩	https://ghzyj.sh.gov.cn/cmsres/85/85c01d3430e64324a44886803fa883f2/3d8d5b29792ee41ea3839e0f0cfd7db8.pdf#page=25
 8540500	CN	Malu	31.3765	121.2939	马陆	上海市 · 嘉定区	local	11		马陆	https://english.jiading.gov.cn/2026-06/17/c_1181663.htm
 10016110	CN	Luoya	24.9584	102.732	罗衙	云南省 · 昆明市 · 官渡区 · 官渡街道	local	10		罗衙	https://www.hh.gov.cn/virtual_attach_file.vsb?afc=NUmUT8o7CboRrRLt8WfLlCsn7CPMRvjPU8lboz7so7-PMNl0gihFp2hmCIa0nShknSyZM1y4UmGPozLsLlCYM4L4MmfVM4LiUlnkMzWRL8nFL4nRnNMfL4MFoRNDMRGJv2ntuDlhgjfNQmOeo4xwqdXYp5XtgDTJQty0LzNDMzLYg49sMzNiL1bw62w8c#page=4
 10016111	CN	Guangwei	24.9584	102.783	广卫	云南省 · 昆明市 · 官渡区 · 矣六街道	local	10		广卫	https://www.kunming.cn/news/c/2020-07-22/13006326.shtml
@@ -25,12 +34,16 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 1848243	JP	Yorii	36.11567	139.19429	寄居町		county	7	寄居	寄居町	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
 1849186	JP	Urayasu	35.65879	139.90055	浦安市		city	6	浦安	浦安市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
 1850693	JP	Tanashichō	35.72922	139.53813	田无町	东京都 · 西东京市	district	9		田无町	https://www.gotokyo.org/cn/spot/504/index.html
+1850746	JP	Tamamura	36.3	139.11667	玉村町		county	7	玉村	玉村町	https://www.nta.go.jp/about/organization/kantoshinetsu/sake/sake_breweries_map/pdf/wine_c_kan/wine_c_kan.pdf#page=1
 1852347	JP	Shimodate	36.3	139.98333	下馆	茨城县 · 筑西市	district	9		下馆	https://visit.ibarakiguide.jp/zh-hans/column/28897/
 1853021	JP	Samukawa Machi	35.372963	139.384188	寒川町		county	7	寒川	寒川町	https://www.pref.kanagawa.jp/osirase/0602/feelshonan/sc/sightseeing/1058/index.html
 1855696	JP	Namegawa-machi	36.065990	139.360919	滑川町		county	7	滑川	滑川町	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
 1856112	JP	Nagatachō	35.67937	139.74009	永田町	东京都 · 千代田区	district	11		永田町	https://www.gotokyo.org/cn/spot/514/index.html
 1856229	JP	Nagaizumi Chō	35.137712	138.897258	长泉町		county	7	长泉	长泉町	https://shizuoka-gastronomy.jp/zh-CN/area-guide/nagaizumi/
 1856367	JP	Musashino	35.70611	139.55944	武藏野市		prefecture	5	武藏野	武藏野市	https://www.city.musashino.lg.jp/_res/projects/default_project/_page_/001/007/047/Chinese.pdf#page=1
+1856544	JP	Moroyama Machi	35.941596	139.315954	毛吕山町		county	7	毛吕山|毛呂山町	毛吕山町	https://www.nta.go.jp/about/organization/kantoshinetsu/sake/sake_breweries_map/pdf/wine_c_kan/wine_c_kan.pdf#page=1
+1856560	JP	Morohongō	35.93556	139.30444		埼玉县 · 毛吕山町	local	10	毛呂本郷		https://www.post.japanpost.jp/cgi-zip/zipcode.php?city=1113260&id=41596&pref=11
+1857379	JP	Mibu	36.41667	139.8	壬生町		county	7	壬生	壬生町	https://www.nta.go.jp/about/organization/kantoshinetsu/sake/sake_breweries_map/pdf/wine_c_kan/wine_c_kan.pdf#page=1
 1858286	JP	Kurihama	35.22796	139.70212	久里滨	神奈川县 · 横须贺市	district	9		久里滨	https://visitkanagawa.jp/sc/destination/yokosuka-kurihama-flower-park/225
 1860748	JP	Kashima-shi	35.96536	140.64474	鹿嶋市		prefecture	6	鹿嶋|Kashima	鹿嶋市	https://visit.ibarakiguide.jp/zh-hans/sightseeing/22730/
 1861978	JP	Ichigaya-honmurachō	35.69437	139.72857	市谷本村町	东京都 · 新宿区	district	10		市谷本村町	https://www.nids.mod.go.jp/publication/chinareport/pdf/china_report_CN_web_2025_A01.pdf#page=88
@@ -65,7 +78,7 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 10642464	JP	Nakatogari	35.13526	138.9028		静冈县 · 长泉町	local	10			https://www.town.nagaizumi.lg.jp/about_town/4/index.html
 10866695	JP	Motoyoyogichō	35.67192	139.68511	元代代木町	东京都 · 涩谷区	district	10		元代代木町	https://www.gotokyo.org/cn/new-and-now/new-and-trending/230925/topics.html
 10979195	JP	Matsubushi	35.91898	139.81128	松伏町		county	7	松伏	松伏町	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
-11611220	JP	Fujimino	35.86142	139.51532			prefecture	6	ふじみ野市|ふじみ野		https://www.pref.saitama.lg.jp/documents/224855/2026c_all.pdf#page=102
+11611220	JP	Fujimino	35.86142	139.51532	富士见野市		prefecture	5	ふじみ野市|ふじみ野|富士见野	富士见野市	https://www.nta.go.jp/about/organization/kantoshinetsu/sake/sake_breweries_map/pdf/wine_c_kan/wine_c_kan.pdf#page=1
 11611661	JP	Fukaya	36.1771	139.26029	深谷市		prefecture	5	深谷	深谷市	https://www.pref.saitama.lg.jp/documents/224855/2026c14.pdf#page=1
 11612454	JP	Minamibōsō	35.03126	139.92651	南房总市		prefecture	7	南房总	南房总市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
 11612455	JP	Ōamishirasato	35.51183	140.35257	大网白里市		prefecture	7	大网白里	大网白里市	https://www.pref.chiba.lg.jp/chinese/government/municipalities.html
@@ -85,6 +98,7 @@ id	country	original	lat	lon	zh	parent	role	rank	aliases	attested	source_url
 2022890	RU	Khabarovsk	48.46204	135.0971	哈巴罗夫斯克		regional	3		哈巴罗夫斯克	https://wb.weihai.gov.cn/art/2025/11/28/art_13549_5977748.html
 2122104	RU	Petropavlovsk-Kamchatsky	53.06393	158.62751	堪察加彼得罗巴甫洛夫斯克		regional	4		堪察加彼得罗巴甫洛夫斯克	https://jt.hlj.gov.cn/jt/c105090/202610/c00_31987877.shtml
 1882118	SG	Tanglin Halt	1.30139	103.7975	东陵福	新加坡	district	9		东陵福	https://www.pmo.gov.sg/newsroom/national-day-rally-2012-chinese/
+1882712	SG	One Tree Hill	1.30167	103.82694	独木山		district	10		独木山	https://www.nationalgallery.sg/content/dam/whats-on/exhibitions/diplomacy-and-desire-basoeki-abdullah-in-singapore/Dalam%20SEA_Exhibition%20Content_%E4%B8%AD%E6%96%87.pdf#page=1
 935048	SZ	Lobamba	-26.46667	31.2	洛班巴		government	5		洛班巴	https://www.moj.gov.tw/media/26753/111%E5%B9%B4%E5%BA%A6%E5%96%AE%E4%BD%8D%E6%B1%BA%E7%AE%97-pdf%E6%AA%94.pdf?mediaDL=true#page=169
 601734	TM	Daşoguz	41.83625	59.96661	达绍古兹		regional	4		达绍古兹	https://www.gdqy.gov.cn/attachment/0/23/23988/1330915.pdf#page=32
 5322553	US	Agoura Hills	34.13639	-118.77453	阿古拉山	美国 · 加利福尼亚州	city	8		阿古拉山	https://file.lacounty.gov/SDSInter/lac/1179417_GuidetoCountyServices-SCH-FINAL.pdf#page=11

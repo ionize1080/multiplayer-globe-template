@@ -72,7 +72,14 @@ cn=China()
 settlements=Settlements(cn)
 reviews=Reviews()
 notes=read(DATA/'notes.json')
-metadata={int(r['id']):(r['zone'],r['region'],r['county'],r['type']) for r in read_tsv(DATA/'context.tsv')}
+metadata={}
+for entry in read_tsv(DATA/'context.tsv'):
+    gid=int(entry['id'])
+    if gid in reviews.seats:
+        reviews.check_context(entry)
+        if not entry['region']:raise ValueError(f'Missing municipal region at {gid}')
+    metadata[gid]=(entry['zone'],entry['region'],entry['county'],entry['type'])
+if not reviews.seats.keys()<=metadata.keys():raise ValueError('Missing reviewed municipal context')
 # Hand-reviewed corrections precede the administrative fields from GeoNames.
 def context(gid,country,existing,original,label,role):
     zone,region,county,typ=metadata.get(gid,('','','',''))

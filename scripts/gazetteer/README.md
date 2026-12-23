@@ -46,7 +46,7 @@ npm run places:stage -- nbs mca wikidata geonames
 ## 记录人工校订
 
 - `data/name-reviews.tsv` 保存地点 ID、原文、国家、坐标、中文、上级、角色、等级、别名及证据链接。核实后与 world.tsv 同步修改。行政区译名另记入 `data/admin-reviews.tsv`，保留所属国家和上级。仅有读音或机器翻译时继续显示英文或原文。证据不足的同名异地由 `reviews.py` 单独管理。
-- `data/settlement-links.tsv` 只记录逐一核实的乡镇别名。编译时校验 GeoNames 类型、拼音、上级、坐标距离及已知中文别名。保留统计点位、等级和行政名称，接入居民点人口与原文检索。新增地点、不同上级、拆并或迁址时重新检查关联。同名县、镇和街道可以共存。
+- `data/settlement-links.tsv` 只记录逐一核实的乡镇别名。编译时校验 GeoNames 类型、拼音、上级、坐标距离及已知中文别名。保留统计点位、等级和行政名称，接入居民点人口与原文检索。新增地点、不同上级、拆并或迁址时重新检查关联。同名县、镇和街道可以共存。已核实的民族乡简称须同时满足中文后缀、拼音后缀和关联表中的地点 ID。例如 Jiuhe 对应九河白族乡。仅凭拼音前缀不予合并。
 - 暂无可靠坐标的代码可检索，地图不画虚构点。省市县乡各级覆盖情况见 `public/data/reference/geonames-source.json` 和 [地名资料页](https://ionize.club/data/places.html)。
 
 ## 复核村级坐标证据

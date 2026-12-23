@@ -1,5 +1,6 @@
 import {flatView} from './geographic-view';
 import {cityVersion} from './city-version';
+import {loadCityPages,referencePage} from './reference-page';
 import {cameraMotion} from './camera-motion';
 import {flushSync} from 'react-dom';
 import {useCityTemperatures} from './use-city-temperatures';
@@ -17,6 +18,7 @@ const panels='.ai-launch,.map-compass,.explorer-search,.city-search-results,.div
 
 export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onExpired,selectedWeather,focus,field,layer,forecast=false,showValues=true,density='standard'}:{field:ReadingField;layer?:MapReadings;focus?:{lat:number;lon:number}|null;estimate?:(lat:number,lon:number)=>number|null;onProgress:(progress:string)=>void;density?:PlaceDensity;forecast?:boolean;showValues?:boolean;selectedWeather?:NativeWeatherPoint|null;viewer:RefObject<Viewer>;ready:boolean;enabled:boolean;onPick:(p:City,reading?:NativeWeatherPoint["weather"])=>void;onExpired:()=>void}){
  const [regional,setRegional]=useState<CityPlace[]>([]);const cache=useRef(new Map<string,CityPlace[]>());const pending=useRef(new Map<string,Promise<CityPlace[]>>());const manifest=useRef<CityTiles|null>(null);
+ const geometry=useRef(new WeakMap<City,{city:City;world:import('cesium').Cartesian3;width:number}>());
  const committed=useRef<Placed[]>([]),labelLayer=useRef<HTMLDivElement>(null);
  const [placed,setPlaced]=useState<Placed[]>([]),[note,setNote]=useState('');
  React.useLayoutEffect(()=>{committed.current=placed;},[placed]);
@@ -26,10 +28,9 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
    if(hit){cache.current.delete(key);cache.current.set(key,hit);return hit;}
    const running=pending.current.get(key);if(running)return running;
    const local=key.startsWith('towns/');
-   const task=fetch('/data/reference/'+key+(local?'.json':'.places.json')+cityVersion).then(async r=>{
-     if(!r.ok)throw Error();
-     if(!local)return await r.json() as City[];
-     const rows=await r.json() as [string,number,number,number,number,number,Pick<City,'country'|'local'|'parent'|'role'>?][];
+   const task=referencePage('/data/reference/'+key+(local?'.json':'.places.json')+cityVersion,local?'auto':'high').then(payload=>{
+     if(!local)return payload as City[];
+     const rows=payload as [string,number,number,number,number,number,Pick<City,'country'|'local'|'parent'|'role'>?][];
      return rows.map(([name,lon,lat,population,rank,id,meta])=>({name,lon,lat,population,rank,id,...meta}));
    }).then(rows=>{
      cache.current.set(key,rows);
@@ -48,29 +49,29 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
      if(!rect||maxRank<=4){setRegional(old=>old.length?[]:old);setNote('');return;}
      const bounds={west:C.Math.toDegrees(rect.west),east:C.Math.toDegrees(rect.east),south:C.Math.toDegrees(rect.south),north:C.Math.toDegrees(rect.north)};
      if(!manifest.current){
-       const r=await fetch('/data/reference/index.json'+cityVersion);
-       if(!r.ok)throw Error();
-       manifest.current=await r.json() as CityTiles;
+       manifest.current=await referencePage<CityTiles>('/data/reference/index.json'+cityVersion,'high');
      }
      if(stopped||id!==sequence)return;
      const needed=visibleCityTiles(bounds,maxRank,manifest.current);
      if(!needed.length){setRegional(old=>old.length?[]:old);return;}
      // Keep a small margin for panning. Skip off-screen rows before projection.
      const apply=()=>{
+       if(stopped||id!==sequence)return;
        const east=bounds.east<bounds.west?bounds.east+360:bounds.east;
        const dx=Math.max(.2,(east-bounds.west)*.3),dy=Math.max(.2,(bounds.north-bounds.south)*.3);
-       setRegional(needed.flatMap(k=>(cache.current.get(k)||[]).filter(p=>{
+       const next=needed.flatMap(k=>(cache.current.get(k)||[]).filter(p=>{
          if(p.rank>maxRank||p.lat<bounds.south-dy||p.lat>bounds.north+dy)return false;
          const x=p.lon<bounds.west-dx?p.lon+360:p.lon>east+dx?p.lon-360:p.lon;
          return x>=bounds.west-dx&&x<=east+dx;
-       })));
+       }));
+       setRegional(old=>old.length===next.length&&next.every((p,i)=>old[i]===p)?old:next);
        v.scene.requestRender();
      };
      const missing=needed.filter(k=>!cache.current.has(k));
-     if(missing.length&&missing.length<needed.length)apply();
-     const rows=await Promise.allSettled(needed.map(load));
+     if(missing.length&&missing.length<needed.length&&missing.some(k=>!k.startsWith('towns/')))apply();
+     const partial=await loadCityPages(needed,load,apply);
      if(!stopped&&id===sequence){
-       setNote(rows.some(r=>r.status==='rejected')?'部分城市名称暂不可用':'');
+       setNote(partial?'部分城市名称暂不可用':'');
        apply();
      }
    }catch{if(!stopped&&id===sequence)setNote('部分城市名称暂不可用，已保留现有地名');}
@@ -105,10 +106,14 @@ export function CityWeather({estimate,onProgress,viewer,ready,enabled,onPick,onE
    void import('cesium').then(C=>{
      if(stopped)return;
      const canvas=v.scene.canvas, map=v.container.closest('.explorer-map')!;
-     const candidates=allCities.map(city=>({
-       city, world:C.Cartesian3.fromDegrees(city.lon,city.lat),
-       width:Math.min(140,Array.from(city.name).reduce((n,c)=>n+(c.charCodeAt(0)<128?8:city.rank<=1?15:13),0))
-     }));
+     const candidates=allCities.map(city=>{
+       const hit=geometry.current.get(city);
+       if(hit)return hit;
+       const item={city,world:C.Cartesian3.fromDegrees(city.lon,city.lat),
+         width:Math.min(140,Array.from(city.name).reduce((n,c)=>n+(c.charCodeAt(0)<128?8:city.rank<=1?15:13),0))};
+       geometry.current.set(city,item);
+       return item;
+     });
      const lastView=new C.Matrix4(),lastProjection=new C.Matrix4();
      let dirty=true;
      let flying=movingRef.current;

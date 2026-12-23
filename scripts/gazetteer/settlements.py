@@ -7,6 +7,26 @@ from .china import town_name
 DIRECT = {'50':'33','31':'23','12':'28','11':'22'}
 
 
+# A few reviewed aliases omit the descriptor of an ethnic township.
+# Match the complete Chinese suffix and its complete Latin counterpart.
+# Only rows explicitly linked in settlement-links.tsv are eligible.
+TOWNSHIP_SUFFIXES = {
+    '佤族': 'wazu', '白族': 'baizu', '哈尼族': 'hanizu', '土家族': 'tujiazu',
+    '畲族少数民族': 'shezushaoshuminzu', '回族': 'huizu', '朝鲜族': 'chaoxianzu',
+    '朝鲜族满族': 'chaoxianzumanzu', '瑶族水族': 'yaozushuizu', '塔吉克族': 'tajikezu',
+}
+
+
+def reviewed_short_name(label, roman):
+    if label.endswith('乡'):
+        for suffix, transcription in TOWNSHIP_SUFFIXES.items():
+            if label.endswith(suffix+'乡') and roman.endswith(transcription):
+                stem = label[:-len(suffix)-1]
+                if len(stem) >= 2:
+                    return stem, roman[:-len(transcription)]
+    return '', ''
+
+
 class Settlements:
     def __init__(self, china, directory=DATA):
         self.review = {}
@@ -21,13 +41,14 @@ class Settlements:
                 raise ValueError(f'Check prefecture identity {gid}')
             roman = re.sub('[^a-z]','',row['original'].lower())
             names = china.pinyin[code]
-            if not roman or roman not in (names['full'], names['short']):
+            stem, abbreviation = reviewed_short_name(row['name'], names['short'])
+            if not roman or roman not in (names['full'], names['short'], abbreviation):
                 raise ValueError(f'Check romanized township {gid}')
             location = china.extra[code]
             distance = km(float(row['lon']),float(row['lat']),float(location['lon']),float(location['lat']))
             label = town_name(row['name'])
             short = re.sub('(乡|镇|街道|地区|苏木)$','',label)
-            supported = bool({label,short,row['name']} & set(row['alternate'].split('|')))
+            supported = bool(({label,short,row['name'],stem} - {''}) & set(row['alternate'].split('|')))
             if (row['type'] not in ('PPLA4','PPL') or distance > (1.5 if row['type']=='PPLA4' else 1.25)
                     or row['alternate'] and not supported
                     or row['type']=='PPL' and not supported and code[:2] not in ('53','51')):

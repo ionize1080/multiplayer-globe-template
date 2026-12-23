@@ -39111,7 +39111,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 1807517	CN	Lizhai	Lizhai		local			120.19771	28.39128	0	local	11	
 1807518	CN	Huangfang	Huangfang	黄坊乡	admin	350430202	福建省 · 三明市 · 建宁县	116.87919	26.97969	0	town	10	黄坊|huangfangxiang
 1807520	CN	Huangduobu	Huangduobu	黄铎堡镇	admin	640402108	宁夏回族自治区 · 固原市 · 原州区	106.06617	36.30678	0	town	9	
-1807529	CN	Huangdu	Huangdu		local			121.20777	31.27672	0	local	11	
+1807529	CN	Huangdu	Huangdu	黄渡	review		上海市 · 嘉定区 · 安亭镇	121.20777	31.27672	0	local	10	黄渡社区|黄渡镇
 1807531	CN	Huangdu	Huangdu	黄都镇	admin	520326102	贵州省 · 遵义市 · 务川仡佬族苗族自治县	107.74432	28.40319	0	town	9	
 1807540	CN	Huangdao	Huangdao	黄道镇	admin	410425107	河南省 · 平顶山市 · 郏县	113.15907	34.06787	0	town	9	黄道|huangdaozhen
 1807544	CN	Daxing	Daxing	大兴区	admin	110115	北京市	116.32693	39.74025	104904	district	8	大兴|daxingqu
@@ -41360,7 +41360,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 1895535	CN	Guyi	Guyi	古驿镇	admin	420607104	湖北省 · 襄阳市 · 襄州区	112.22994	32.26199	0	town	9	古驿|guyizhen
 1895536	CN	Zhangjiaji	Zhangjiaji	张家集镇	admin	420607108	湖北省 · 襄阳市 · 襄州区	112.43662	32.10424	0	town	9	张家集|zhangjiajizhen
 1895544	CN	Xiaolin	Xiaolin	小林镇	admin	421321105	湖北省 · 随州市 · 随县	113.72201	32.31462	0	town	9	
-1895856	CN	Shaochang	Shaochang		local			121.75345	30.9083	0	local	11	
+1895856	CN	Shaochang	Shaochang	邵厂	review		上海市 · 奉贤区 · 四团镇	121.75345	30.9083	0	local	10	邵厂社区|邵厂镇|Shaochang Zhen
 1896758	CN	Quantang	Quantang		local			121.22389	30.68208	0	local	11	
 1897191	CN	Xiaozhi	Xiaozhi	小芝镇	admin	331082104	浙江省 · 台州市 · 临海市	121.45274	28.85369	0	town	9	小芝|xiaozhizhen
 1897308	CN	Jishan	Jishan	鸡山乡	admin	331083201	浙江省 · 台州市 · 玉环市	121.36607	28.10775	0	town	10	
@@ -44722,7 +44722,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 6824136	CN	Shuanghejie	Shuanghejie	双河彝族乡	admin	530115200	云南省 · 昆明市 · 晋宁区	102.43643	24.56646	0	town	10	
 6824148	CN	Xinjiezi	Xinjiezi	浦贝彝族乡	admin	530425201	云南省 · 玉溪市 · 易门县	102.18204	24.61688	0	town	10	
 6824185	CN	Lishan	Lishan	里山彝族乡	admin	530423201	云南省 · 玉溪市 · 通海县	102.74952	24.07225	0	town	10	
-6824190	CN	Jiujie	Jiujie		local			102.68678	24.11367	0	local	11	
+6824190	CN	Jiujie	Jiujie	九街	review		云南省 · 玉溪市 · 通海县 · 九龙街道	102.68678	24.11367	0	local	10	九街社区|九街镇
 6824213	CN	Caopujie	Caopujie	草铺街道	admin	530181007	云南省 · 昆明市 · 安宁市	102.38044	24.93508	0	town	10	
 6824225	CN	Shijie	Shijie	十街彝族乡	admin	530425202	云南省 · 玉溪市 · 易门县	102.15861	24.502	0	town	10	
 6824252	CN	Shangfang Xinjie	Shangfang Xinjie		local			102.55162	24.5544	0	local	11	
@@ -44753,7 +44753,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 6824981	CN	Ala	Ala	阿拉街道	admin	530111010	云南省 · 昆明市 · 官渡区	102.78835	24.99848	0	town	10	阿拉|alajiedao
 6824982	CN	Xiaobanqiao	Xiaobanqiao	小板桥街道	admin	530111005	云南省 · 昆明市 · 官渡区	102.7738	24.97944	0	town	10	小板桥|xiaobanqiaojiedao
 6824985	CN	Zijun	Zijun	子君	review		云南省 · 昆明市 · 官渡区 · 矣六街道	102.77264	24.9555	0	local	10	
-6824989	CN	Xiaowangjiaying	Xiaowangjiaying		local			102.79156	24.91265	0	local	11	
+6824989	CN	Xiaowangjiaying	Xiaowangjiaying	小王家营	review		云南省 · 昆明市 · 呈贡区 · 斗南街道	102.79156	24.91265	0	local	10	小王家营村
 6825080	CN	Xilong	Xilong	西二镇	admin	532504108	云南省 · 红河哈尼族彝族自治州 · 弥勒市	103.17726	24.42086	0	town	9	
 6825084	CN	Huakoulongtan	Huakoulongtan	西三镇	admin	532504109	云南省 · 红河哈尼族彝族自治州 · 弥勒市	103.41338	24.50132	0	town	9	
 6825107	CN	Taipingguan	Taipingguan		local			102.79124	24.83003	0	local	11	
@@ -44761,7 +44761,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 6825169	CN	Qidian	Qidian	七甸街道	admin	530114007	云南省 · 昆明市 · 呈贡区	102.94675	24.96034	0	town	10	七甸|qidianjiedao
 6825173	CN	Yangfu	Yangfu	羊甫	review		云南省 · 昆明市 · 官渡区 · 小板桥街道	102.785	24.9727	0	local	10	
 6825184	CN	Dake	Dake	大可乡	admin	530126201	云南省 · 昆明市 · 石林彝族自治县	103.23911	24.61575	0	town	10	大可|dakexiang
-6825232	CN	Weize	Weize		local			103.40501	24.70772	0	local	11	
+6825232	CN	Weize	Weize	维则	review		云南省 · 昆明市 · 石林彝族自治县 · 长湖镇	103.40501	24.70772	0	local	10	维则村
 6825277	CN	Shilin	Shilin	石林街道	review	530126002	云南省 · 昆明市 · 石林彝族自治县	103.33237	24.81878	55000	town	9	石林镇|石林街道
 6825287	CN	Beidacun Xiaozhai	Beidacun Xiaozhai		local			103.35988	24.85789	0	local	11	
 6825341	CN	Beigucheng	Beigucheng	北古城镇	admin	530125102	云南省 · 昆明市 · 宜良县	103.18159	24.9847	0	town	9	北古城|beiguchengzhen
@@ -44940,7 +44940,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 6973583	CN	Sumeng	Sumeng	苏孟乡	admin	330702209	浙江省 · 金华市 · 婺城区	119.63769	29.03058	0	town	10	苏孟|sumengxiang
 6973712	CN	Wangzhai	Wangzhai		local			119.01259	29.69802	0	local	11	
 6973720	CN	Jiuhua	Jiuhua	九华乡	admin	330802210	浙江省 · 衢州市 · 柯城区	118.84355	29.04756	0	town	10	九华|jiuhuaxiang
-6975018	CN	Zitong	Zitong		local			103.69657	30.7502	0	local	11	
+6975018	CN	Zitong	Zitong	梓潼	review		四川省 · 成都市 · 崇州市 · 观胜镇	103.69657	30.7502	0	local	10	梓潼镇
 6975019	CN	Guangsheng	Guangsheng	观胜镇	admin	510184106	四川省 · 成都市 · 崇州市	103.66913	30.73713	0	town	9	
 6976238	CN	Xia’er	Xia’er	九龙县	admin	513324	四川省 · 甘孜藏族自治州	101.51439	29.00594	0	county	7	九龙|jiulongxian|jiulong
 6979981	CN	Qianying	Qianying	前营镇	admin	210323114	辽宁省 · 鞍山市 · 岫岩满族自治县	123.1807	40.15848	0	town	9	前营|qianyingzhen
@@ -44951,7 +44951,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 6982915	CN	Shuige	Shuige		local			119.85998	28.4175	0	local	11	
 6982925	CN	Lakou	Lakou	腊口镇	admin	331121106	浙江省 · 丽水市 · 青田县	119.95545	28.33858	0	town	9	腊口|lakouzhen
 6986104	CN	Zhongshan	Zhongshan	中山	admin	4420	广东省	113.37912	22.52306	3841873	prefecture	2	中山市|zhongshanshi
-6997559	CN	Nan’an	Nan’an		local			103.49379	29.78347	0	local	11	
+6997559	CN	Nan’an	Nan’an	南安	review		四川省 · 乐山市 · 夹江县 · 木城镇	103.49379	29.78347	0	local	10	南安乡
 6998444	CN	Suyang	Suyang		local			103.13968	24.91705	0	local	11	
 6999282	CN	Luoyang	Luoyang	洛羊街道	admin	530114008	云南省 · 昆明市 · 呈贡区	102.80522	24.92974	0	town	10	洛羊|luoyangjiedao
 7001297	CN	Gangxia	Gangxia		local			114.06136	22.54033	28600	local	10	
@@ -45747,8 +45747,8 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 7524461	CN	Beiwa	Beiwa	王洼镇	admin	640425101	宁夏回族自治区 · 固原市 · 彭阳县	106.60932	36.13884	0	town	9	
 7524638	CN	Dongjiao	Dongjiao		local			119.93375	32.50302	0	local	11	
 7524680	CN	Shuangqiao	Shuangqiao	双桥街道	admin	330902009	浙江省 · 舟山市 · 定海区	122.01144	30.0588	0	town	10	双桥|shuangqiaojiedao
-7524999	CN	Pingan	Pingan		local			121.72595	30.89973	0	local	11	
-7525001	CN	Qianxu Zhen	Qianxu Zhen		local			121.24194	30.77672	0	local	11	
+7524999	CN	Pingan	Pingan	平安	review		上海市 · 奉贤区 · 四团镇	121.72595	30.89973	0	local	10	平安社区|平安镇
+7525001	CN	Qianxu Zhen	Qianxu Zhen	钱圩	review		上海市 · 金山区 · 金山卫镇	121.24194	30.77672	0	local	10	钱圩社区|钱圩镇|Qianxu
 7525002	CN	Shaochang Zhen	Shaochang Zhen		local			121.75294	30.9084	0	local	11	
 7525003	CN	Shuyuan Zhen	Shuyuan Zhen		local			121.86019	30.93159	0	local	11	
 7525062	CN	Daotouzui	Daotouzui		local			122.02165	29.74276	0	local	11	
@@ -138395,7 +138395,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 1850732	JP	Tamaru	Tamaru		local			136.63333	34.48333	15041	city	8	
 1850742	JP	Tamano	Tamano	玉野市	jp			133.94574	34.51745	67786	prefecture	6	
 1850745	JP	Tamana	Tamana	玉名市	jp			130.57446	32.94716	64292	prefecture	6	
-1850746	JP	Tamamura	Tamamura		local			139.11667	36.3	36367	city	8	
+1850746	JP	Tamamura	Tamamura	玉村町	review			139.11667	36.3	35187	county	7	玉村
 1850761	JP	Tamagawa	Tamagawa	玉川	review			139.62426	35.61553	12170	district	9	
 1850791	JP	Takinomiya	Takinomiya		local			133.92296	34.24643	22693	city	8	
 1850818	JP	Taketoyo	Taketoyo		local			136.91667	34.85	43535	city	8	
@@ -138705,8 +138705,9 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 1856476	JP	Muikamachi	Muikamachi		local			138.88333	37.06667	29123	city	8	
 1856488	JP	Mugiura	Mugiura		local			134.42293	33.66585	3743	city	10	
 1856503	JP	Motoyama	Motoyama		local			133.58105	33.79399	3605	city	10	
+1856544	JP	Moroyama Machi	Moroyama	毛吕山町	review			139.315954	35.941596	31390	county	7	毛吕山|毛呂山町
 1856545	JP	Morowa	Morowa		local			137.06667	35.1	43903	city	8	
-1856560	JP	Morohongō	Morohongō		local			139.30444	35.93556	39693	city	8	
+1856560	JP	Morohongō	Morohongō		local		埼玉县 · 毛吕山町	139.30444	35.93556	0	local	10	毛呂本郷
 1856569	JP	Moriyama	Moriyama		local			135.98333	35.06667	85485	prefecture	6	
 1856584	JP	Moriguchi	Moriguchi	守口市	jp			135.56667	34.73333	143096	prefecture	5	
 1856586	JP	Mori	Mori		local			137.93333	34.83333	18306	city	8	
@@ -138745,7 +138746,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 1857343	JP	Mifune	Mifune		local			130.8222	32.71667	16901	city	8	
 1857357	JP	Mie	Mie		local			131.58333	32.96667	33695	city	8	
 1857363	JP	Nagiso	Nagiso		local			137.61063	35.6086	4111	city	10	
-1857379	JP	Mibu	Mibu		local			139.8	36.41667	39474	city	8	
+1857379	JP	Mibu	Mibu	壬生町	review			139.8	36.41667	37856	county	7	壬生
 1857403	JP	Menuma	Menuma		local			139.38205	36.22245	27684	city	8	
 1857450	JP	Matsuzaki	Matsuzaki		local			133.9	35.46667	16055	city	8	
 1857451	JP	Matsuzaki	Matsuzaki		local			138.77613	34.75326	6563	city	9	
@@ -140121,7 +140122,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 11468435	JP	Minamiise	Minamiise		local			136.69945	34.34967	10989	county	8	
 11523579	JP	Yonedacho Sendo	Yonedacho Sendo		local			134.82551	34.7756	6000	district	9	
 11524139	JP	Hokuto	Hokuto		local			138.39606	35.83458	46888	prefecture	7	
-11611220	JP	Fujimino	Fujimino		local			139.51532	35.86142	0	prefecture	6	ふじみ野市|ふじみ野
+11611220	JP	Fujimino	Fujimino	富士见野市	review			139.51532	35.86142	114441	prefecture	5	ふじみ野市|ふじみ野|富士见野
 11611221	JP	Himi	Himi		local			136.98355	36.84666	43995	prefecture	7	
 11611224	JP	Takizawa	Takizawa		local			141.13466	39.8028	55579	prefecture	6	
 11611474	JP	Tōon	Tōon		local			132.89011	33.79427	33903	prefecture	7	
@@ -197597,7 +197598,7 @@ id	country	original	english	zh	source	division	parent	lon	lat	population	role	ra
 1882700	SG	Pandan Valley	Pandan Valley	班丹谷	review			103.77583	1.31833	11020	district	9	
 1882703	SG	Faber Hills	Faber Hills		local			103.75972	1.32083	5360	district	9	
 1882706	SG	Ghim Moh	Ghim Moh	锦茂	review			103.78778	1.31111	13160	district	9	
-1882712	SG	One Tree Hill	One Tree Hill		local			103.82694	1.30167	2320	district	10	
+1882712	SG	One Tree Hill	One Tree Hill	独木山	review			103.82694	1.30167	2320	district	10	
 1882719	SG	Mount Emily Park	Mount Emily Park	爱美丽山公园	review			103.84722	1.30472	1630	district	10	
 1882774	SG	Lucky Hills	Lucky Hills		local			103.95278	1.32556	7240	district	9	
 1882778	SG	Marine Parade	Marine Parade	马林百列	review			103.90778	1.30306	47180	district	8	
